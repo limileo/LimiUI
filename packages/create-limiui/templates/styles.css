@@ -1,0 +1,33 @@
+:root[data-theme="dark"] { color-scheme: dark; }
+body {
+  margin: 0;
+  font: var(--limi-font-body);
+  color: var(--limi-fg);
+  background: var(--limi-page);
+}
+
+.starter, .starter .stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--limi-space-5);
+}
+
+.starter {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: clamp(16px, 5vw, 48px);
+  gap: clamp(40px, 8vh, 88px);
+  overflow-wrap: anywhere;
+}
+
+.starter :where(h1, h2, p) { margin: 0; }
+.starter h1 { font: var(--limi-font-heading); }
+.starter p { color: var(--limi-fg-muted); }
+.starter .toolbar, .starter .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.starter .toolbar { justify-content: space-between; }
+.starter .toolbar > strong { font-size: 20px; letter-spacing: -0.04em; }

@@ -2,13 +2,14 @@
 
 ## 复现检查
 
-使用 Node.js 22 和项目锁文件。从独立源码目录运行以下命令。浏览器与消费端测试首次运行需要下载依赖。
+使用 Node.js 22.12 或更高版本和项目锁文件。从独立源码目录运行以下命令。浏览器与消费端测试首次运行需要下载依赖。
 
 ```sh
 npm ci
 npm run check
 npx playwright install chromium firefox webkit
 npm run test:browsers
+npm run test:cli
 npm run release:check
 ```
 
@@ -20,6 +21,7 @@ npm run release:check
 | `npm run test:docs` | Chromium 检查 89 个详情页的 480 行 API、属性顺序、空值、英文残留中文与横向溢出。英文 320px，中文 390px。断网读取示例源码，验证双语接入指南在 320px 下的框架切换及命令显示 |
 | `npm run test:starters` | Chromium 打开 12 个独立模板，沿用同一浏览器存储往返切换语言。另验证对话、访谈、写作的用户编辑保留 |
 | `npm run test:accessibility` | Chromium 使用 axe-core 检查 22 个页面的中英文和深浅主题组合，另查移动组件页。包含 GitHub 与 npm 入口、触控移除附件、语言按钮悬停反向、减少动态效果、代码加载重试和 SVG 下载 |
+| `npm run test:cli` | 从打包的 create-limiui 生成 Vite 和 Next.js 的三种模板，安装 npm 依赖、检查类型、构建并启动，在 Chromium 验证交互和中英文窄屏布局 |
 | `npm run release:check` | 核对版本、清单、资源路径、示例源码、插画和下载校验值。追加 `-- --archive` 可生成独立源码包 |
 
 ## 体积基线 · Bundle sizes

@@ -6,7 +6,9 @@
 
 ## 让工具读到项目规则
 
-把[这段 LimiUI 规则](examples/limiui-instructions.md)合并到**使用组件库的应用**根目录下的 `AGENTS.md`，保留团队原有约定。只需维护一份内容。
+新建项目时可以先运行 `npx create-limiui@latest`，在向导中选择助手。也可用 `--tools codex,cursor,claude` 指定任意组合。只在新目录写入所选规则。
+
+把[这段 LimiUI 规则](../packages/create-limiui/templates/limiui-instructions.md)合并到**使用组件库的应用**根目录下的 `AGENTS.md`，保留团队原有约定。只需维护一份内容。
 
 - [Codex](https://developers.openai.com/codex/guides/agents-md/) 在项目目录启动新会话，检查从根目录到工作目录适用的指令。留意同目录下优先读取的 `AGENTS.override.md`。
 - [Cursor](https://cursor.com/docs/context/rules) 可直接读取根目录的 `AGENTS.md`。如果只想对部分文件应用规则，也可以把这段内容放在 `.cursor/rules/` 下的项目规则中并指定匹配范围。
@@ -32,7 +34,7 @@ node -e 'const {demos}=require("limiui/catalog.json"); console.log(demos.find(d 
 
 > 读取已安装的 LimiUI 目录，用 Card、Metric、SegmentedControl 和 LineChart 做一个请求看板。使用连续 14 天的虚构数据，默认显示最近 7 天。切换周期时让总数和曲线同步更新。区分空数据与零请求。中文切到英文时保留周期，检查 320px 宽度和键盘操作，最后运行项目的类型检查和构建。
 
-对照实现可以直接运行。将 [Dashboard.tsx](examples/Dashboard.tsx) 放在 `App.tsx` 旁，在应用入口使用下面的代码。已经全局加载样式时保留原来的导入即可。使用 Next.js App Router 时将全局样式放在根布局中，保留看板的 `'use client'`。
+对照实现可以直接运行。将 [Dashboard.tsx](../packages/create-limiui/templates/Dashboard.tsx) 放在 `App.tsx` 旁，在应用入口使用下面的代码。已经全局加载样式时保留原来的导入即可。使用 Next.js App Router 时将全局样式放在根布局中，保留看板的 `'use client'`。
 
 ```tsx
 import 'limiui/styles.css';

@@ -58,7 +58,7 @@ test('网页下载包带 React 源码、本地组件依赖与可直接打开的�
   for(const file of ['main.tsx','gateway.tsx','notes.tsx','vault.tsx','build-day.tsx','sites.tsx','shared.tsx','pages.ts','sites.css','art.tsx','README.md','build.mjs']){
     assert.doesNotMatch(read(file), /@\/components/);
   }
-  assert.ok(files['limiui-sites/limiui-'+version+'.tgz']);
+  assert.ok(!files['limiui-sites/limiui-'+version+'.tgz']);
   assert.ok(Object.keys(files).every(path=>!/node_modules|\.env|\.DS_Store/.test(path)));
   const offline = read('index.html');
   for(const item of sites) assert.ok(offline.includes(item.brand));

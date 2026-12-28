@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const pin = names => Object.fromEntries(names.map(name => [name, require(name + '/package.json').version]));
 const out = 'build/ui/';
 
-export async function buildKits(filename, version) {
+export async function buildKits(version) {
   const notices = await Promise.all(['react','react-dom','scheduler'].map(async name =>
     name + ' ' + pin([name])[name] + '\n\n' + await readFile('node_modules/' + name + '/LICENSE', 'utf8')));
   const archives = {};
@@ -39,7 +39,7 @@ export async function buildKits(filename, version) {
     await json('package.json', {
       name, version, private: true, type: 'module', engines: { node: '>=22' },
       scripts: standalone ? { build: 'node build.mjs', check: 'tsc --noEmit' } : { build: 'node build.mjs', start: 'node server.mjs', check: 'tsc --noEmit', test: 'node --test service.test.mjs' },
-      dependencies: { limiui: 'file:./' + filename, ...pin(['react', 'react-dom']) },
+      dependencies: { limiui: version, ...pin(['react', 'react-dom']) },
       devDependencies: pin(['@types/react', '@types/react-dom', 'esbuild', 'typescript']),
     });
     await json('tsconfig.json', {
@@ -50,7 +50,6 @@ export async function buildKits(filename, version) {
     await writeFile(dir + 'mode.txt', mode + '\n');
     await writeFile(dir + 'THIRD_PARTY_NOTICES.txt', notices.join('\n\n'));
     await cp('LICENSE', dir + 'LICENSE');
-    await writeFile(dir + filename, await readFile(out + filename));
     // The temporary symlink is used only by the prebuild, never shipped.
     await symlink(resolve(out + 'package'), dir + 'node_modules/limiui', 'dir');
     try {

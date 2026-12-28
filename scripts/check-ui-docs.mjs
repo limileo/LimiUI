@@ -42,18 +42,23 @@ try {
     await page.setViewportSize({ width: 320, height: 844 });
     await page.goto(new URL('../build/ui/index.html?lang=' + lang + '#guide', import.meta.url).href);
     const group = page.getByRole('group', { name: lang === 'en' ? 'Example framework' : '示例框架' });
-    const panel = group.locator('..');
+    const panel = group.locator('../..');
+    const starters = page.getByRole('group', {name: lang === 'en' ? 'Project template' : '项目模板'});
     await group.waitFor();
     const commands = await page.locator('.document pre').allTextContents();
     assert.ok(commands.some(command => command.trim() === 'npm install limiui'));
     assert.ok(commands.some(command => command.startsWith('npm install ./limiui-')));
     for (const [framework, name] of [['vite', 'Vite'], ['next', 'Next.js'], ['vite', 'Vite']]) {
       await group.getByRole('button', { name, exact: true }).click();
-      const code = panel.locator('pre');
-      assert.ok(await code.evaluate(el => el.scrollWidth <= el.clientWidth));
-      const text = await code.textContent();
-      assert.ok(text.includes('npm run example -- ' + framework + ' build/my-' + framework), text);
-      assert.ok(text.includes('cd build/my-' + framework));
+      for (const [i, template] of ['blank', 'ai', 'dashboard'].entries()) {
+        await starters.getByRole('button').nth(i).click();
+        const code = panel.locator('pre');
+        assert.ok(await code.evaluate(el => el.scrollWidth <= el.clientWidth));
+        assert.ok(await code.locator('code > span').evaluateAll(words =>
+          words.length > 0 && words.every(word => word.offsetHeight <= parseFloat(getComputedStyle(word).lineHeight) + 1)));
+        const text = await code.textContent();
+        assert.equal(text.trim(), `npx create-limiui@latest my-app --framework ${framework} --template ${template} --lang ${lang} --yes --install\ncd my-app\nnpm run dev`);
+      }
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   }

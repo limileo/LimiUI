@@ -31,10 +31,10 @@
 
 ## 代码与部署
 
-- 修改 TSX 或样式后运行 `npm install` 和 `npm run build`。组件依赖随包交付，React 与 esbuild 版本见 package.json。
+- 修改 TSX 或样式后运行 `npm install` 和 `npm run build`。LimiUI、React 与 esbuild 从 npm 安装，版本见 package.json。
 - `stream.ts` 负责事件消费和取消，`engine.ts` 提供无密钥运行的本地演示，`server.mjs` 是服务适配入口。默认端口只绑定回环地址。使用浏览器打开服务地址，避免直接打开 public/index.html。
 - 本地历史不跨设备同步。多人环境需接入业务账号、权限、速率及用量限制，替换本地存储和会话授权。示例不处理生产身份认证、支付或持久化检索。
-- 请保留组件包及随附第三方许可声明。预构建文件位于 public，源文件和模型凭据必须留在外部静态服务目录之外。
+- 请保留随附的许可声明。预构建文件位于 public，源文件和模型凭据必须留在外部静态服务目录之外。
 
 ## Chat and research starters
 

@@ -6,6 +6,21 @@ permissions:
   contents: read
 
 jobs:
+  cli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:cli
+
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15

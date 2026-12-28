@@ -237,5 +237,5 @@ test('公开的看板工程包含完整源码、组件包与无外部脚本的�
   for (const file of ['data.ts', 'dashboard.tsx', 'dashboard.css', 'main.tsx', 'README.md', 'package.json'])
     assert.ok(read(file).length);
   for (const { title } of pages) assert.ok(read('data.ts').includes(title));
-  assert.ok(zip['limiui-dashboard/limiui-' + version + '.tgz']);
+  assert.ok(!zip['limiui-dashboard/limiui-' + version + '.tgz']);
 });

@@ -167,7 +167,7 @@ await writeFile('build/ui/' + iconArchive, zipSync(fileIcons));
 const [pkg] = JSON.parse(execFileSync('npm', [
   'pack', './' + target, '--pack-destination', 'build/ui', '--ignore-scripts', '--json',
 ], { encoding: 'utf8' }));
-const kits = await buildKits(pkg.filename, version);
+const kits = await buildKits(version);
 const site = 'build/ui/site';
 await rm(site, { recursive: true, force: true });
 await mkdir(site + '/assets/examples/blocks', { recursive: true });
@@ -208,7 +208,8 @@ const guide = [
   '# LimiUI ' + version, '', '> ' + displayName + ' — ' + destinations[0][2] + '。', '',
   '- [组件索引与独立示例](/catalog.json)', '- [设计变量](/tokens.json)', '- [使用说明](/README.md)', '- [设计和交互规则](/STYLE.md)',
   '- [MIT 许可](/LICENSE.txt)', '- [第三方声明](/THIRD_PARTY_NOTICES.md)',
-  '- [动效](/MOTION.md)', '- [插画](/ILLUSTRATIONS.md)', '- [npm](https://www.npmjs.com/package/' + name + ') · `npm install ' + name + '`', '',
+  '- [动效](/MOTION.md)', '- [插画](/ILLUSTRATIONS.md)', '- [npm](https://www.npmjs.com/package/' + name + ') · `npm install ' + name + '`',
+  '- [新建项目](https://www.npmjs.com/package/create-limiui) · `npx create-limiui@latest`', '',
   ...routes.map(([id,title,desc]) => '- [' + title + '](' + pathFor(id, entries) + ') ' + desc),
 ];
 await writeFile(site + '/llms.txt', guide.join('\n').replaceAll('](/', '](' + publicPath('/')) + '\n');

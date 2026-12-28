@@ -298,6 +298,7 @@ export function Tokens() {
 
 export function Guide() {
   const [locale, setLocale] = useState<LimiLocale>(siteLocale);
+  const [starter, setStarter] = useState<'blank' | 'ai' | 'dashboard'>('blank');
   const [framework, setFramework] = useState<'vite' | 'next'>('vite');
   return (
     <div className="stack">
@@ -311,26 +312,33 @@ export function Start() {
   return <Button size="hero">${siteText('立即开始', 'Get started')}</Button>;
 }`} />
       </Section>
-      {UI_ARCHIVE && <Section title={siteText('从压缩包安装', 'Install from an archive')}>
+      <Section title={siteText('新建项目', 'Create a project')}>
+        <p>{siteText('使用 Node.js 22.12 或更高版本。选好框架和模板后，在父目录运行命令，创建一个独立的 TypeScript 项目。', 'Use Node.js 22.12 or later. Choose a framework and template, then run these commands in a parent directory to create a TypeScript app.')}</p>
+        <div className="starter-options">
+          <SegmentedControl label={siteText('示例框架', 'Example framework')} value={framework} onChange={setFramework}
+            options={[{ label: 'Vite', value: 'vite' }, { label: 'Next.js', value: 'next' }]} />
+          <SegmentedControl label={siteText('项目模板', 'Project template')} value={starter} onChange={setStarter}
+            options={[
+              { label: siteText('空白', 'Blank'), value: 'blank' },
+              { label: siteText('AI 工作台', 'AI chat'), value: 'ai' },
+              { label: siteText('看板', 'Dashboard'), value: 'dashboard' },
+            ]} />
+        </div>
+        <Code key={framework + starter} language="Shell" text={`npx create-limiui@latest my-app --framework ${framework} --template ${starter} --lang ${isEnglish ? 'en' : 'zh'} --yes --install
+cd my-app
+npm run dev`} />
+        <p>{starter === 'ai'
+          ? siteText('在 Workspace.tsx 中替换本地模拟回复。请把模型密钥留在服务端。', 'Replace the simulated replies in Workspace.tsx. Keep model keys on your server.')
+          : starter === 'dashboard'
+            ? siteText('在 Dashboard.tsx 中替换示例数据，切换周期核对总数和趋势。', 'Replace the sample data in Dashboard.tsx and switch periods to check totals and trends.')
+            : siteText('打开终端显示的地址，编辑 Welcome.tsx 查看变化。', 'Open the URL in your terminal and edit Welcome.tsx to see your changes.')}</p>
+        <p>{siteText('如需配置 Codex、Cursor 或 Claude Code，单独运行 ', 'To choose project rules for Codex, Cursor or Claude Code, run ')}<code>npx create-limiui@latest</code>{siteText('，按提示选择。', ' and follow the prompts.')}</p>
+      </Section>
+      {UI_ARCHIVE && <Section title={siteText('可选的离线安装', 'Optional archive install')}>
         <p>{siteText('如果使用下载的组件包，将它放在项目根目录，改用以下命令安装。样式和组件的引入方式相同。', 'To install from a download instead, place the archive in your project root and run the command below. Use the same style and component imports.')}</p>
         <Download />
         <Code language="Shell" text={`npm install ./${UI_ARCHIVE}`} />
       </Section>}
-      <Section title={siteText('从空目录启动示例', 'Start a sample project')}>
-        <p>{siteText('在 LimiUI 源码根目录使用 Node.js 22 和 npm。以下命令生成独立的发布计划页面。已有构建产物时可跳过前两行。', 'Use Node.js 22 and npm in the LimiUI source root. Generate a standalone release planner. Skip the first two lines if you already built the package.')}</p>
-        <SegmentedControl label={siteText('示例框架', 'Example framework')} value={framework} onChange={setFramework}
-          options={[{ label: 'Vite', value: 'vite' }, { label: 'Next.js', value: 'next' }]} />
-        <Code key={framework} language="Shell" text={`npm ci
-npm run build
-npm run example -- ${framework} build/my-${framework}
-cd build/my-${framework}
-npm install
-npm run dev`} />
-        <p>{framework === 'vite'
-          ? siteText('main.jsx 负责挂载应用和加载样式。', 'The main.jsx entry mounts your app and loads the styles.')
-          : siteText('app/layout.jsx 加载全局样式，Demo.jsx 在客户端处理交互。', 'The root layout loads the styles in app/layout.jsx. Demo.jsx handles interactions on the client.')}</p>
-        <p>{siteText('打开终端显示的地址，选择日期，输入内容并提交。切换语言和主题后，预览应保留原文。', 'Open the URL printed in the terminal, pick a date and submit a note. Switching language or theme should preserve your text.')}</p>
-      </Section>
       <Section title={siteText('语言与内置文案', 'Language and built-in labels')}>
         <p>{siteText('切换下方示例的语言，查看日期、月份和读屏提示的变化。LimiProvider 默认使用简体中文，支持局部覆盖。业务数据和自定义文案由应用管理。', 'Switch the example to compare dates, months and accessible labels. LimiProvider defaults to Simplified Chinese. It applies only to its subtree. Your app supplies its own content.')}</p>
         <div className="locale-sample">

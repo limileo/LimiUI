@@ -1,0 +1,3 @@
+.starter .history { min-height: 12rem; max-height: 40vh; overflow-y: auto; }
+.starter .history h2 { font: var(--limi-font-heading); }
+.starter .history article p { margin: 6px 0 18px; white-space: pre-wrap; }

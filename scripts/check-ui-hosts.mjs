@@ -12,7 +12,7 @@ for (const host of ['vite', 'next']) {
   const npm = args => execFileSync('npm',args,{cwd, stdio:'inherit',
     env:{...process.env, NODE_PATH:'', NEXT_TELEMETRY_DISABLED:'1'}});
   try {
-    execFileSync(process.execPath, ['scripts/create-example.mjs', host, cwd], { stdio: 'inherit' });
+    execFileSync(process.execPath, ['scripts/create-example.mjs', host, cwd, '--offline'], { stdio: 'inherit' });
     const { dependencies } = JSON.parse(await read(join(cwd, 'package.json')));
     if (process.argv.includes('--npm')) {
       const filename = dependencies.limiui.replace(/^file:\.\//, '');

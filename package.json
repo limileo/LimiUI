@@ -30,7 +30,9 @@
     "test:browsers": "npm run test:locales && npm run test:locales -- firefox && npm run test:locales -- webkit && npm run test:docs && npm run test:starters && npm run test:accessibility",
     "test:locales": "node scripts/check-ui-locales.mjs",
     "test:ui": "npm run build:ui && node --test tests/ui/*.test.mjs",
-    "verify:ui": "npm run test:ui && node scripts/verify-ui.mjs && node scripts/check-ui-hosts.mjs"
+    "verify:ui": "npm run test:ui && node scripts/verify-ui.mjs && node scripts/check-ui-hosts.mjs",
+    "pack:cli": "node scripts/pack-cli.mjs",
+    "test:cli": "npm run pack:cli && node scripts/verify-cli.mjs"
   },
   "devDependencies": {
     "@types/node": "26.6.12",

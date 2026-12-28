@@ -6,7 +6,9 @@ Have your assistant inspect the installed catalog before it generates UI. This e
 
 ## Share project instructions
 
-Merge [these LimiUI instructions](examples/limiui-instructions.md) into `AGENTS.md` at the root of **your application**. Keep your team's existing rules. All three tools can share this file.
+For a new app, run `npx create-limiui@latest` and select your assistants. You can also pass any combination with `--tools codex,cursor,claude`. Only the requested files are written in the new directory.
+
+Merge [these LimiUI instructions](../packages/create-limiui/templates/limiui-instructions.md) into `AGENTS.md` at the root of **your application**. Keep your team's existing rules. All three tools can share this file.
 
 - [Codex](https://developers.openai.com/codex/guides/agents-md/) reads applicable instructions from the project root down to the working directory at session start. Check for an `AGENTS.override.md` that takes precedence in the same directory.
 - [Cursor](https://cursor.com/docs/context/rules) supports a root `AGENTS.md`. For narrower scope, put the instructions in a project rule under `.cursor/rules/` and specify which files it applies to.
@@ -32,7 +34,7 @@ Each entry in `demos` contains `name`, `kind`, `props` and `example`. Import com
 
 > Inspect the installed LimiUI catalog. Build a request dashboard with Card, Metric, SegmentedControl and LineChart. Use 14 consecutive days of fictional data and show the latest seven by default. Keep the total and chart in sync. Handle empty data separately from zero requests. Preserve the period when switching from Chinese to English. Check keyboard navigation and a 320px viewport, then run this project's type check and build.
 
-For a runnable reference, save [Dashboard.tsx](examples/Dashboard.tsx) beside `App.tsx` and use the following entry. If your app already loads the stylesheet globally, keep the existing import. In Next.js App Router, load global styles in the root layout and keep `'use client'` on the dashboard.
+For a runnable reference, save [Dashboard.tsx](../packages/create-limiui/templates/Dashboard.tsx) beside `App.tsx` and use the following entry. If your app already loads the stylesheet globally, keep the existing import. In Next.js App Router, load global styles in the root layout and keep `'use client'` on the dashboard.
 
 ```tsx
 import 'limiui/styles.css';

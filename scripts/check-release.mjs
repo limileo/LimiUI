@@ -22,7 +22,8 @@ for (const item of [lock, lock.packages[''], manifest]) assert.equal(item.versio
 for (const file of ['README.md', 'README.zh-CN.md', 'ui/README.md', 'ui/README.en.md']) {
   const text = readFileSync(file, 'utf8');
   assert.ok(text.includes('npm install limiui\n'), file);
-  assert.ok(text.includes('npm install ./limiui-' + version + '.tgz'), file);
+  assert.ok(text.includes('npx create-limiui@latest'), file);
+  if (file.startsWith('ui/')) assert.ok(text.includes('npm install ./limiui-' + version + '.tgz'), file);
   assert.ok(text.includes(homepage), file);
 }
 

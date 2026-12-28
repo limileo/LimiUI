@@ -8,7 +8,7 @@ Open the [component gallery](https://ui.limi.art/components/?lang=en), select a 
 
 ## Why can’t npm find the archive?
 
-Run `npm run build` at the LimiUI root. Copy `limiui-1.0.0.tgz` from `build/ui/` to the application root and follow the [installation steps](getting-started.en.md). Check the working directory, filename and lockfile’s `file:` path. Provide the same file in CI.
+To switch to npm, run `npm install limiui@1.0.0` in the app and commit the updated manifest and lockfile. Only if keeping an archive, run `npm run build` at the LimiUI root. Copy `limiui-1.0.0.tgz` from `build/ui/` to the application root and follow the [installation steps](getting-started.en.md). Check the working directory, filename and lockfile’s `file:` path. Provide the same file in CI.
 
 ## Why does the generator report an existing directory?
 

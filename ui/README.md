@@ -16,13 +16,24 @@ LimiUI 提供 89 个 React 组件、14 个组合模块（10 个可直接引入�
 npm install limiui
 ```
 
-### 从压缩包安装
+### 新建项目
 
-从[官网下载安装包](https://ui.limi.art/downloads/limiui-1.0.0.tgz)到项目根目录，或从本地构建的 `build/ui/` 复制安装包，然后在项目根目录运行以下命令。
+使用 Node.js 22.12 或更高版本，按提示选择 Vite 或 Next.js、模板和语言。项目规则默认关闭。
+
+```sh
+npx create-limiui@latest
+```
+
+<details>
+<summary>可选的离线安装</summary>
+
+将预先准备的组件压缩包放在应用根目录，确保 React 等其他依赖已安装或已缓存。
 
 ```sh
 npm install ./limiui-1.0.0.tgz
 ```
+
+</details>
 
 ### 中英文与自定义文案
 

@@ -144,13 +144,23 @@ export default function Schedule() {
 }
 ```
 
-### 从压缩包安装
+### 新建项目
 
-从 [LimiUI 官网](https://ui.limi.art/?lang=zh)[下载组件包](https://ui.limi.art/downloads/limiui-1.0.0.tgz)，或在 LimiUI 仓库根目录运行 `npm run build` 生成 `build/ui/limiui-1.0.0.tgz`。将压缩包放到应用根目录，在该目录执行以下命令。
+使用 Node.js 22.12 或更高版本。在父目录运行 [create-limiui](packages/create-limiui/README.md)，按提示选择 Vite 或 Next.js、空白项目、AI 工作台或数据看板。可以选择简体中文或英文，并按需生成 Codex、Cursor、Claude Code 项目规则。
 
 ```sh
-npm install ./limiui-1.0.0.tgz
+npx create-limiui@latest
 ```
+
+也可以直接创建中文看板。命令会新建目录并从 npm 安装依赖，已有目录会保留。
+
+```sh
+npx create-limiui@latest my-app --framework vite --template dashboard --lang zh --yes --install
+cd my-app
+npm run dev
+```
+
+[接入指南与可选离线安装](docs/getting-started.md) · [常见问题](docs/faq.md)
 
 ### 本地预览文档
 
@@ -164,20 +174,6 @@ npm run dev
 ```
 
 打开 [本地文档](http://127.0.0.1:3101/?lang=zh)，按 ⌘ K 或 Ctrl K 搜索 `DatePicker`。进入「代码 → 独立安装」可复制适用于自己项目的示例。构建后也可以直接打开 `build/ui/index.html` 离线浏览。
-
-### 从新项目开始
-
-在已构建的仓库根目录选一个命令，生成带组件包、样式和示例页面的独立工程。
-
-```sh
-npm run example -- vite build/my-vite
-```
-
-```sh
-npm run example -- next build/my-next
-```
-
-进入生成的目录，运行 `npm install` 和 `npm run dev`。[完整接入步骤](docs/getting-started.md) · [Vite 入口](docs/examples/vite/main.jsx) · [Next.js 入口](docs/examples/next/app/layout.jsx) · [常见问题](docs/faq.md)
 
 <a name="templates"></a>
 

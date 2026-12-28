@@ -144,13 +144,23 @@ export default function Schedule() {
 }
 ```
 
-### Install from an archive
+### Create a project
 
-Visit the [LimiUI website](https://ui.limi.art/?lang=en) to [download the package](https://ui.limi.art/downloads/limiui-1.0.0.tgz) or run `npm run build` in the LimiUI repository and use `build/ui/limiui-1.0.0.tgz`. Copy the archive to your app root and run the following command there.
+Run [create-limiui](packages/create-limiui/README.md) with Node.js 22.12 or later. Choose Vite or Next.js, a blank app, AI workspace or dashboard, and English or Simplified Chinese. Optionally add project rules for Codex, Cursor or Claude Code.
 
 ```sh
-npm install ./limiui-1.0.0.tgz
+npx create-limiui@latest
 ```
+
+Or create a dashboard directly. This creates a new directory and installs dependencies from npm. Existing directories are left untouched.
+
+```sh
+npx create-limiui@latest my-app --framework vite --template dashboard --lang en --yes --install
+cd my-app
+npm run dev
+```
+
+[Setup and optional offline installation](docs/getting-started.en.md) · [FAQ](docs/faq.en.md)
 
 ### Preview the docs locally
 
@@ -164,20 +174,6 @@ npm run dev
 ```
 
 Open the [local docs](http://127.0.0.1:3101/?lang=en). Press ⌘ K or Ctrl K and search for `DatePicker`. Open Code to copy an example with package imports. After building, open `build/ui/index.html` for offline browsing.
-
-### Start a new app
-
-Choose one command in the built repository to create a standalone project with the local package, styles and a sample page.
-
-```sh
-npm run example -- vite build/my-vite
-```
-
-```sh
-npm run example -- next build/my-next
-```
-
-In the generated directory, run `npm install` and `npm run dev`. [Setup guide](docs/getting-started.en.md) · [Vite entry](docs/examples/vite/main.jsx) · [Next.js entry](docs/examples/next/app/layout.jsx) · [FAQ](docs/faq.en.md)
 
 <a name="templates"></a>
 

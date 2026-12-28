@@ -4,9 +4,9 @@
 
 ## 1.0.0 已发布 · Available now
 
-通过 `npm install limiui` 安装。可以先试[一个组件](docs/getting-started.md)，也可以让 [AI 编程工具](docs/coding-assistants.md)用本地组件目录搭建看板。离线安装包、Vite 和 Next.js 示例仍然保留。
+通过 `npm install limiui` 安装。可以先试[一个组件](docs/getting-started.md)，也可以让 [AI 编程工具](docs/coding-assistants.md)用本地组件目录搭建看板。用 `npx create-limiui@latest` 新建 Vite 或 Next.js 项目。离线包可选。
 
-Install with `npm install limiui`. Try [one component](docs/getting-started.en.md) or [build a dashboard with a coding assistant](docs/coding-assistants.en.md). Offline packages and the Vite and Next.js examples remain available.
+Install with `npm install limiui`. Try [one component](docs/getting-started.en.md) or [build a dashboard with a coding assistant](docs/coding-assistants.en.md). Run `npx create-limiui@latest` to start a Vite or Next.js app. Offline packages are optional.
 
 ## 当前重点 · In focus
 

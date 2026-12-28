@@ -428,6 +428,7 @@ h1 { font-size: 36px; font-weight: 620; letter-spacing: -.04em; line-height: 1.2
 .snippet .string { color: var(--limi-positive); }
 .snippet .name { color: var(--limi-link); }
 .snippet pre[data-language="Shell"] { white-space: pre-wrap; overflow-wrap: anywhere; }
+.snippet pre[data-language="Shell"] code > span { display: inline-block; max-width: 100%; }
 .snippet pre {
   max-height: 46dvh;
   overflow: auto;
@@ -922,6 +923,8 @@ h1 { font-size: 36px; font-weight: 620; letter-spacing: -.04em; line-height: 1.2
 .playground .sample:has(.limi-composer-workspace) { width: min(100% - 24px, 660px); }
 .recipes .playground .sample:has(.limi-composer-workspace) { width: min(100% - 20px, 740px); }
 
+.starter-options { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 20px; }
+.starter-options > * { max-width: 100%; min-width: 0; }
 .locale-sample {
   display: flex;
   gap: var(--limi-space-4);

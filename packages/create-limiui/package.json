@@ -1,0 +1,20 @@
+{
+  "name": "create-limiui",
+  "version": "1.0.0",
+  "description": "Create a React and TypeScript project with LimiUI, Vite or Next.js.",
+  "license": "MIT",
+  "author": "LimiUI contributors",
+  "type": "module",
+  "bin": { "create-limiui": "index.mjs" },
+  "files": ["index.mjs", "project.mjs", "templates"],
+  "engines": { "node": ">=22.12.0" },
+  "keywords": ["create", "react", "typescript", "vite", "nextjs", "limiui"],
+  "homepage": "https://ui.limi.art/guide/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/limileo/LimiUI.git",
+    "directory": "packages/create-limiui"
+  },
+  "bugs": { "url": "https://github.com/limileo/LimiUI/issues" },
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" }
+}

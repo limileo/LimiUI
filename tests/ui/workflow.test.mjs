@@ -235,7 +235,7 @@ test('工作流独立下载包含全部入口与本地包，站点三条路由�
     assert.ok(archive[prefix + id + '.tsx']);
     assert.match(readFileSync('build/ui/site/templates/' + id + '/index.html', 'utf8'), /LimiUI/);
   }
-  assert.ok(archive[prefix + 'limiui-' + version + '.tgz']);
+  assert.ok(!archive[prefix + 'limiui-' + version + '.tgz']);
   assert.doesNotMatch(
     Buffer.from(archive[prefix + 'index.html']).toString(),
     /<script[^>]* src=|<link[^>]*stylesheet/,

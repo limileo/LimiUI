@@ -23,7 +23,7 @@ test('公开入口只引用组件目录及 React，不依赖文档、模板或�
 test('版本号、安装说明和设计变量与独立组件包一致', () => {
   const pkg = readJSON('build/ui/package/package.json');
   assert.equal(readJSON('package.json').version, pkg.version);
-  assert.ok(readFileSync('README.md','utf8').includes('npm install ./limiui-'+pkg.version+'.tgz'));
+  assert.ok(readFileSync('README.md','utf8').includes('npx create-limiui@latest'));
   const tokens = readJSON('build/ui/package/tokens.json');
   const names = new Set([...Object.keys(tokens.light), ...Object.keys(tokens.semantic), ...Object.keys(tokens.motion)]);
   for (const group of [tokens.light, tokens.darkOverrides, tokens.semantic, tokens.motion]) {

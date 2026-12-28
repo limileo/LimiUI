@@ -157,7 +157,8 @@ test('站点只分发七份公开下载，五个源码工程隔离且可离线�
     const entries = Object.keys(unzipSync(bytes(f.path))).map(name=>name.split('/').slice(1).join('/'));
     assert.ok(['public/app.js','public/app.css','public/index.html','service.test.mjs','README.md','engine.mjs','server.mjs',
       'workspace.tsx','mark.tsx','app.css','stream.ts','engine.ts','build.mjs',
-      'limiui-'+version+'.tgz','THIRD_PARTY_NOTICES.txt','package.json'].every(path=>entries.includes(path)));
+      'THIRD_PARTY_NOTICES.txt','package.json'].every(path=>entries.includes(path)));
+    assert.ok(!entries.some(path => path.endsWith('.tgz')));
     assert.ok(!entries.includes('research.tsx'));
     assert.equal(entries.includes('interviews.tsx'),f.path.includes('interviews'));
     assert.equal(entries.includes('chat.tsx'),f.path.includes('starter'));

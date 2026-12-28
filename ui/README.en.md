@@ -12,13 +12,24 @@ Use React 18.2 through 19 and an ESM bundler with CSS support.
 npm install limiui
 ```
 
-### Install from an archive
+### Create a project
 
-[Download the package](https://ui.limi.art/downloads/limiui-1.0.0.tgz) or copy it from a local build in `build/ui/`. Place the archive in your app root and run the following command there.
+Use Node.js 22.12 or later. Choose Vite or Next.js, a template and a language. Project rules are opt-in.
+
+```sh
+npx create-limiui@latest
+```
+
+<details>
+<summary>Optional archive installation</summary>
+
+Place a previously built archive in the app root. For offline use, install or cache React and other dependencies in advance.
 
 ```sh
 npm install ./limiui-1.0.0.tgz
 ```
+
+</details>
 
 In Vite, load global CSS in the main entry. In the Next.js App Router, move CSS imports to the root layout and keep interactive controls inside a client component.
 

@@ -28,7 +28,7 @@ async function verifyExamples(cwd) {
   // Compile the Markdown users copy against each consumer's installed tarball.
   let snippets = 0;
   const dashboard = join(folder, 'Dashboard.tsx');
-  await copyFile('docs/examples/Dashboard.tsx', dashboard);
+  await copyFile('packages/create-limiui/templates/Dashboard.tsx', dashboard);
   files.push(dashboard);
   for (const doc of ['README', 'ui/README', 'docs/patterns', 'docs/customization', 'docs/coding-assistants']) {
     const suffixes = doc === 'README' ? ['.md', '.zh-CN.md'] : ['.md', '.en.md'];
@@ -80,10 +80,15 @@ try {
       await mkdir(resolve(path, '..'),{recursive:true});
       await writeFile(path,data);
     }
-    if (process.argv.includes('--npm')) {
-      const filename = 'limiui-' + version + '.tgz';
-      await copyFile(join('build/npm', filename), join(dir, filename));
-    }
+    // Test the candidate only in the extracted copy. The shipped manifest uses npm.
+    const manifest = join(dir, 'package.json');
+    const app = JSON.parse(await readFile(manifest, 'utf8'));
+    assert.equal(app.dependencies.limiui, version);
+    const filename = 'limiui-' + version + '.tgz';
+    const candidate = process.argv.includes('--npm') ? 'build/npm' : 'build/ui';
+    await copyFile(join(candidate, filename), join(dir, filename));
+    app.dependencies.limiui = 'file:./' + filename;
+    await writeFile(manifest, JSON.stringify(app));
     if (i >= 2) {
       const check = async () => assert.match(await readFile(join(dir,'index.html'),'utf8'),i===2?/模型用量/:i===3?/写作工作台/:/产品主页与着陆页/);
       await check();

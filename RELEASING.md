@@ -37,6 +37,12 @@ CI 仅执行验证。所有推送、部署、打标签、创建 Release 和 npm 
 3. 用 `npm whoami` 核对账号，在 npm 官网确认双重认证。对照清单中的确切文件运行 `npm publish <tarball> --dry-run --access public`，不要用通配符选包。
 4. 获得发布授权后，使用同一份已验证文件发布。在注册表核对版本和 `dist.integrity`，并从新目录安装该版本验证导入与样式。
 
+## 独立发布 create-limiui
+
+使用 Node.js 22.12 或更高版本。在仓库根目录执行 `npm run test:cli`，检查 `build/cli/` 下的文件清单、版本和完整性摘要。测试会在临时目录从 npm 安装公开的 LimiUI 组件包，分别检查 Vite 与 Next.js 的三种模板。
+
+对相同压缩包执行 `npm publish <tarball> --dry-run --access public`。核对 npm 账号、双重认证和本次发布许可后，仅发布已验证的 CLI 压缩包。确认 npm 上的 `dist.integrity` 与本地一致，并在新目录使用 `npx create-limiui@latest` 创建项目，完成安装和构建后同步官网。组件包版本独立维护。
+
 ## Release review in English
 
 Keep both source manifests private. Align both manifests, the lockfile, installation examples, migration notes and changelog. From a clean checkout, follow the [verification sequence](docs/quality.md). Inspect the generated tarball, screenshots, attribution, source history and downloadable artifacts. Repeat the build and release check with `LIMI_BASE_PATH=/LimiUI`, then restore a root build. Generate and validate the source ZIP using `npm run release:check -- --archive`.
@@ -44,3 +50,5 @@ Keep both source manifests private. Align both manifests, the lockfile, installa
 Run `npm run pack:npm` and `npm run test:npm` to build and test the separate public package in `build/npm/`. Check the exact file against its manifest and run a dry run. After an authorized publication, verify the registry integrity and install the published version in a clean application.
 
 CI only verifies changes. Confirm pushes, repository visibility, hosting, tags, GitHub releases and npm publication separately with the maintainer.
+
+For the independent CLI, run `npm run test:cli` with Node.js 22.12 or later. Review the exact tarball in `build/cli/`, dry-run npm publish, and confirm authorization before publishing it. Verify registry integrity and scaffold a fresh app with `npx create-limiui@latest` before updating the website.

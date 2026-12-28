@@ -12,7 +12,7 @@ assert.equal(manifest.version, version, 'Rebuild before checking the guides');
 const origin = 'http://127.0.0.1:3101';
 const documents = [
   ...readdirSync('.'),
-  ...['docs', 'ui', '.github'].flatMap(dir => readdirSync(dir, { recursive: true }).map(file => join(dir, file))),
+  ...['docs', 'ui', '.github', 'packages/create-limiui'].flatMap(dir => readdirSync(dir, { recursive: true }).map(file => join(dir, file))),
 ].filter(file => file.endsWith('.md'));
 const markdown = new Map(documents.map(file => [file, read(file)]));
 const prose = text => text.replace(/^```[^\n]*\n[\s\S]*?^```/gm, '');
@@ -66,7 +66,7 @@ function structure(text, path) {
     headings: [...text.matchAll(/^(#+) /gm)].map(m => m[1]),
     links: links(text).map(link => link.replace(/\.(?:en|zh-CN)\.md(?=#|$)/, '.md')
       .replace(/-(?:zh|en)(?=(?:-still)?\.(?:png|webp)$)/, '').replace(/\?lang=(?:en|zh)$/, '')),
-    commands: [...text.matchAll(/^```(sh|dotenv)\n([\s\S]*?)^```/gm)].map(m => m[2]),
+    commands: [...text.matchAll(/^```(sh|dotenv)\n([\s\S]*?)^```/gm)].map(m => m[2].replace(/--lang (zh|en)\b/g, '--lang LOCALE')),
     // The two README examples have localized labels. Both compile in verify-ui.
     samples: path === 'README' ? samples.length : samples,
   };

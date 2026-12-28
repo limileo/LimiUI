@@ -69,7 +69,9 @@ export function Code({ text, language = 'TSX' }: { text: string; language?: stri
           <span aria-live="polite">{status || siteText("复制代码", "Copy code")}</span>
         </Button>
       </div>
-      <pre data-language={language}><code ref={ref}>{language === 'Shell' ? text : <Highlight text={text} />}</code></pre>
+      <pre data-language={language}><code ref={ref}>{language === 'Shell'
+        ? text.split(/(\s+)/).map((word, index) => /\S/.test(word) ? <span key={index}>{word}</span> : word)
+        : <Highlight text={text} />}</code></pre>
     </div>
   );
 }
