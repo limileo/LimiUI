@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
+import { tscPath } from './tsc.mjs';
 import { build, transform } from 'esbuild';
 import { strToU8, zipSync } from 'fflate';
 import { createElement } from 'react';
@@ -12,7 +12,6 @@ import { brandDefines, favicon } from '../ui/apps/brand.mjs';
 import { sitePaths } from './site-url.mjs';
 import { buildKits } from './kit-ui.mjs';
 
-const require = createRequire(import.meta.url);
 const source = 'src/components/ui';
 const target = 'build/ui/package';
 const read = path => readFile(path, 'utf8');
@@ -22,7 +21,7 @@ const { displayName, version, name, license, peerDependencies, homepage } = JSON
 await rm(target, { recursive: true, force: true });
 await rm('build/ui/types', { recursive: true, force: true });
 await mkdir(target, { recursive: true });
-execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '-p', 'ui/tsconfig.types.json'], { stdio: 'inherit' });
+execFileSync(process.execPath, [tscPath(), '-p', 'ui/tsconfig.types.json'], { stdio: 'inherit' });
 await cp('build/ui/types/components/ui', target, { recursive: true });
 // 声明中的相对路径带 .js，供使用 NodeNext 模块解析的消费项目读取。
 for (const file of await readdir(target, { recursive: true })) {
@@ -31,6 +30,7 @@ for (const file of await readdir(target, { recursive: true })) {
   await writeFile(path, (await read(path)).replace(/from '([.]{1,2}\/[^']+)(?<!\.js)'/g, "from '$1.js'"));
 }
 await cp('ui/package.json', target + '/package.json');
+await cp('ui/css.d.ts', target + '/css.d.ts');
 await cp('ui/README.md', target + '/README.md');
 await cp('ui/STYLE.md', target + '/STYLE.md');
 await cp('ui/MOTION.md', target + '/MOTION.md');

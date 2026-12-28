@@ -14,11 +14,11 @@
     "./icons": { "types": "./icons.d.ts", "import": "./icons.js" },
     "./file-icons/*.svg": "./file-icons/*.svg",
     "./blocks": { "types": "./blocks.d.ts", "import": "./blocks.js" },
-    "./blocks.css": "./blocks.css",
+    "./blocks.css": { "types": "./css.d.ts", "default": "./blocks.css" },
     "./catalog.json": "./catalog.json",
     "./tokens.json": "./tokens.json",
-    "./styles.css": "./styles.css",
-    "./tokens.css": "./tokens.css",
+    "./styles.css": { "types": "./css.d.ts", "default": "./styles.css" },
+    "./tokens.css": { "types": "./css.d.ts", "default": "./tokens.css" },
     "./illustrations/*.svg": "./illustrations/*.svg"
   },
   "peerDependencies": { "react": ">=18.2.0 <20" }

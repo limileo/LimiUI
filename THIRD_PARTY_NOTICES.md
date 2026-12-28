@@ -10,7 +10,7 @@ Run node scripts/land.mjs to regenerate the mask. Normal builds use the committe
 ## Bundled runtimes
 
 The documentation site, standalone HTML preview and prebuilt example apps bundle
-React 19.1.0, React DOM 19.1.0 and scheduler 0.26.0. All three carry the following license.
+React 19.3.1, React DOM 19.3.1 and scheduler 0.28.0. All three carry the following license.
 The component package uses React as a peer dependency.
 
 MIT License

@@ -3,6 +3,7 @@ import { cp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/pr
 import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { zipSync } from 'fflate';
+import { tscPath } from './tsc.mjs';
 
 const require = createRequire(import.meta.url);
 const pin = names => Object.fromEntries(names.map(name => [name, require(name + '/package.json').version]));
@@ -24,6 +25,7 @@ export async function buildKits(filename, version) {
       'pages.ts','sites.css','main.tsx','build.mjs','README.md',
     ] : workflow ? ['workflow.tsx','workflow.css','pages.ts','agent.tsx','analytics.tsx','writing.tsx','save.ts','dashboard.css','data.ts','main.tsx','mark.tsx','build.mjs','README.md'] : standalone ? ['dashboard.tsx','dashboard.css','data.ts','main.tsx','mark.tsx','build.mjs','README.md'] :
       ['server.mjs','service.test.mjs','engine.ts','stream.ts','workspace.tsx','mark.tsx','app.css','build.mjs','README.md', mode === 'research' ? 'interviews.tsx' : 'chat.tsx'];
+    if (standalone) await cp('ui/apps/styles.d.ts', dir + 'styles.d.ts');
     await writeFile(dir + 'language.ts', (await readFile('ui/language.ts', 'utf8')).replaceAll('@/components/ui', 'limiui'));
     for (const file of ['brand.mjs', 'LimiUIlogo.svg']) await cp('ui/apps/' + file, dir + file);
     for (const source of sources) {
@@ -53,7 +55,7 @@ export async function buildKits(filename, version) {
     await symlink(resolve(out + 'package'), dir + 'node_modules/limiui', 'dir');
     try {
       execFileSync(process.execPath, ['build.mjs'], { cwd: dir, stdio: 'inherit' });
-      execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '--noEmit'], { cwd: dir, stdio: 'inherit' });
+      execFileSync(process.execPath, [tscPath(), '--noEmit'], { cwd: dir, stdio: 'inherit' });
     } finally { await rm(dir + 'node_modules', { recursive: true, force: true }); }
 
     const files = {};

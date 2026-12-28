@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
 import { unzipSync } from 'fflate';
 import { build } from 'esbuild';
+import { tscPath } from './tsc.mjs';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 
@@ -26,6 +27,7 @@ async function verifyExamples(cwd) {
   }
   const icons = join(folder, 'icons.tsx');
   await writeFile(icons, `
+    import 'limiui/tokens.css';
     import { Icon, iconNames, FileIcon, getFileIconName, type FileIconName, type IconName, type IconProps } from 'limiui/icons';
     const name: IconName = 'download';
     const props: IconProps = { name, animated: true };
@@ -33,7 +35,7 @@ async function verifyExamples(cwd) {
     export const samples = [<Icon {...props} />, <Icon name={pdf} />, <FileIcon fileName="笔记.md" />, ...iconNames.map(key => <Icon name={key} key={key} />)];
   `);
   files.push(icons);
-  run(cwd,process.execPath,['node_modules/typescript/bin/tsc','--noEmit','--strict','--target','es2022','--lib','esnext,dom,dom.iterable',
+  run(cwd,process.execPath,[tscPath(cwd),'--ignoreConfig','--noEmit','--strict','--target','es2022','--lib','esnext,dom,dom.iterable',
     '--module','esnext','--moduleResolution','bundler','--jsx','react-jsx',...files]);
   const client = join(folder,'compiled.mjs');
   await build({

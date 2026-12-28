@@ -13,7 +13,7 @@
 
 ## 本地验收
 
-执行 `node --test service.test.mjs`，使用临时本机端口运行流式接口与异常回归，无需模型密钥。重新安装依赖后还可以运行 `npm run check` 和 `npm run build` 验证类型与编译。开发环境使用 React 19.1.0、TypeScript 5.8.3、esbuild 0.28.2。
+执行 `node --test service.test.mjs`，使用临时本机端口运行流式接口与异常回归，无需模型密钥。重新安装依赖后还可以运行 `npm run check` 和 `npm run build` 验证类型与编译。开发环境使用 React 19.3.1、TypeScript 7.1.2、esbuild 0.28.2。
 
 历史记录保存在当前浏览器、当前来源下，包含问题和回答。演示资料均为虚构。处理敏感资料前应替换存储与授权机制。
 
