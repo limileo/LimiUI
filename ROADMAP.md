@@ -8,6 +8,8 @@
 
 Edit examples in the [Playground](https://ui.limi.art/playground/?lang=en) or install with `npm install limiui`. Try [one component](docs/getting-started.en.md) or [build a dashboard with a coding assistant](docs/coding-assistants.en.md). Run `npx create-limiui@latest` to start a Vite or Next.js app. Offline packages are optional.
 
+在 [AI 编程工具指南](docs/coding-assistants.md)中接入 MCP、Agent Skill 或 Markdown 参考文档。Connect MCP, the Agent Skill or Markdown references with the [coding assistant guide](docs/coding-assistants.en.md).
+
 ## 当前重点 · In focus
 
 - **接入体验**　跟进从安装到首次渲染的反馈。优先修复导入、样式和服务端渲染问题，把可复现的案例加到测试中。

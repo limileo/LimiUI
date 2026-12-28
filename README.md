@@ -21,7 +21,7 @@
 
 LimiUI includes **89 components**, **10 importable blocks**, **4 source examples**, and **12 application templates**. Start with a date picker or adapt a complete chat workspace, analytics dashboard or product site.
 
-**Working with a coding assistant?** [Set up Codex, Cursor or Claude Code](docs/coding-assistants.en.md) and try a dashboard with a working date range filter.
+**Building with AI?** [Connect the MCP server](docs/coding-assistants.en.md), [use the Agent Skill](skills/limiui/SKILL.md) or share [llms.txt](https://ui.limi.art/llms.txt) with your assistant.
 
 ## Components in action
 

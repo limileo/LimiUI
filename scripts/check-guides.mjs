@@ -12,7 +12,7 @@ assert.equal(manifest.version, version, 'Rebuild before checking the guides');
 const origin = 'http://127.0.0.1:3101';
 const documents = [
   ...readdirSync('.'),
-  ...['docs', 'ui', '.github', 'packages/create-limiui'].flatMap(dir => readdirSync(dir, { recursive: true }).map(file => join(dir, file))),
+  ...['docs', 'ui', '.github', 'packages/create-limiui', 'skills'].flatMap(dir => readdirSync(dir, { recursive: true }).map(file => join(dir, file))),
 ].filter(file => file.endsWith('.md'));
 const markdown = new Map(documents.map(file => [file, read(file)]));
 const prose = text => text.replace(/^```[^\n]*\n[\s\S]*?^```/gm, '');
@@ -32,7 +32,7 @@ for (const [file, text] of markdown) {
     const url = new URL(link, pathToFileURL(file));
     if (url.origin === origin || url.origin === homepage) {
       const target = join('build/ui/site', decodeURIComponent(url.pathname));
-      const asset = url.pathname.startsWith('/downloads/') || url.pathname === '/llms.txt';
+      const asset = url.pathname.startsWith('/downloads/') || /^\/llms(?:-full)?\.txt$/.test(url.pathname) || url.pathname.endsWith('.md');
       assert.ok(existsSync(asset ? target : target + '/index.html'), label);
     } else if (url.origin === 'https://github.com' && url.pathname === '/limileo/LimiUI/issues/new' && url.searchParams.has('template')) {
       const template = url.searchParams.get('template');

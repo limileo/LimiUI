@@ -4,6 +4,55 @@
 
 Have your assistant inspect the installed catalog before it generates UI. This example uses LimiUI 1.0.0 with React 18.2 through 19 and an ESM bundler with CSS support. For a new app, follow the [quick start](getting-started.en.md) first.
 
+## Connect the MCP server
+
+The [local server](../scripts/limiui-mcp.mjs) uses stdio and offers four read-only tools. It reads the catalog, design tokens and block declarations at startup. It runs from a checkout with Node.js 22.12+.
+
+```sh
+git clone https://github.com/limileo/LimiUI.git
+cd LimiUI
+npm ci
+npm run build
+```
+
+For [Codex CLI](https://developers.openai.com/codex/mcp/), run this from the checkout in a POSIX shell to register the built catalog. Keep the checkout in place. Remove the registration with `codex mcp remove limiui`.
+
+```sh
+codex mcp add limiui -- node "$PWD/scripts/limiui-mcp.mjs"
+```
+
+To use an app’s installed version, append `--project /absolute/path/my-app` to the command. The server stops if it cannot load that project’s catalog. Restart after changing versions. For clients using `mcpServers` JSON, merge the following entry into the existing configuration and replace both paths. Omit the last two arguments to use the repository build.
+
+```json
+{
+  "mcpServers": {
+    "limiui": {
+      "command": "node",
+      "args": ["/absolute/path/LimiUI/scripts/limiui-mcp.mjs", "--project", "/absolute/path/my-app"]
+    }
+  }
+}
+```
+
+Try asking “Find the chat input, inspect its props, show the TSX and look up table radius tokens.” Expect `search_components` to return `blocks/composer`, `get_component` to include `AIComposerProps`, `get_example` to return TSX and `get_tokens` to return matching variables with group `light` and filter `radius`. All four return the catalog version in structured results.
+
+## Use the Agent Skill
+
+Copy the entire [skill folder](../skills/limiui/SKILL.md), including `scripts/`, to `.agents/skills/limiui` in the app for [Codex](https://developers.openai.com/codex/skills/). Check for an existing copy first. Start a new session and ask “Use $limiui to add a chat composer with attachments.” The skill also works without MCP. Try its helper from the app root after installing LimiUI.
+
+```sh
+node .agents/skills/limiui/scripts/lookup.mjs search "chat input"
+node .agents/skills/limiui/scripts/lookup.mjs component AIComposer
+node .agents/skills/limiui/scripts/lookup.mjs example blocks/composer
+node .agents/skills/limiui/scripts/lookup.mjs tokens light radius
+```
+
+## Share a reference link
+
+Give a web-enabled assistant the [short index](https://ui.limi.art/llms.txt), a [single Markdown example](https://ui.limi.art/blocks/composer.md) or the [complete reference](https://ui.limi.art/llms-full.txt). Use the short index for discovery and fetch just the examples you need.
+
+The ChatAssistant recipe in `limiui@1.0.0` contains an older sample reply about downloads. The repository example now uses npm. Follow the quick start for installation.
+
 ## Share project instructions
 
 For a new app, run `npx create-limiui@latest` and select your assistants. You can also pass any combination with `--tools codex,cursor,claude`. Only the requested files are written in the new directory.
@@ -28,7 +77,7 @@ npm install limiui
 node -e 'const {demos}=require("limiui/catalog.json"); console.log(demos.find(d => d.name === "LineChart").example)'
 ```
 
-Each entry in `demos` contains `name`, `kind`, `props` and `example`. Import components from `limiui`, icons from `limiui/icons` and blocks from `limiui/blocks`. Copy entries of kind `recipe` into your app. Use the [online text index](https://ui.limi.art/llms.txt) to find more documentation. Follow the installed exports and type declarations if versions differ.
+Each entry in `demos` contains `name`, `kind` and `example`. Component entries include `props`. Check `blocks.d.ts` for block signatures. Import components from `limiui`, icons from `limiui/icons` and blocks from `limiui/blocks`. Copy entries of kind `recipe` into your app. Use the [online text index](https://ui.limi.art/llms.txt) to find more documentation. Follow the installed exports and type declarations if versions differ.
 
 ## Try a request dashboard
 

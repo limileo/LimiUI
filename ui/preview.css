@@ -923,6 +923,9 @@ h1 { font-size: 36px; font-weight: 620; letter-spacing: -.04em; line-height: 1.2
 .playground .sample:has(.limi-composer-workspace) { width: min(100% - 24px, 660px); }
 .recipes .playground .sample:has(.limi-composer-workspace) { width: min(100% - 20px, 740px); }
 
+.assistant-options { margin-block: 18px; }
+.assistant-options > * { max-width: 100%; }
+.assistant-options ~ .limi-text-link { align-items: center; gap: 6px; }
 .starter-options { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 20px; }
 .starter-options > * { max-width: 100%; min-width: 0; }
 .locale-sample {

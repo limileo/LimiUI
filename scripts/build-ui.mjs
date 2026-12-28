@@ -11,6 +11,7 @@ import { checksum } from './checksum.mjs';
 import { brandDefines, favicon } from '../ui/apps/brand.mjs';
 import { sitePaths } from './site-url.mjs';
 import { buildPlayground } from './build-playground.mjs';
+import { buildAiDocs } from './build-ai-docs.mjs';
 import { buildKits } from './kit-ui.mjs';
 
 const source = 'src/components/ui';
@@ -118,6 +119,7 @@ for (const dir of ['examples','blocks','playground']) {
 await build({
   stdin: { contents: `
     export { LimiProvider } from '@/components/ui';
+    export { englishCatalog } from './ui/catalog-en';
     export { entries, groups, recipes } from './ui/catalog';
     export { blocks, blockCatalog, canonicalRoute, destinations, pathFor, positionPage, routeFor, tasks, tokenSections } from './ui/products';
     export { TokenIndex, Tokens } from './ui/reference';
@@ -128,7 +130,7 @@ await build({
   outfile: 'build/ui/types/public.mjs', alias, bundle: true, external: ['react'], format: 'esm', jsx: 'automatic',
   define: { ...brandDefines, UI_ICON_CSS: JSON.stringify(iconCSS), UI_AVATAR_PHOTO: JSON.stringify(avatarPhoto) },
 });
-const {entries, groups, recipes, blocks, destinations, pathFor, tasks, iconSource} = await import('../build/ui/types/public.mjs');
+const {englishCatalog, entries, groups, recipes, blocks, destinations, pathFor, tasks, iconSource} = await import('../build/ui/types/public.mjs');
 const demos = [
   ...groups.flatMap(g => g.items.map(item => ({...item, group: g.id, kind: 'component'}))),
   ...blocks.map(item => ({...item, id: 'blocks/' + item.id, kind: 'block'})),
@@ -205,15 +207,10 @@ const routes = [
     .map(([key,title]) => ['illustrations/' + key,title,'LimiUI 智能助手场景插画']),
 ];
 if (new Set(routes.map(([id]) => pathFor(id,entries))).size !== routes.length) throw Error('Duplicate site route');
-const guide = [
-  '# LimiUI ' + version, '', '> ' + displayName + ' — ' + destinations[0][2] + '。', '',
-  '- [组件索引与独立示例](/catalog.json)', '- [设计变量](/tokens.json)', '- [使用说明](/README.md)', '- [设计和交互规则](/STYLE.md)',
-  '- [MIT 许可](/LICENSE.txt)', '- [第三方声明](/THIRD_PARTY_NOTICES.md)',
-  '- [动效](/MOTION.md)', '- [插画](/ILLUSTRATIONS.md)', '- [npm](https://www.npmjs.com/package/' + name + ') · `npm install ' + name + '`',
-  '- [新建项目](https://www.npmjs.com/package/create-limiui) · `npx create-limiui@latest`', '',
-  ...routes.map(([id,title,desc]) => '- [' + title + '](' + pathFor(id, entries) + ') ' + desc),
-];
-await writeFile(site + '/llms.txt', guide.join('\n').replaceAll('](/', '](' + publicPath('/')) + '\n');
+await buildAiDocs({
+  site, target, homepage, publicPath, demos, routes, englishCatalog,
+  pathFor: id => pathFor(id, entries),
+});
 const css = (await Promise.all([target + '/styles.css', target + '/blocks.css', 'ui/preview.css', 'ui/motion.css',
   'ui/live/playground.css', 'ui/market.css', 'ui/home.css', 'ui/studio.css', 'ui/lab.css', 'ui/apps/app.css', 'ui/apps/dashboard/dashboard.css','ui/apps/workflow/workflow.css','ui/apps/sites/sites.css'].map(read))).join('\n');
 async function buildClient(online) {
@@ -271,6 +268,7 @@ for (const [id,label,desc] of routes) {
   const doc = demos.find(d => d.id === id);
   const html = head(true, id === 'home' ? homeTitle : title + ' · LimiUI', desc) +
     '<link rel="canonical" href="' + homepage + pathFor(id, entries) + '">' +
+    (doc ? '<link rel="alternate" type="text/markdown" href="' + publicPath(doc.path) + '.md">' : '') +
     '<link rel="stylesheet" href="' + styleUrl + '">' +
     '<script defer src="' + scriptUrl + '"></script></head><body><div id="root"><noscript><main><h1>' + escape(title) +
     '</h1><p>' + escape(desc) + '</p>' + (doc ? '<pre>' + escape(doc.example) + '</pre>' : '') +

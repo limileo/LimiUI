@@ -107,6 +107,12 @@ try {
       if (path === 'guide') {
         assert.equal(await page.locator('.document pre').first().textContent(), 'npm install limiui');
         assert.doesNotMatch(await page.locator('body').innerText(), /npm install \.\/limiui-/);
+        const assistant = page.locator('.assistant-options').locator('..');
+        for (const [label, expected] of [['Agent Skill', '$limiui'], ['llms.txt', 'https://ui.limi.art/llms.txt'], ['MCP', 'codex mcp add limiui']]) {
+          await assistant.getByRole('button', { name: label, exact: true }).click();
+          assert.ok((await assistant.locator('pre').textContent()).includes(expected));
+        }
+        assert.ok((await assistant.locator('a').getAttribute('href')).endsWith(lang === 'en' ? 'coding-assistants.en.md' : 'coding-assistants.md'));
       }
       if (!path || path === 'plans') {
         const actions = page.locator(path ? '.kit-grid .market-actions' : '.store-end .market-actions');

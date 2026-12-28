@@ -296,6 +296,34 @@ export function Tokens() {
   </div>;
 }
 
+function CodingAssistants() {
+  const [method, setMethod] = useState<'mcp' | 'skill' | 'index'>('mcp');
+  const guide = 'https://github.com/limileo/LimiUI/blob/main/docs/coding-assistants' + (isEnglish ? '.en' : '') + '.md';
+  return <Section title={siteText('AI 编程工具', 'AI coding tools')}>
+    <div className="assistant-options">
+      <SegmentedControl label={siteText('接入方式', 'Integration')} value={method} onChange={setMethod}
+        options={[{ value: 'mcp', label: 'MCP' }, { value: 'skill', label: 'Agent Skill' }, { value: 'index', label: 'llms.txt' }]} />
+    </div>
+    {method === 'mcp' ? <>
+      <p>{siteText('用 Codex CLI 注册本地只读服务，让助手按需查询组件、属性、示例和设计变量。以下命令使用仓库构建的目录。', 'Register a read-only local server with Codex CLI to look up components, props, examples and design tokens. These commands use the catalog built from the repository.')}</p>
+      <Code key={method} language="Shell" text={`git clone https://github.com/limileo/LimiUI.git
+cd LimiUI
+npm ci
+npm run build
+codex mcp add limiui -- node "$PWD/scripts/limiui-mcp.mjs"`} />
+    </> : method === 'skill' ? <>
+      <p>{siteText('将仓库中的 skills/limiui 整个目录复制到应用的 .agents/skills/limiui。打开新的 Codex 会话，试试下面的提示词。', 'Copy the entire skills/limiui folder from the repository into .agents/skills/limiui in your app. Try this prompt in a new Codex session.')}</p>
+      <Code key={method} language={siteText('提示词', 'Prompt')} text={siteText('$limiui 请查看项目安装的 AIComposer 示例，接入附件队列和推理强度选择，然后运行类型检查。', 'Use $limiui to inspect the installed AIComposer example, add an attachment queue and reasoning controls, then run the type check.')} />
+    </> : <>
+      <p>{siteText('将索引链接发给能读取网页的助手。每个条目都提供 Markdown 文档和完整 TSX 示例。', 'Share this index with a web-enabled assistant. Each entry links to Markdown documentation with a complete TSX example.')}</p>
+      <Code key={method} language="URL" text="https://ui.limi.art/llms.txt" />
+    </>}
+    <a className="limi-text-link" href={guide} target="_blank" rel="noopener noreferrer">
+      {siteText('查看完整接入指南', 'Read the integration guide')} <Icon name="arrow" size={15} />
+    </a>
+  </Section>;
+}
+
 export function Guide() {
   const [locale, setLocale] = useState<LimiLocale>(siteLocale);
   const [starter, setStarter] = useState<'blank' | 'ai' | 'dashboard'>('blank');
@@ -336,6 +364,7 @@ npm run dev`} />
             : siteText('打开终端显示的地址，编辑 Welcome.tsx 查看变化。', 'Open the URL in your terminal and edit Welcome.tsx to see your changes.')}</p>
         <p>{siteText('如需配置 Codex、Cursor 或 Claude Code，单独运行 ', 'To choose project rules for Codex, Cursor or Claude Code, run ')}<code>npx create-limiui@latest</code>{siteText('，按提示选择。', ' and follow the prompts.')}</p>
       </Section>
+      {!UI_ARCHIVE && <CodingAssistants />}
       {UI_ARCHIVE && <Section title={siteText('可选的离线安装', 'Optional archive install')}>
         <p>{siteText('如果使用下载的组件包，将它放在项目根目录，改用以下命令安装。样式和组件的引入方式相同。', 'To install from a download instead, place the archive in your project root and run the command below. Use the same style and component imports.')}</p>
         <Download />

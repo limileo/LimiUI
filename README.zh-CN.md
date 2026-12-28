@@ -21,7 +21,7 @@
 
 LimiUI 提供 **89 个组件**、**10 个可导入模块**、**4 个源码示例**和 **12 套应用模板**。你可以只引入一个日期选择器，也可以直接改造完整的对话工作台、数据看板或产品主页。
 
-**使用 AI 编程工具？** [配置 Codex、Cursor 或 Claude Code](docs/coding-assistants.md)，用一个能切换统计周期的数据看板验证接入。
+**使用 AI 编程工具？** [接入 MCP 服务](docs/coding-assistants.md)、[使用 Agent Skill](skills/limiui/SKILL.md)，或把 [llms.txt](https://ui.limi.art/llms.txt) 发给助手。
 
 ## 组件实录
 

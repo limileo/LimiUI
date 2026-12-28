@@ -99,7 +99,18 @@ for (const page of inventory(site).filter(file => file.endsWith('/index.html')))
   for (const url of assetUrls) assert.ok(html.includes('"' + url + '"'), page);
   assert.ok(html.includes('rel="canonical" href="' + homepage + '/'), page);
 }
-for (const { id, path } of json(site + 'catalog.json').demos) {
+const aiIndex = readFileSync(site + 'llms.txt', 'utf8');
+const aiFull = readFileSync(site + 'llms-full.txt', 'utf8');
+for (const [, link] of aiIndex.matchAll(/\]\((\/[^)?]+)/g)) {
+  assert.ok(link.startsWith(route('/')), link);
+  const target = site + link.slice(base.length + 1);
+  assert.ok(existsSync(target) || existsSync(target + '/index.html'), link);
+}
+for (const { id, path, example } of json(site + 'catalog.json').demos) {
+  const reference = readFileSync(site + path.slice(base.length + 1) + '.md', 'utf8');
+  assert.ok(aiIndex.includes('](' + path + '.md)'), path);
+  assert.ok(reference.includes(example.trimEnd()) && aiFull.includes(reference), path);
+  assert.ok(reference.includes(homepage + route('/playground/?example=') + encodeURIComponent(id)), id);
   const key = id.replace(/^recipes\//, '');
   const file = (key.startsWith('blocks/') ? 'ui/' : 'ui/examples/') + key + '.tsx';
   assert.equal(json(site + 'assets/examples/' + key + '.json'), readFileSync(file, 'utf8'), file);

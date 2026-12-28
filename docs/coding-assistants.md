@@ -4,6 +4,55 @@
 
 在已有的 React 项目中，让编程工具先读本地组件目录，再生成界面。以下示例使用 LimiUI 1.0.0，支持 React 18.2 到 19 和能处理 CSS 的 ESM 构建工具。新项目可先按[快速开始](getting-started.md)配置。
 
+## 接入 MCP 服务
+
+[本地服务](../scripts/limiui-mcp.mjs)通过标准输入输出通信，提供四个只读工具。启动时读取组件目录、设计变量和组合模块声明。使用 Node.js 22.12 或以上版本，从仓库运行。
+
+```sh
+git clone https://github.com/limileo/LimiUI.git
+cd LimiUI
+npm ci
+npm run build
+```
+
+使用 [Codex CLI](https://developers.openai.com/codex/mcp/) 时，在仓库目录的 POSIX 终端执行下方命令，注册仓库构建的组件目录。注册后请保留该目录。需要移除配置时执行 `codex mcp remove limiui`。
+
+```sh
+codex mcp add limiui -- node "$PWD/scripts/limiui-mcp.mjs"
+```
+
+要查询业务项目安装的版本，在命令末尾追加 `--project /absolute/path/my-app`。如果读不到指定项目的目录，服务会停止启动。升级版本后请重启服务。使用 `mcpServers` JSON 的客户端可合并以下配置，并替换两个绝对路径。删除最后两个参数即可改用仓库构建的目录。
+
+```json
+{
+  "mcpServers": {
+    "limiui": {
+      "command": "node",
+      "args": ["/absolute/path/LimiUI/scripts/limiui-mcp.mjs", "--project", "/absolute/path/my-app"]
+    }
+  }
+}
+```
+
+试着问助手「找到智能输入框，查看属性和 TSX 示例，再查一下表格的圆角变量」。`search_components` 应找到 `blocks/composer`，`get_component` 应返回 `AIComposerProps`，`get_example` 应返回 TSX，`get_tokens` 应能用 `light` 分组和 `radius` 关键词查到对应变量。四个工具的结构化结果均包含目录版本。
+
+## 使用 Agent Skill
+
+使用 [技能目录](../skills/limiui/SKILL.md) 时请保留 `scripts/`。在应用项目中先检查是否有同名技能，再把整个目录复制到 `.agents/skills/limiui`，供 [Codex](https://developers.openai.com/codex/skills/) 发现。在新会话里试试「用 $limiui 添加带附件的对话输入框」。未配置 MCP 时也能使用。安装 LimiUI 后，可在应用根目录直接验证查询脚本。
+
+```sh
+node .agents/skills/limiui/scripts/lookup.mjs search "chat input"
+node .agents/skills/limiui/scripts/lookup.mjs component AIComposer
+node .agents/skills/limiui/scripts/lookup.mjs example blocks/composer
+node .agents/skills/limiui/scripts/lookup.mjs tokens light radius
+```
+
+## 分享文档链接
+
+可以把[精简索引](https://ui.limi.art/llms.txt)、[单个 Markdown 示例](https://ui.limi.art/blocks/composer.md)或[完整参考](https://ui.limi.art/llms-full.txt)发给能读取网页的助手。建议从精简索引找到条目，再按需读取示例。
+
+`limiui@1.0.0` 的 ChatAssistant 示例保留了早期的下载提示。仓库中的示例已改用 npm。安装时请以快速开始指南为准。
+
 ## 让工具读到项目规则
 
 新建项目时可以先运行 `npx create-limiui@latest`，在向导中选择助手。也可用 `--tools codex,cursor,claude` 指定任意组合。只在新目录写入所选规则。
@@ -28,7 +77,7 @@ npm install limiui
 node -e 'const {demos}=require("limiui/catalog.json"); console.log(demos.find(d => d.name === "LineChart").example)'
 ```
 
-`demos` 中每项都有 `name`、`kind`、`props` 和 `example`。组件从 `limiui` 导入，图标从 `limiui/icons` 导入，组合模块从 `limiui/blocks` 导入。`recipe` 是可复制的源码示例。可以通过[官网文本索引](https://ui.limi.art/llms.txt)查找文档，版本有差异时以本地包的导出和类型声明为准。
+`demos` 中每项都有 `name`、`kind` 和 `example`。基础组件还提供 `props`，组合模块的类型签名可查阅 `blocks.d.ts`。组件从 `limiui` 导入，图标从 `limiui/icons` 导入，组合模块从 `limiui/blocks` 导入。`recipe` 是可复制的源码示例。可以通过[官网文本索引](https://ui.limi.art/llms.txt)查找文档，版本有差异时以本地包的导出和类型声明为准。
 
 ## 试着生成一个请求看板
 

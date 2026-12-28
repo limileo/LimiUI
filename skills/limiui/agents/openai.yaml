@@ -1,0 +1,4 @@
+interface:
+  display_name: "LimiUI"
+  short_description: "Build React UIs with verified LimiUI examples"
+  default_prompt: "Use $limiui to build a React dashboard with a date filter from the installed LimiUI catalog."
