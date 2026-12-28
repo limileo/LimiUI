@@ -1,0 +1,340 @@
+/* 旧版控制台 class 和新组件共用配色。 */
+@utility limi-primary {
+  border-color: var(--limi-action);
+  background-color: var(--limi-action);
+  color: var(--limi-action-text);
+}
+
+@utility limi-primary-hover {
+  border-color: var(--limi-action-hover);
+  background-color: var(--limi-action-hover);
+}
+
+@utility limi-secondary {
+  border: var(--limi-control-border-width) solid var(--filter-line, var(--filter-border-color, var(--limi-border-control)));
+  background-color: var(--limi-surface);
+  color: var(--limi-fg);
+}
+
+@utility limi-secondary-hover {
+  border-color: var(--filter-line, var(--limi-border-control));
+  background-color: var(--limi-surface-muted);
+}
+
+@utility limi-card-surface {
+  --filter-border-color: var(--limi-border-control);
+  --squircle-radius: var(--limi-radius-card);
+  @apply squircle;
+  min-width: 0;
+  background-color: var(--console-card-surface, var(--limi-surface));
+}
+
+@layer components {
+  .limi-size-sm { --filter-height: var(--limi-height-sm); }
+  .limi-size-md { --filter-height: var(--limi-height-md); }
+  .limi-size-lg { --filter-height: var(--limi-height-lg); }
+  .limi-size-hero { --filter-height: var(--limi-height-hero); }
+
+  /* 控件下方的说明或结果。保留可播报的空节点，仅在有内容时留出间距。 */
+  .limi-control-note {
+    display: block;
+    margin: 0;
+    font: var(--limi-font-caption);
+    color: var(--limi-fg-muted);
+    overflow-wrap: anywhere;
+  }
+  .limi-control-note:not(:empty) { margin-block-start: var(--limi-space-3); }
+  .limi-control-note[data-compact="true"]:not(:empty) { margin-block-start: var(--limi-space-2); }
+
+  .limi-toolbar {
+    display: flex;
+    gap: var(--limi-space-2);
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .limi-toolbar > :where(.filter-control, .filter-search, .limi-select-root) {
+    flex: 1 1 7rem;
+    width: auto;
+  }
+
+  .limi-segments {
+    align-self: center;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+  }
+
+  .limi-segments .filter-segment {
+    min-height: calc(var(--filter-height, var(--limi-height-md)) - 0.375rem);
+  }
+
+  .limi-button {
+    @apply filter-action;
+    --limi-button-gap: 0.375rem;
+    /* Preserve the size token for one line. At tight widths, grow with the label. */
+    max-inline-size: 100%;
+    min-block-size: var(--filter-height, var(--filter-default-height, var(--limi-height-md)));
+    block-size: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    gap: var(--limi-button-gap);
+    padding: 0.25rem 0.875rem;
+    font: 500 var(--limi-text-body)/1.25rem var(--limi-font-sans);
+    letter-spacing: 0.0015em;
+    text-decoration: none;
+  }
+
+  .limi-button.limi-size-sm { padding-inline: 0.75rem; }
+  .limi-button.limi-size-lg { padding-inline: 1.25rem; }
+
+  .limi-button.limi-size-hero {
+    --squircle-radius: var(--limi-radius-action);
+    min-inline-size: 8.25rem;
+    min-block-size: var(--limi-height-hero);
+    height: auto;
+    padding-inline: var(--limi-space-8);
+  }
+
+  .limi-button.limi-size-hero:not(.limi-button-secondary) { border: 0 solid currentColor; }
+
+  .limi-button-primary { @apply limi-primary; }
+  .limi-button-secondary { @apply limi-secondary; }
+  .limi-button-soft { background-color: var(--limi-soft); color: var(--limi-fg); }
+  .limi-button-ghost { color: var(--limi-fg); }
+  .limi-button-danger { background-color: var(--limi-error-600); color: white; }
+  .limi-button:is(.limi-button-secondary, .limi-button-soft, .limi-button-ghost)[aria-pressed="true"] {
+    color: var(--limi-on-selected);
+    background-color: var(--limi-selected);
+    border-color: var(--limi-selected);
+  }
+
+  .limi-button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .limi-button[aria-busy="true"] { cursor: progress; }
+  .limi-button:active:not(:disabled) {
+    opacity: 0.84;
+  }
+  .limi-button.limi-button-soft:active:not(:disabled, [aria-pressed="true"]) { background-color: var(--limi-soft-active); opacity: 1; }
+
+  .limi-text-link {
+    color: var(--limi-fg);
+    text-decoration: none;
+  }
+
+  .limi-text-link:is(:hover, :focus-visible) { color: var(--limi-fg-muted); }
+
+  .limi-button:focus-visible,
+  .limi-text-link:focus-visible,
+  .limi-dialog-close:focus-visible {
+    outline: 2px solid var(--limi-highlight);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .limi-button:is(.limi-button-primary, .limi-button-danger):hover:not(:active, :disabled) {
+      box-shadow: var(--limi-shadow-control);
+    }
+    .limi-button-primary:hover:not(:active, :disabled) { @apply limi-primary-hover; }
+    .limi-button-secondary:hover:not(:active, :disabled, [aria-pressed="true"]) { @apply limi-secondary-hover; }
+    .limi-button-soft:hover:not(:active, :disabled, [aria-pressed="true"]) { background-color: var(--limi-soft-hover); }
+    .limi-button-ghost:hover:not(:active, :disabled, [aria-pressed="true"]) { background-color: var(--limi-soft); }
+    .limi-button:is(.limi-button-secondary, .limi-button-soft, .limi-button-ghost)[aria-pressed="true"]:hover:not(:active, :disabled) {
+      background-color: var(--limi-action-hover);
+      border-color: var(--limi-action-hover);
+    }
+    .limi-button-danger:hover:not(:active, :disabled) { background-color: #b42318; }
+  }
+
+  /* 持续挂载加载位，让图标和间距一起收放。空闲时不运行旋转动画。 */
+  .limi-button-loader {
+    display: inline-grid;
+    pointer-events: none;
+    justify-content: center;
+    flex: none;
+    place-items: center;
+    width: 1em;
+    transition: width var(--limi-motion-enter), margin-inline-end var(--limi-motion-enter), opacity var(--limi-motion-enter);
+  }
+  .limi-button-loader[data-visible="false"] {
+    width: 0;
+    margin-inline-end: calc(-1 * var(--limi-button-gap));
+    opacity: 0;
+    transition: width var(--limi-motion-exit), margin-inline-end var(--limi-motion-exit), opacity var(--limi-motion-exit);
+  }
+  .limi-button-loader[data-visible="false"] .limi-spinner { animation: none; }
+  .limi-spinner {
+    box-sizing: border-box;
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .limi-spinner { animation: limi-spin var(--limi-time-spin) linear infinite; }
+    [data-motion="reduced"] .limi-spinner { animation: none; }
+  }
+  @keyframes limi-spin { to { transform: rotate(1turn); } }
+
+  .limi-card,
+  .limi-table-wrap,
+  .limi-dialog {
+    @apply limi-card-surface;
+    box-sizing: border-box;
+    font-family: var(--limi-font-sans);
+    color: var(--limi-fg);
+  }
+
+  .limi-card { padding: var(--limi-space-5); }
+  .limi-card-muted, .limi-card-panel { background-color: var(--limi-surface-muted); }
+  .limi-card-panel { --squircle-radius: var(--limi-radius-panel); }
+  .limi-card-outline, .limi-table-wrap { border: 1px solid var(--limi-border-surface); }
+
+  .limi-card-promo {
+    --squircle-radius: var(--limi-radius-panel);
+    background:
+      radial-gradient(ellipse at 100% 100%, rgb(148 216 224 / 62%), transparent 57%),
+      radial-gradient(ellipse at 12% 0%, rgb(255 255 255 / 92%), transparent 72%),
+      linear-gradient(168deg, #f9fbfa, #edf5f6 54%, #d8eff1);
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 96%),
+      inset 0 0 0 1px rgb(255 255 255 / 70%),
+      var(--limi-shadow-raised);
+  }
+
+  :where([data-theme="dark"]) .limi-card-promo {
+    background:
+      radial-gradient(ellipse at 95% 100%, rgb(56 111 118 / 66%), transparent 62%),
+      linear-gradient(160deg, #2b3338, #192529);
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 18%),
+      inset 0 0 0 1px rgb(255 255 255 / 9%),
+      var(--limi-shadow-raised);
+  }
+
+  .limi-badge {
+    --squircle-radius: 5px;
+    @apply squircle;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.1875rem 0.5rem;
+    font: 500 var(--limi-text-caption)/1rem var(--limi-font-sans);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--limi-fg);
+    background-color: var(--limi-surface-muted);
+  }
+
+  .limi-badge-info { color: var(--limi-link); }
+  .limi-badge-success { color: var(--limi-positive); }
+  .limi-badge-danger { color: var(--limi-negative); }
+  .limi-badge:is(.limi-badge-info, .limi-badge-success, .limi-badge-danger) {
+    background-color: color-mix(in srgb, currentColor 9%, var(--limi-surface));
+  }
+  .limi-badge-warning { color: var(--limi-warning-text); background: var(--limi-warning-surface); }
+  .limi-badge-recommended {
+    color: var(--limi-on-recommended);
+    background-color: var(--limi-recommended);
+    font-weight: 600;
+  }
+
+  .limi-metric {
+    min-width: 0;
+    font-family: var(--limi-font-sans);
+    color: var(--limi-fg);
+  }
+  .limi-metric-value { @apply limi-metric-type; white-space: nowrap; }
+  .limi-metric-label { @apply limi-metric-caption; margin-top: 0.375rem; }
+
+  @media (min-width: 640px) {
+    .limi-metric-label { font-size: var(--limi-text-body); line-height: 1.25rem; }
+  }
+
+  .limi-table-wrap {
+    --squircle-radius: var(--limi-radius-table);
+    overflow-x: auto;
+    box-shadow: var(--limi-shadow-none);
+  }
+  .limi-table-wrap > table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--limi-text-body);
+    line-height: 1.25rem;
+    text-align: start;
+    font-variant-numeric: tabular-nums;
+  }
+  .limi-table-wrap :where(th, td) {
+    padding: var(--limi-space-3) var(--limi-space-4);
+    text-align: inherit;
+    white-space: nowrap;
+  }
+  .limi-table-wrap th {
+    font-size: var(--limi-text-caption);
+    font-weight: 500;
+    color: var(--limi-fg-muted);
+    background-color: color-mix(in srgb, var(--limi-fg) 4%, var(--console-card-surface, var(--limi-surface)));
+  }
+  .limi-table-wrap :where(thead, tr:not(:last-child)) { border-bottom: 1px solid var(--limi-border-divider); }
+
+  .limi-dialog {
+    --squircle-radius: var(--limi-radius-dialog);
+    --limi-dialog-rest: translateY(12px) scale(0.975);
+    --limi-dialog-in: var(--limi-time-move);
+    --limi-dialog-out: var(--limi-time-exit);
+    width: min(32.5rem, 100% - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    padding: 0;
+    margin: auto;
+    border: 0;
+    background-color: var(--limi-surface);
+    box-shadow: var(--limi-shadow-modal);
+    opacity: 0;
+    transform: var(--limi-dialog-rest);
+    transition:
+      opacity var(--limi-motion-exit),
+      transform var(--limi-dialog-out) var(--limi-ease-out);
+  }
+  .limi-dialog[open][data-state="open"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--limi-motion-enter),
+      transform var(--limi-dialog-in) var(--limi-ease-in);
+  }
+  .limi-dialog::backdrop {
+    background-color: rgb(0 0 0 / 20%);
+    opacity: 0;
+    transition: opacity var(--limi-motion-exit);
+  }
+  :where([data-theme="dark"]) .limi-dialog::backdrop { background-color: rgb(0 0 0 / 45%); }
+  .limi-dialog[open][data-state="open"]::backdrop {
+    opacity: 1;
+    transition: opacity var(--limi-motion-enter);
+  }
+  @starting-style {
+    .limi-dialog[open][data-state="open"] { opacity: 0; transform: var(--limi-dialog-rest); }
+    .limi-dialog[open][data-state="open"]::backdrop { opacity: 0; }
+  }
+  html:has(.limi-dialog[open]) { overflow: hidden; }
+  .limi-dialog-body { padding: clamp(var(--limi-space-5), 5vw, var(--limi-space-8)); }
+  .limi-dialog-body > h2 { font: 600 var(--limi-text-title)/1.75rem var(--limi-font-sans); margin: 0 0 1rem; padding-inline-end: 2.25rem; }
+  .limi-dialog-body > p { font: 400 var(--limi-text-body)/1.4 var(--limi-font-sans); color: var(--limi-fg-muted); margin: -0.5rem 0 var(--limi-space-6); }
+  .limi-dialog-close {
+    position: absolute;
+    top: 1rem;
+    inset-inline-end: 1rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 50%;
+    color: var(--limi-fg-muted);
+    background-color: var(--limi-soft);
+  }
+  .limi-dialog-close:hover { color: var(--limi-fg); background-color: var(--limi-soft-hover); }
+}

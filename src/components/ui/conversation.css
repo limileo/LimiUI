@@ -1,0 +1,246 @@
+@layer components {
+  .limi-bubble,
+  .limi-sender,
+  .limi-conversations,
+  .limi-prompts,
+  .limi-attachments {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    gap: var(--limi-space-2);
+    color: var(--limi-fg);
+    font: 400 var(--limi-text-body)/1.5 var(--limi-font-sans);
+    overflow-wrap: anywhere;
+  }
+
+  .limi-bubble { align-items: flex-start; }
+  .limi-bubble-user { flex-direction: row-reverse; }
+  .limi-bubble-body {
+    --squircle-radius: var(--limi-radius-action);
+    @apply squircle;
+    box-sizing: border-box;
+    max-width: 88%;
+    min-width: 0;
+    padding: var(--limi-space-2) var(--limi-space-3);
+    white-space: pre-wrap;
+    background-color: var(--limi-soft);
+  }
+  .limi-bubble[data-appear="true"] .limi-bubble-body {
+    transform-origin: bottom left;
+    transition: transform var(--limi-time-move) var(--limi-ease-in),
+      opacity var(--limi-motion-enter);
+  }
+  .limi-bubble-user .limi-bubble-body {
+    transform-origin: bottom right;
+    background-color: color-mix(in srgb, var(--limi-highlight) 8%, var(--limi-surface));
+  }
+  @starting-style {
+    .limi-bubble[data-appear="true"] .limi-bubble-body {
+      opacity: 0;
+      transform: translateY(8px) scale(.985);
+    }
+  }
+  .limi-bubble-body > .limi-spinner,
+  .limi-bubble-body > .limi-ai-head > .limi-spinner {
+    display: inline-block;
+    vertical-align: -0.125em;
+    color: var(--limi-fg-muted);
+  }
+
+  .limi-bubble-body[data-fold] {
+    --ai-indent: calc(var(--limi-row-inset) + 14px + 6px);
+    padding: 0;
+  }
+  .limi-bubble-body[data-fold] > .limi-ai-head {
+    gap: 6px;
+    padding: var(--limi-space-2) var(--limi-row-inset);
+    text-align: start;
+    line-height: 1.5;
+    border-radius: inherit;
+    corner-shape: inherit;
+  }
+  .limi-bubble-body[data-fold] > .limi-ai-head > .limi-ai-chevron {
+    order: -1;
+    margin-block: calc((1.5em - 14px) / 2);
+    font-size: inherit;
+  }
+  .limi-bubble-body[data-fold] > .limi-ai-head > .limi-spinner { flex: none; align-self: center; }
+  .limi-bubble-body[data-fold] > .limi-ai-details > div > .limi-ai-content {
+    padding: 0 var(--limi-row-inset) var(--limi-space-2) 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .limi-chat-control {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    box-sizing: border-box;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--limi-space-2);
+    margin: 0;
+    padding: var(--limi-space-1) var(--limi-row-inset);
+    min-height: var(--limi-height-md);
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .limi-chat-control:disabled { opacity: 0.5; cursor: not-allowed; }
+  .limi-chat-control:focus-visible {
+    outline: 2px solid var(--limi-highlight);
+    outline-offset: 2px;
+  }
+  .limi-chat-control > svg, .limi-attachment > svg { flex: none; }
+
+  .limi-sender {
+    --squircle-radius: var(--limi-radius-card);
+    @apply squircle;
+    flex-direction: column;
+    background-color: var(--limi-surface);
+    padding: calc(var(--limi-space-3) + 1px - var(--limi-field-border-width));
+    transition: border-color var(--limi-motion-rest), background-color var(--limi-motion-rest),
+      box-shadow var(--limi-motion-rest);
+  }
+  .limi-sender:focus-within {
+    --limi-field-line: var(--limi-highlight);
+  }
+  .limi-sender > textarea {
+    min-width: 0;
+    resize: none;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+    outline: none;
+    font: inherit;
+    color: inherit;
+  }
+  .limi-sender > textarea::placeholder { color: var(--limi-fg-muted); opacity: 1; }
+  .limi-sender > textarea:disabled { opacity: .55; cursor: not-allowed; }
+  .limi-sender-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--limi-space-2);
+    color: var(--limi-fg-muted);
+    font-size: var(--limi-text-caption);
+  }
+  .limi-sender-submit {
+    position: relative;
+    flex: none;
+    width: var(--limi-height-sm);
+    min-height: var(--limi-height-sm);
+    margin-inline-start: auto;
+    padding: 0;
+    background-color: var(--limi-action);
+    color: var(--limi-action-text);
+  }
+  .limi-sender-submit:disabled { opacity: .35; }
+  .limi-sender-submit > svg {
+    transition: transform var(--limi-motion-release);
+  }
+  .limi-sender-submit > .limi-spinner { position: absolute; transition: opacity var(--limi-motion-enter); }
+  @starting-style { .limi-sender-submit > .limi-spinner { opacity: 0; } }
+  .limi-send-ring { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .limi-send-ring:not([data-motion="reduced"], [data-motion="reduced"] *) {
+      @apply squircle;
+      display: block;
+      pointer-events: none;
+      position: absolute;
+      inset: -1px;
+      border: 2px solid var(--limi-action);
+      opacity: 0;
+      animation: limi-send var(--limi-time-large) var(--limi-ease-in);
+    }
+  }
+  @keyframes limi-send {
+    from { transform: scale(1); opacity: .85; }
+    to { transform: scale(1.42); opacity: 0; }
+  }
+  .limi-prompts { flex-wrap: wrap; }
+  .limi-prompts .limi-chat-control,
+  .limi-attachments > .limi-chat-control {
+    border-width: var(--limi-control-border-width);
+    border-color: var(--limi-border-control);
+    background-color: var(--limi-surface);
+  }
+  .limi-conversations, .limi-attachments { flex-direction: column; }
+  .limi-conversations { gap: var(--limi-space-1); }
+  .limi-conversations .limi-chat-control { justify-content: flex-start; }
+  .limi-conversations .limi-chat-control[aria-current] {
+    background-color: color-mix(in srgb, var(--limi-highlight) 10%, var(--limi-surface));
+    color: var(--limi-highlight);
+  }
+  .limi-conversations[data-indicator] .limi-chat-control[aria-current] { background-color: transparent; }
+  .limi-conversations .limi-chat-control > span,
+  .limi-attachment > span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .limi-attachment {
+    --squircle-radius: var(--limi-radius-action);
+    @apply squircle;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--limi-space-2);
+    padding: var(--limi-space-2) var(--limi-space-3);
+    background-color: var(--limi-soft);
+    transition: opacity var(--limi-motion-hover),
+      transform var(--limi-motion-enter);
+  }
+  @starting-style {
+    .limi-attachments[data-ready="true"] > .limi-attachment {
+      transform: translateY(6px);
+      opacity: 0;
+    }
+  }
+  .limi-attachment > small {
+    margin-inline-start: auto;
+    color: var(--limi-fg-muted);
+    font-size: var(--limi-text-caption);
+    white-space: nowrap;
+  }
+  .limi-attachment .limi-chat-control {
+    flex: none;
+    min-height: 1.75rem;
+    width: 1.75rem;
+    padding: 0;
+    color: var(--limi-fg-muted);
+  }
+  .limi-attachments > .limi-chat-control { align-self: flex-start; }
+  @media (hover: hover) and (pointer: fine) {
+    .limi-chat-control:hover:not(:disabled, [aria-current]) {
+      background-color: var(--limi-soft);
+      color: var(--limi-fg);
+    }
+    .limi-sender .limi-sender-submit:hover:not(:disabled) {
+      background-color: var(--limi-action-hover);
+      color: var(--limi-action-text);
+    }
+    .limi-sender-submit:hover:not(:disabled, :active) > svg {
+      transform: translateY(var(--limi-lift));
+    }
+  }
+}
+
+@layer components {
+  .limi-sender-footer:has(> .limi-voice) { flex-wrap: wrap; gap: 4px; }
+  .limi-sender-footer > .limi-voice { flex: none; margin-inline-start: auto; }
+  .limi-sender .limi-sender-footer > .limi-voice + .limi-sender-submit { margin-inline-start: 0; }
+  .limi-sender .limi-sender-footer[data-dictating=true] > :not(.limi-voice) { display: none; }
+}
+
+@layer components {
+  .limi-sender-footer > .limi-voice[data-phase=idle]:has([role=alert]) { display: contents; }
+  .limi-sender-footer .limi-voice[data-phase=idle] > [role=alert] { order: 1; flex-basis: 100%; }
+  .limi-sender-footer .limi-voice[data-phase=idle] > .limi-dictation { margin-inline-start: auto; }
+}

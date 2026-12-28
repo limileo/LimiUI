@@ -1,0 +1,114 @@
+@layer components {
+  .limi-composer-workspace {
+    container: limi-workspace / inline-size;
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0,1fr);
+  }
+  /* 上层向输入框背后延伸，以免在两个表面的圆角交界处露底。 */
+  .limi-workspace-bar {
+    --squircle-radius: 14px;
+    display: flex;
+    gap: var(--limi-space-2);
+    align-items: center;
+    min-width: 0;
+    margin: 0 14px -18px;
+    padding: 4px 8px 22px;
+    color: var(--limi-fg);
+    font: 400 13px/20px var(--limi-font-sans);
+    background: color-mix(in srgb, var(--limi-fg) 5%, var(--limi-surface));
+  }
+  :where([data-theme=dark]) .limi-workspace-bar {
+    background: color-mix(in srgb, var(--limi-fg) 9%, var(--limi-surface));
+  }
+  .limi-workspace-location, .limi-workspace-more {
+    display: inline-flex; align-items: center; min-width: 0;
+  }
+  .limi-workspace-device { max-width: 36%; }
+  .limi-workspace-project { max-width: 46%; }
+  .limi-workspace-bar .limi-chat-control {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    gap: 6px;
+    padding: 0 var(--limi-row-inset-sm);
+    height: var(--limi-height-sm);
+    min-height: var(--limi-height-sm);
+    max-width: 100%;
+    border: none;
+  }
+  .limi-workspace-location .limi-select-chevron { display: none; }
+  .limi-workspace-location .limi-chat-control > span {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .limi-workspace-bar .limi-chat-control[aria-expanded=true] {
+    background: var(--limi-surface-raised);
+    box-shadow: var(--limi-shadow-control);
+    color: var(--limi-highlight);
+  }
+  .limi-workspace-bar .limi-listbox { width: 15rem; }
+  .limi-workspace-location [role=option] small {
+    display: block; color: var(--limi-fg-muted); font: var(--limi-font-caption); margin-top: 2px;
+  }
+  .limi-workspace-more { flex: none; color: var(--limi-fg-muted); }
+  .limi-workspace-more > button { width: var(--limi-height-sm); }
+  .limi-workspace-options .limi-switch {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    padding: var(--limi-space-2) var(--limi-row-inset);
+    transition: background-color var(--limi-motion-rest);
+  }
+  .limi-workspace-options .limi-switch > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .limi-workspace-bar .limi-context-usage { margin-inline-start: auto; flex: none; padding-inline: 6px; }
+  .limi-workspace-bar .limi-context-usage > svg { width: 15px; height: 15px; }
+  .limi-workspace-bar + .limi-sender {
+    position: relative;
+    --squircle-radius: 20px;
+  }
+  .limi-workspace-bar + .limi-sender::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    box-shadow: var(--limi-shadow-raised);
+  }
+  .limi-composer-workspace .limi-sender-footer {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .limi-composer-workspace .limi-sender-footer > :is(.limi-reasoning-picker, .limi-model-picker:not(.limi-permission-picker)) {
+    margin-inline-start: auto;
+    max-width: min(48%, 18rem);
+  }
+  .limi-composer-workspace .limi-sender-footer > :is(.limi-reasoning-picker, .limi-model-picker:not(.limi-permission-picker))
+    + :is(.limi-voice, .limi-sender-submit) { margin-inline-start: 0; }
+  .limi-composer-workspace .limi-sender-footer > .limi-sender-submit,
+  .limi-composer-workspace .limi-sender-submit > .limi-send-ring {
+    border-radius: 50%;
+    corner-shape: initial;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .limi-workspace-options .limi-switch:has(input:enabled):hover { background-color: var(--limi-soft); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .limi-workspace-location .limi-chat-control > span:not([data-motion=reduced] *) {
+      animation: limi-location-change var(--limi-motion-enter);
+    }
+    @keyframes limi-location-change { from { opacity: .45; transform: translateY(2px); } }
+  }
+  @container limi-workspace (max-width: 410px) {
+    .limi-workspace-bar { margin-inline: 8px; gap: 2px; padding-inline: 4px; }
+    .limi-workspace-bar .limi-context-usage { font-size: 0; gap: 0; }
+    .limi-workspace-location > .limi-chat-control { padding-inline: 6px; }
+  }
+  @container limi-workspace (max-width: 292px) {
+    .limi-workspace-device { flex: none; width: var(--limi-height-sm); }
+    .limi-workspace-device .limi-chat-control > span { display: none; }
+    .limi-workspace-project { max-width: calc(100% - 100px); }
+  }
+}

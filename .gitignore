@@ -1,0 +1,14 @@
+node_modules/
+build/
+coverage/
+dist/
+.env
+.env.*
+*.local
+.npmrc
+*.log
+*.tgz
+*.zip
+*.tsbuildinfo
+.DS_Store
+private/

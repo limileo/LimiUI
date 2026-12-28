@@ -1,0 +1,29 @@
+import { useEffect, useState } from 'react';
+import { LimiProvider } from '@/components/ui';
+import { siteLocale } from '../../language';
+import { createRoot } from 'react-dom/client';
+import { Dashboard } from './dashboard';
+import { isPage, pages } from './data';
+import 'limiui/styles.css';
+import './dashboard.css';
+
+function route() {
+  const hash = location.hash.slice(1);
+  return isPage(hash) ? hash : 'usage';
+}
+function App() {
+  const [page, navigate] = useState(route);
+  const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches);
+  useEffect(() => {
+    const update = () => navigate(route());
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.title = pages.find((p) => p.id === page)!.title + ' · LimiUI';
+  }, [dark, page]);
+  return <Dashboard key={page} page={page} dark={dark} toggleTheme={() => setDark(!dark)} standalone />;
+}
+document.documentElement.lang = siteLocale;
+createRoot(document.getElementById('root')!).render(<LimiProvider locale={siteLocale}><App /></LimiProvider>);

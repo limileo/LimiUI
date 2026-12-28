@@ -1,0 +1,82 @@
+@layer components {
+  /* 颜色与按压分开计时，松手后仍悬停时，颜色恢复不会截短回弹。 */
+  :where(
+    .limi-interactive, .limi-button, .limi-dialog-close, .limi-message-close, .limi-layout-trigger,
+    .limi-segments > .filter-segment, .limi-password button, .limi-tags button,
+    .limi-tabs > [role="tablist"] > button, .limi-pagination > button,
+    .limi-breadcrumb > ol > li > :is(a, button), .limi-accordion > div > h3 > button,
+    .limi-steps > li > button, .limi-chat-control, .limi-answer-button, .limi-citation-trigger,
+    .limi-citation-panel > :is(a, button), :is(a, button).limi-source-row, .limi-ai-action,
+    .limi-suggestion > button, button.limi-file-main
+  ) {
+    --limi-color-motion: var(--limi-motion-rest);
+    --limi-scale-motion: var(--limi-motion-release);
+    transition: color var(--limi-color-motion), background-color var(--limi-color-motion),
+      border-color var(--limi-color-motion), box-shadow var(--limi-color-motion),
+      opacity var(--limi-color-motion), scale var(--limi-scale-motion);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:where(:hover:not(:disabled, [aria-disabled="true"])) {
+        --limi-color-motion: var(--limi-motion-hover);
+      }
+    }
+    &:where(:active:not(:disabled, [aria-disabled="true"])) {
+      --limi-color-motion: var(--limi-motion-press);
+      --limi-scale-motion: var(--limi-motion-press);
+      scale: var(--limi-press-scale);
+    }
+  }
+
+  /* 长行保持两边对齐，压力反馈交给底色和内容。 */
+  :where(.limi-accordion > div > h3 > button, .limi-conversations > button,
+    :is(a, button).limi-source-row, button.limi-file-main, .limi-suggestion > button):active:not(:disabled, [aria-disabled="true"]) {
+    scale: none;
+    opacity: .8;
+  }
+
+  /* 普通文本链接只做颜色过渡。焦点轮廓和拖动位置不经过动画。 */
+  :where(.limi-text-link, .limi-markdown a) {
+    transition: color var(--limi-motion-rest);
+    &:where(:hover, :focus-visible) { transition: color var(--limi-motion-hover); }
+  }
+
+  /* 保留图层，前后状态共享同一条路径，反向时无需重建 SVG。 */
+  .limi-option-check > path, .limi-step-marker > svg > path, .limi-password-slash {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: stroke-dashoffset var(--limi-motion-hover), opacity var(--limi-motion-press);
+  }
+  [aria-selected="true"] > .limi-option-check > path,
+  .limi-password-slash[data-visible="true"],
+  .limi-steps > [data-done="true"] .limi-step-marker > svg > path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition: stroke-dashoffset var(--limi-motion-select), opacity var(--limi-motion-hover);
+  }
+
+  /* 两个图形共用同一视口，切换期间不替换按钮或改变其尺寸。 */
+  .limi-icon-pair > [data-visible] {
+    transform-origin: center;
+    transition: opacity var(--limi-motion-hover), scale var(--limi-motion-release);
+  }
+  .limi-icon-pair > [data-visible="false"] {
+    opacity: 0;
+    transition: opacity var(--limi-motion-press), scale var(--limi-motion-hover);
+    @media (prefers-reduced-motion: no-preference) {
+      &:not([data-motion="reduced"] *) { scale: .75; }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style {
+      :is(.limi-select-trigger, .limi-model-picker > button):focus > span:not([data-motion="reduced"] *) {
+        opacity: 0;
+        translate: 0 3px;
+      }
+    }
+  }
+  :is(.limi-select-trigger, .limi-model-picker > button) > span {
+    transition: opacity var(--limi-motion-enter), translate var(--limi-motion-enter);
+  }
+}

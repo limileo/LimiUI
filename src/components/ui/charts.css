@@ -1,0 +1,174 @@
+@layer components {
+  .limi-chart {
+    width: 100%; min-width: 0; box-sizing: border-box; color: var(--limi-fg); font: var(--limi-font-caption);
+    font-variant-numeric: tabular-nums; container-type: inline-size;
+  }
+  .limi-chart * { box-sizing: border-box; }
+  .limi-chart button {
+    --squircle-radius: 8px; font: inherit; color: inherit; cursor: pointer; background: transparent;
+    border: 0; padding: 7px var(--limi-row-inset-sm); text-align: left;
+    transition: color var(--limi-motion-rest), opacity var(--limi-motion-rest), background-color var(--limi-motion-rest);
+  }
+  .limi-chart button:hover { background: var(--limi-soft); }
+  .limi-chart :is([tabindex],button):focus-visible { outline: 2px solid var(--limi-focus); outline-offset: 2px; }
+  .limi-chart :is(rect,circle) { transition: opacity var(--limi-motion-rest), r var(--limi-motion-rest); }
+  .limi-chart-empty { display: grid; place-items: center; min-height: 120px; color: var(--limi-fg-muted); }
+  .limi-sparkline { display: block; overflow: visible; }
+  .limi-chart-key, .limi-chart-key button, .limi-ring-key button, .limi-chart-tip span {
+    display: flex; gap: 7px; align-items: center;
+  }
+  .limi-chart-key { color: var(--limi-fg-muted); flex-wrap: wrap; gap: 2px; min-height: 32px; margin: 0 0 12px -6px; }
+  .limi-chart-key button[aria-pressed=false] { text-decoration: line-through; opacity: .65; }
+  .limi-chart :is(.limi-chart-key,.limi-ring-key,.limi-chart-tip) i {
+    display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%;
+  }
+  /* 趋势读数与图例共用空间，绘图区只保留定位线和数据点。 */
+  .limi-plot[data-curve] { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .limi-plot[data-curve] > .limi-chart-body { grid-column: 1; min-width: 0; }
+  .limi-plot[data-curve] > .limi-chart-key {
+    grid-column: 1; margin-inline: 0; justify-content: flex-end; overflow-wrap: anywhere;
+  }
+  .limi-plot[data-curve] .limi-chart-key strong { margin-inline-end: auto; color: var(--limi-fg); }
+  .limi-chart-single { display: flex; align-items: center; gap: 7px; padding: 7px 8px; }
+  .limi-plot[data-curve] .limi-chart-key :is(button,.limi-chart-single) { max-width: 100%; min-width: 0; }
+  .limi-plot[data-curve] .limi-chart-key b {
+    color: var(--limi-fg); min-width: 3ch; text-align: end;
+  }
+  @container (min-width: 620px) {
+    .limi-plot[data-curve] > .limi-chart-key {
+      grid-column: 2; grid-row: 1; align-self: start; width: clamp(144px, 24cqi, 200px);
+      margin: 0 0 0 22px; flex-direction: column; align-items: stretch; gap: 2px;
+    }
+    .limi-plot[data-curve] .limi-chart-key strong { padding: 0 8px 6px; }
+    .limi-plot[data-curve] .limi-chart-key b { margin-inline-start: auto; }
+  }
+  .limi-chart-body { padding: 9px 6px 32px 0; }
+  .limi-chart-plot { position: relative; touch-action: pan-y; }
+  .limi-chart-plot svg { display: block; position: relative; overflow: visible; animation: limi-plot-enter var(--limi-motion-select); }
+  .limi-chart-grid, .limi-chart-x { position: absolute; color: var(--limi-fg-muted); white-space: nowrap; font-size: 11px; }
+  .limi-chart-grid { width: 100%; border-top: 1px dashed var(--limi-border-control); }
+  .limi-chart-grid[data-zero=true] { border-top-style: solid; }
+  .limi-chart-grid span { position: absolute; right: calc(100% + 12px); transform: translateY(-54%); }
+  .limi-chart-x { top: calc(100% + 10px); }
+  .limi-chart-tip {
+    --squircle-radius: 10px; position: absolute; z-index: 5; pointer-events: none; display: grid; gap: 5px;
+    padding: 10px 12px; width: 152px; max-width: 100%; background: var(--limi-surface-raised);
+    border: 1px solid var(--limi-border-surface); box-shadow: var(--limi-shadow-floating); overflow-wrap: anywhere;
+    animation: limi-chart-show var(--limi-motion-enter);
+  }
+  .limi-chart-tip span { color: var(--limi-fg-muted); }
+  .limi-chart-tip b { margin-left: auto; color: var(--limi-fg); }
+  .limi-bar-tip { grid-template-columns: minmax(0, 1fr); }
+  .limi-bar-tip span { min-width: 0; }
+  .limi-chart-tip.limi-bar-readout {
+    position: static; width: 100%; display: flex; flex-wrap: wrap; align-items: center;
+    gap: 4px 12px; padding: 8px 10px; box-shadow: none; background: var(--limi-surface-subtle);
+  }
+  .limi-bar-readout span { gap: 4px; max-width: 100%; }
+  @container (width < 370px) {
+    .limi-bar-tip { padding: 8px; font-size: 11px; }
+    .limi-bar-tip span { gap: 4px; }
+    .limi-chart .limi-bar-tip i { width: 7px; height: 7px; }
+  }
+  .limi-chart :is(strong,b) { font-weight: 580; }
+  .limi-chart small { font: inherit; color: var(--limi-fg-muted); }
+  .limi-donut { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-evenly; gap: 14px; }
+  .limi-ring { display: grid; position: relative; width: min(56%,168px); }
+  .limi-ring svg { display: block; width: 100%; }
+  .limi-ring circle { cursor: pointer; }
+  .limi-ring > span { position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; gap: 4px; pointer-events: none; }
+  .limi-ring b { font: 610 clamp(17px,6.8cqi,25px)/1.2 var(--limi-font-sans); letter-spacing: -.035em; }
+  .limi-ring-key { flex: 1 1 210px; max-width: 420px; }
+  .limi-ring-key button { width: 100%; min-height: 32px; }
+  .limi-ring-key button[aria-pressed=true] { background: var(--limi-soft); }
+  .limi-ring-key span { margin-right: auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .limi-ring-key small { min-width: 45px; text-align: end; }
+  .limi-rank, .limi-funnel { display: grid; gap: 4px; }
+  :is(.limi-rank,.limi-funnel) > :is(button,div) {
+    display: grid; grid-template-columns: minmax(52px,22%) 1fr minmax(48px,18%); align-items: center; text-align: right;
+    gap: 10px; min-height: 34px; padding-block: 4px;
+  }
+  :is(.limi-rank,.limi-funnel) > :is(button,div) > span { text-align: left; }
+  :is(.limi-rank,.limi-funnel) i { display: block; height: 100%; transition: width var(--limi-motion-select), clip-path var(--limi-motion-select); }
+  .limi-rank > * > div { height: 9px; background-color: var(--limi-soft); border-radius: 4px; }
+  .limi-rank i { border-radius: inherit; }
+  .limi-funnel > :is(button,div) { grid-template-columns: minmax(40px,19%) 1fr minmax(43px,16%) 44px; padding-block: 0; gap: 6px; }
+  .limi-funnel > * > div { height: 34px; }
+  .limi-heat-grid { display: grid; gap: clamp(2px,1cqi,6px); align-items: center; color: var(--limi-fg-muted); font-size: 11px; text-align: center; }
+  .limi-activity { user-select: none; -webkit-tap-highlight-color: transparent; }
+  .limi-activity-header {
+    display: grid; grid-template-columns: auto minmax(0,1fr) auto;
+    align-items: center; gap: 12px; margin-bottom: 12px;
+  }
+  .limi-activity-header strong {
+    font: var(--limi-font-label); white-space: nowrap; text-overflow: ellipsis;
+    max-width: 33cqi; overflow: hidden;
+  }
+  .limi-activity-header [role=group] { display: flex; }
+  .limi-activity-header button {
+    color: var(--limi-fg-muted); padding: 5px 6px; font-size: 13px; font-weight: 500;
+    white-space: nowrap;
+  }
+  .limi-activity-header button:hover { color: var(--limi-highlight); background: transparent; }
+  .limi-activity-header button:last-child { padding-inline-end: 0; }
+  .limi-activity-header button[aria-pressed=true] { color: var(--limi-highlight); font-weight: 600; }
+  .limi-activity-readout {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
+    opacity: 0; color: var(--limi-fg-muted); transition: opacity var(--limi-motion-rest);
+  }
+  .limi-activity-readout[data-visible=true] { opacity: 1; }
+  .limi-activity-readout b { color: var(--limi-highlight); margin-inline-start: 5px; }
+  .limi-activity-plot { display: flex; touch-action: pan-y; cursor: crosshair; }
+  .limi-activity-half { flex-basis: 0; min-width: 0; }
+  .limi-activity-weeks { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; }
+  .limi-activity-weeks span {
+    display: block; aspect-ratio: 1; padding: 10%;
+  }
+  .limi-activity-weeks [data-level]::before {
+    --limi-activity-ink: 5%;
+    content: ''; display: block; width: 100%; height: 100%; border-radius: 30%;
+    background-color: color-mix(in srgb, var(--limi-highlight) var(--limi-activity-ink), var(--limi-on-highlight));
+    outline: 1px solid transparent; outline-offset: 1px;
+    transition: background-color var(--limi-motion-select), outline-color var(--limi-motion-rest);
+  }
+  .limi-activity-weeks [data-level="1"]::before { --limi-activity-ink: 18%; }
+  .limi-activity-weeks [data-level="2"]::before { --limi-activity-ink: 40%; }
+  .limi-activity-weeks [data-level="3"]::before { --limi-activity-ink: 68%; }
+  .limi-activity-weeks [data-level="4"]::before { --limi-activity-ink: 100%; }
+  [data-theme="dark"] .limi-activity-weeks [data-level="0"]::before { --limi-activity-ink: 11%; }
+  [data-theme="dark"] .limi-activity-weeks [data-level="1"]::before { --limi-activity-ink: 22%; }
+  .limi-activity-weeks > div { border-radius: 4px; outline: 1px solid transparent; transition: outline-color var(--limi-motion-rest); }
+  .limi-activity-weeks > div[data-active], .limi-activity-weeks [data-active]::before { outline-color: var(--limi-highlight); }
+  .limi-activity-months {
+    display: grid; grid-template-columns: repeat(6,1fr); margin-block-start: 6px;
+    color: var(--limi-fg-muted); font-size: 12px; cursor: default;
+  }
+  .limi-activity-half:last-child .limi-activity-months { display: flex; justify-content: space-between; }
+  @container (max-width: 520px) {
+    .limi-activity-header { grid-template-columns: minmax(0,1fr) auto; gap: 0 4px; margin-bottom: 4px; }
+    .limi-activity-header strong { max-width: none; font-size: 13px; }
+    .limi-activity-header button { font-size: 12px; }
+    .limi-activity-readout { grid-row: 2; grid-column: 1 / -1; text-align: start; }
+    .limi-activity-plot { display: grid; gap: 8px; }
+    .limi-activity-months {
+      display: flex; justify-content: space-between; margin-block-start: 2px; font-size: 11px;
+    }
+  }
+  .limi-heat-row { display: contents; }
+  .limi-heat-row > span { padding-right: 5px; }
+  .limi-heat-row > div { border-radius: 4px; position: relative; height: clamp(16px,4cqi,24px); cursor: crosshair; transition: background-color var(--limi-motion-rest); }
+  .limi-heat-row > div[data-active=true] { outline: 1.5px solid var(--limi-highlight); outline-offset: 1px; }
+  .limi-heat-row .limi-chart-tip { max-width: none; color: var(--limi-fg); text-align: left; font-size: 12px; }
+  .limi-heat-scale { margin-top: 12px; display: flex; gap: 8px; align-items: center; justify-content: end; color: var(--limi-fg-muted); }
+  .limi-heat-scale i { width: 82px; height: 8px; border-radius: 4px; background: linear-gradient(90deg,color-mix(in srgb,var(--limi-heat-color) 8%,var(--limi-surface)),var(--limi-heat-color)); }
+  .limi-radar svg { display: block; }
+  .limi-radar [role=button] { cursor: pointer; }
+  @container (width < 300px) {
+    .limi-chart-key { font-size: 11px; }
+    .limi-heat-grid { font-size: 10px; }
+    .limi-heat-row > span { padding-right: 0; }
+    .limi-chart-x { max-width: 42%; overflow: hidden; text-overflow: ellipsis; }
+  }
+  @keyframes limi-plot-enter { from { opacity: .6; } to { opacity: 1; } }
+  @keyframes limi-chart-show { from { opacity: 0; } to { opacity: 1; } }
+}

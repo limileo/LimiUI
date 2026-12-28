@@ -1,0 +1,207 @@
+@layer components {
+  .limi-illustration {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  /* 保持白色机身和黑色面屏，仅调整道具、信号线与浮影的对比度。 */
+  [data-theme="dark"] .limi-illustration {
+    --limi-art-paper: #f2f2f4;
+    --limi-art-silver: #d9dade;
+    --limi-art-shade: #babcc4;
+    --limi-art-mark: #e5e6eb;
+    --limi-art-graphite: #83858d;
+    --limi-art-reflection: #d9dade;
+    --limi-art-trail: #9a9ca3;
+  }
+
+  /* 只移动局部，每次挂载播放一遍。结束姿态始终由原始矢量路径定义。 */
+  @media (prefers-reduced-motion: no-preference) {
+    .limi-illustration[data-animated="true"]:not([data-motion="reduced"], [data-motion="reduced"] *) [data-part] {
+      transform-box: fill-box;
+      animation: var(--limi-gesture) var(--limi-time-illustration) var(--limi-ease-standard) var(--limi-art-delay, 0ms);
+    }
+  }
+
+  .limi-illustration [data-part] { transform-origin: center; }
+  .limi-illustration [data-part="tilt"] { --limi-gesture: limi-art-tilt; }
+  .limi-illustration [data-part="hover"] { --limi-gesture: limi-art-hover; }
+  .limi-illustration [data-part="look"] { --limi-gesture: limi-art-look; }
+  .limi-illustration [data-part="warning"] { --limi-gesture: limi-art-warning; }
+  .limi-illustration [data-part="blink"] { --limi-gesture: limi-art-blink; }
+  .limi-illustration [data-part="peek"] { --limi-gesture: limi-art-peek; transform-origin: 50% 100%; }
+  .limi-illustration [data-part="scan"] { --limi-gesture: limi-art-scan; }
+  .limi-illustration [data-part="sift"] { --limi-gesture: limi-art-sift; }
+  .limi-illustration [data-part="post"] { --limi-gesture: limi-art-post; }
+  .limi-illustration [data-part="lid"] { --limi-gesture: limi-art-lid; transform-origin: 100% 70%; }
+  .limi-illustration [data-part="reply"] { --limi-gesture: limi-art-reply; transform-origin: 70% 100%; }
+  .limi-illustration [data-part="dot"] { --limi-gesture: limi-art-dot; }
+  .limi-illustration [data-part="sun"] { --limi-gesture: limi-art-sun; }
+  .limi-illustration [data-part="launch"] { --limi-gesture: limi-art-launch; }
+  .limi-illustration [data-part="star"] { --limi-gesture: limi-art-star; transform-origin: 50% 78%; }
+  .limi-illustration [data-part="write"] { --limi-gesture: limi-art-write; transform-origin: 50% 100%; }
+  .limi-illustration [data-part="bell"] { --limi-gesture: limi-art-bell; transform-origin: 50% 4%; }
+  .limi-illustration [data-part="sleep"] { --limi-gesture: limi-art-sleep; }
+  .limi-illustration [data-part="hand"] { --limi-gesture: limi-art-hand; transform-origin: 50% calc(100% - 3px); }
+  .limi-illustration [data-part="meet"] { --limi-gesture: limi-art-meet; transform-origin: 50% 100%; }
+  .limi-illustration [data-part="wave"] { --limi-gesture: limi-art-wave; transform-origin: 50% 100%; }
+  .limi-illustration [data-part="flag"] { --limi-gesture: limi-art-flag; transform-origin: 0% 50%; }
+  .limi-illustration [data-part="jump"] { --limi-gesture: limi-art-jump; transform-origin: 50% 100%; }
+  .limi-illustration [data-part="confetti"] { --limi-gesture: limi-art-confetti; }
+  .limi-illustration [data-part="page"] { --limi-gesture: limi-art-page; transform-origin: 50% 0%; }
+  .limi-illustration [data-part="unplug"] { --limi-gesture: limi-art-unplug; transform-origin: 0% 70%; }
+  .limi-illustration [data-part="signal"] { --limi-gesture: limi-art-signal; transform-origin: 50% 100%; }
+  .limi-illustration [data-part="lock"] { --limi-gesture: limi-art-lock; transform-origin: 50% 100%; }
+  .limi-illustration [data-part="sign"] { --limi-gesture: limi-art-sign; transform-origin: 35% 50%; }
+  .limi-illustration [data-part="wonder"] { --limi-gesture: limi-art-wonder; transform-origin: 50% 100%; }
+  .limi-illustration [data-part="tool"] { --limi-gesture: limi-art-tool; transform-origin: 22% 88%; }
+  .limi-illustration [data-part="dot"]:nth-of-type(2) { --limi-art-delay: var(--limi-time-press); }
+  .limi-illustration [data-part="dot"]:nth-of-type(3) { --limi-art-delay: var(--limi-time-base); }
+
+  @keyframes limi-art-tilt {
+    34% { transform: translate(-2px, -3px) rotate(-5deg); }
+    68% { transform: translate(3px, -1px) rotate(7deg); }
+  }
+  @keyframes limi-art-hover {
+    40% { transform: translateY(-3px) rotate(2deg); }
+  }
+  @keyframes limi-art-look {
+    32% { transform: translateX(-5px); }
+    62% { transform: translate(6px, 1px); }
+  }
+  @keyframes limi-art-blink {
+    65%, 78% { transform: scaleY(1); }
+    71% { transform: scaleY(.12); }
+  }
+  @keyframes limi-art-warning {
+    20% { transform: translateX(-3px) rotate(-4deg); }
+    39% { transform: translateX(2px) rotate(3deg); }
+    62% { transform: translateX(0); }
+  }
+  @keyframes limi-art-peek {
+    0% { transform: translateY(5px); }
+    31% { transform: translateY(-3px) rotate(-3deg); }
+    61% { transform: translateY(0); }
+  }
+  @keyframes limi-art-scan {
+    34% { transform: translate(-7px, 4px) rotate(-9deg); }
+    66% { transform: translate(7px, -4px) rotate(4deg); }
+  }
+  @keyframes limi-art-sift {
+    0% { transform: translateY(-6px) rotate(-5deg); }
+    33% { transform: translateY(5px) rotate(4deg); }
+    66% { transform: translateY(-2px); }
+  }
+  @keyframes limi-art-post {
+    0% { transform: translate(-2px, -14px) rotate(-7deg); }
+    42% { transform: translateY(5px) rotate(3deg); }
+    73% { transform: translateY(0); }
+  }
+  @keyframes limi-art-lid {
+    36% { transform: translateY(-3px) rotate(4deg); }
+    70% { transform: rotate(-2deg); }
+  }
+  @keyframes limi-art-reply {
+    0%, 13% { transform: translateY(8px) scale(.8); }
+    47% { transform: scale(1.04); }
+    69% { transform: scale(1); }
+  }
+  @keyframes limi-art-dot {
+    36%, 65% { transform: translateY(0); }
+    49% { transform: translateY(-5px); }
+  }
+  @keyframes limi-art-sun {
+    0% { transform: translate(-3px, 5px) scale(.8); }
+    49% { transform: translateY(-2px); }
+    81% { transform: translateY(0); }
+  }
+  @keyframes limi-art-launch {
+    0% { transform: translate(-9px, 6px) rotate(6deg); }
+    48% { transform: translate(6px, -4px) rotate(-3deg); }
+    83% { transform: translate(0); }
+  }
+  @keyframes limi-art-star {
+    0% { transform: rotate(-11deg) scale(.85); }
+    33% { transform: rotate(6deg) scale(1.04); }
+    64% { transform: rotate(-2deg); }
+  }
+  @keyframes limi-art-write {
+    0% { transform: translate(-8px, 3px) rotate(-6deg); }
+    20% { transform: translate(-5px, -4px) rotate(5deg); }
+    39% { transform: translate(-3px, 3px) rotate(-3deg); }
+    63% { transform: translate(2px, -2px) rotate(3deg); }
+  }
+  @keyframes limi-art-bell {
+    19% { transform: rotate(-10deg); }
+    43% { transform: rotate(8deg); }
+    65% { transform: rotate(-4deg); }
+    84% { transform: rotate(2deg); }
+  }
+  @keyframes limi-art-sleep {
+    12% { transform: translateY(3px) scale(.9); }
+    62% { transform: translateY(-4px) scale(1.06); }
+  }
+  @keyframes limi-art-hand {
+    0% { transform: rotate(-84deg); }
+    53% { transform: rotate(5deg); }
+    74% { transform: rotate(0deg); }
+  }
+  @keyframes limi-art-meet {
+    0% { transform: translateX(-7px); }
+    36% { transform: translateX(4px) rotate(4deg); }
+    69% { transform: translateX(0); }
+  }
+  @keyframes limi-art-wave {
+    0% { transform: translateX(7px); }
+    36% { transform: translateX(-4px) rotate(-4deg); }
+    69% { transform: translateX(0); }
+  }
+  @keyframes limi-art-flag {
+    35% { transform: skewY(-5deg) scaleX(.97); }
+    67% { transform: skewY(2deg); }
+  }
+  @keyframes limi-art-jump {
+    12% { transform: scaleY(.95); }
+    32% { transform: translateY(-9px) rotate(-4deg); }
+    56% { transform: translateY(1px) scaleY(.97); }
+    72% { transform: translateY(0); }
+  }
+  @keyframes limi-art-confetti {
+    0% { transform: translateY(5px) scale(.8); }
+    42% { transform: translateY(-4px) scale(1.03); }
+  }
+  @keyframes limi-art-page {
+    0% { transform: scaleY(.78); }
+    39% { transform: scaleY(1.04); }
+    64% { transform: scaleY(1); }
+  }
+  @keyframes limi-art-unplug {
+    0% { transform: translateX(8px) rotate(4deg); }
+    36% { transform: translateX(-4px) rotate(-3deg); }
+    73% { transform: translateX(0); }
+  }
+  @keyframes limi-art-signal {
+    0%, 13% { transform: scale(.5); }
+    36% { transform: scale(1.1); }
+    64% { transform: scale(1); }
+  }
+  @keyframes limi-art-lock {
+    17% { transform: rotate(-4deg); }
+    36% { transform: rotate(3deg); }
+    53% { transform: rotate(-2deg); }
+    72% { transform: rotate(0deg); }
+  }
+  @keyframes limi-art-sign {
+    0% { transform: rotate(-13deg); }
+    35% { transform: rotate(5deg); }
+    64% { transform: rotate(-2deg); }
+  }
+  @keyframes limi-art-wonder {
+    9% { transform: translateY(4px) scale(.8); }
+    52% { transform: translateY(-3px) rotate(6deg); }
+  }
+  @keyframes limi-art-tool {
+    32% { transform: rotate(9deg); }
+    61% { transform: rotate(-3deg); }
+  }
+}

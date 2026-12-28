@@ -1,0 +1,635 @@
+@utility h-filter {
+  height: var(--filter-height, var(--filter-default-height, var(--limi-height-md)));
+}
+
+@utility filter-frame {
+  --squircle-radius: var(--limi-radius-control);
+  @apply h-filter squircle;
+  box-sizing: border-box;
+  border: 1px solid var(--filter-line, transparent);
+}
+
+@utility filter-action {
+  @apply filter-frame;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+@utility limi-control {
+  @apply filter-frame;
+  min-width: 0;
+  border-width: var(--limi-control-border-width);
+  border-color: var(--filter-line, var(--filter-border-color, var(--limi-border-control)));
+  background-color: var(--limi-surface);
+  padding-inline: var(--limi-space-3);
+  color: var(--limi-fg);
+  font-size: var(--limi-text-body);
+  line-height: 1.25rem;
+  transition-property: background-color, border-color, color, box-shadow, opacity;
+  transition-duration: var(--limi-time-base);
+  transition-timing-function: var(--limi-ease-in);
+}
+
+@utility limi-select {
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23686868' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  appearance: none;
+  width: 100%;
+  padding-inline-end: 2.25rem;
+  background: var(--select-arrow) right 0.75rem center / 1rem no-repeat var(--limi-surface);
+
+  :where([data-theme="dark"]) & {
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a8a8a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  @media (forced-colors: active) {
+    appearance: auto;
+    padding-inline-end: 0.75rem;
+    background-image: none;
+  }
+}
+
+@layer base {
+  /* 仅归一化库内控件。独立包不需要 Tailwind Preflight。 */
+  :where(.filter-field, select.filter-control, .limi-select-trigger, .filter-segment, .limi-button) {
+    margin: 0;
+    border: 0 solid;
+    background: none;
+    padding: 0;
+    font: inherit;
+    font-family: var(--limi-font-sans);
+    box-sizing: border-box;
+  }
+
+  :where(.filter-segment, .limi-button):not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .filter-control {
+    @apply limi-control;
+  }
+
+  select.filter-control {
+    @apply limi-select;
+  }
+
+  .limi-tags { @apply limi-control; }
+
+  /* 只绘制一条内轮廓，直接跟随控件的 squircle。高对比度和旧浏览器使用实线。 */
+  .filter-field, .limi-select-trigger, .limi-tags, .limi-sender {
+    --limi-field-line: var(--filter-line, var(--filter-border-color, var(--limi-border-control)));
+    --limi-field-border-width: var(--limi-control-border-width);
+    --limi-field-gap: calc(var(--limi-control-border-width) - var(--limi-field-border-width));
+    border: var(--limi-field-border-width) solid var(--limi-field-line);
+    @supports (color: color-mix(in srgb, black, white)) {
+      @media (forced-colors: none) and (prefers-contrast: no-preference) {
+        /* 将原边框所占的位置还给内边距，避免内容和自适应高度变化。 */
+        --limi-field-border-width: 0px;
+        box-shadow: inset 0 0 0 var(--limi-field-stroke-width)
+          color-mix(in srgb, var(--limi-field-line) var(--limi-field-stroke-mix), var(--limi-surface));
+      }
+    }
+  }
+  .filter-field, .limi-select-trigger {
+    padding-inline: calc(var(--limi-space-3) + var(--limi-field-gap));
+  }
+
+  .limi-select-root {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    font: 400 var(--limi-text-body)/1.25rem var(--limi-font-sans);
+  }
+  .limi-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--limi-space-2);
+    width: 100%;
+    text-align: start;
+    font-size: inherit;
+    padding-block: 0;
+    cursor: pointer;
+  }
+  .limi-select-trigger:where([aria-expanded="true"]:not([aria-invalid="true"])) {
+    --filter-line: var(--limi-highlight);
+  }
+  .limi-select-trigger > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* 内部表单字段只负责浏览器表单行为，点击和焦点由可见按钮接管。 */
+  .limi-select-root > .limi-select-field {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .limi-select-chevron {
+    color: var(--limi-fg-muted);
+    flex: none;
+    transition: transform var(--limi-motion-select),
+      color var(--limi-motion-rest);
+  }
+  [aria-expanded="true"] > .limi-select-chevron {
+    transform: rotate(180deg);
+    color: var(--limi-highlight);
+  }
+  .limi-listbox {
+    --squircle-radius: var(--limi-radius-action);
+    @apply squircle;
+    position: fixed;
+    inset: auto;
+    z-index: 50;
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--limi-space-1);
+    width: max(var(--limi-trigger-width, 0px), 9rem);
+    max-width: calc(100vw - 16px);
+    max-height: 20rem;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--limi-border-hover) transparent;
+    overscroll-behavior: contain;
+    border: var(--limi-control-border-width) solid var(--limi-border-surface);
+    background-color: var(--limi-surface);
+    box-shadow: var(--limi-shadow-floating);
+    color: var(--limi-fg);
+    font: 400 var(--limi-text-body)/1.25rem var(--limi-font-sans);
+    text-align: start;
+    overflow-wrap: anywhere;
+    user-select: none;
+    --limi-menu-offset: calc(2 * var(--limi-lift));
+    transition: opacity var(--limi-motion-enter), transform var(--limi-motion-enter);
+    transition-property: opacity, transform, display, overlay;
+    transition-behavior: allow-discrete;
+  }
+  .limi-listbox[data-side="top"] { --limi-menu-offset: calc(-2 * var(--limi-lift)); }
+  .limi-listbox[aria-hidden="true"] {
+    display: none;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(var(--limi-menu-offset));
+    transition-duration: var(--limi-time-exit);
+    transition-timing-function: var(--limi-ease-out);
+  }
+  @starting-style {
+    .limi-listbox[aria-hidden="false"] {
+      opacity: 0;
+      transform: translateY(var(--limi-menu-offset));
+    }
+  }
+  .limi-listbox [role="option"] {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--limi-space-2);
+    min-height: var(--limi-height-md);
+    padding: var(--limi-space-2) var(--limi-row-inset);
+    cursor: pointer;
+    transition: background-color var(--limi-motion-rest), color var(--limi-motion-rest),
+      opacity var(--limi-motion-rest), font-weight var(--limi-motion-rest);
+  }
+  .limi-listbox [role="option"] > span { flex: 1; min-width: 0; }
+  .limi-listbox [role="option"] > svg { flex: none; }
+  .limi-listbox [role="option"][aria-selected="true"] {
+    color: var(--limi-highlight);
+    font-weight: 550;
+  }
+  .limi-listbox [role="option"][data-active="true"] {
+    background-color: var(--limi-soft);
+    color: var(--limi-highlight);
+    transition-duration: var(--limi-time-fast);
+  }
+  .limi-listbox [role="option"][aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+  .limi-listbox [role="option"]:active:not([aria-disabled="true"]) {
+    background-color: var(--limi-soft-hover);
+    transition-duration: var(--limi-time-press);
+  }
+  .limi-listbox [role="option"] .limi-option-check { color: var(--limi-highlight); }
+  .limi-option-label {
+    color: var(--limi-fg-muted);
+    padding: var(--limi-space-2) var(--limi-row-inset) var(--limi-space-1);
+    font-size: var(--limi-text-caption);
+  }
+  .limi-listbox > * + [role="group"] {
+    border-top: 1px solid var(--limi-border-divider);
+    margin-top: var(--limi-space-1);
+  }
+  @media (pointer: coarse) {
+    .limi-listbox [role="option"] { min-height: 2.75rem; }
+  }
+  @media (forced-colors: active) {
+    .limi-listbox [data-active="true"] { outline: 1px solid Highlight; outline-offset: -1px; }
+  }
+
+  .filter-field {
+    width: 100%;
+    text-align: start;
+  }
+
+  .filter-field::placeholder {
+    color: var(--limi-fg-muted);
+    opacity: 1;
+  }
+
+  .filter-textarea {
+    height: auto;
+    min-height: 4.5rem;
+    resize: none;
+    padding-block: calc(var(--limi-space-2) + 1px - var(--limi-field-border-width));
+  }
+
+  .filter-search {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .filter-search-icon {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 50%;
+    inset-inline-start: 0.75rem;
+    transform: translateY(-50%);
+    color: var(--limi-fg-muted);
+    pointer-events: none;
+  }
+
+  .filter-search-input {
+    display: block;
+    padding-inline-start: calc(2.25rem + var(--limi-field-gap));
+  }
+
+  .filter-segments {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    max-width: 100%;
+    min-width: 0;
+    background-color: var(--limi-surface-muted);
+    padding: 0.1875rem;
+  }
+
+  :where([data-theme="dark"]) .filter-segments {
+    --filter-segment-active: color-mix(in srgb, var(--limi-fg) 14%, var(--limi-surface));
+  }
+
+  .filter-segment {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    display: inline-flex;
+    min-height: calc(var(--filter-height, var(--limi-height-lg)) - 0.375rem);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding-inline: var(--limi-space-3);
+    color: var(--limi-fg-muted);
+    font-size: var(--limi-text-body);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color var(--limi-motion-rest), color var(--limi-motion-rest),
+      opacity var(--limi-motion-rest), scale var(--limi-motion-release);
+  }
+
+  .filter-segment:where(:hover:not(:disabled)) {
+    color: var(--limi-fg);
+  }
+
+  .filter-segment:where([aria-selected="true"], [aria-pressed="true"]) {
+    background-color: var(--filter-segment-active, var(--limi-surface));
+    color: var(--limi-fg);
+  }
+
+  .limi-segments[data-indicator]::before {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    background: var(--filter-segment-active, var(--limi-surface));
+    box-shadow: var(--limi-shadow-control);
+  }
+  .limi-segments[data-indicator] > .filter-segment {
+    position: relative;
+    background-color: transparent;
+    transition: color var(--limi-color-motion), opacity var(--limi-color-motion), scale var(--limi-scale-motion);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filter-control:where(:hover:not(.filter-field, .limi-select-trigger, :disabled, :focus, [aria-invalid="true"])) {
+      border-color: var(--limi-border-hover);
+      transition-duration: var(--limi-time-fast);
+    }
+    :is(.filter-field, .limi-select-trigger):where(:hover:not(:disabled, :focus, [aria-expanded="true"], [aria-invalid="true"])),
+    :is(.limi-tags, .limi-sender):where(:hover:not(:focus-within):has(> :is(input, textarea):enabled)) {
+      --limi-field-line: var(--limi-border-hover);
+      transition-duration: var(--limi-time-fast);
+    }
+  }
+  .filter-field:where(:focus) {
+    --filter-line: var(--limi-highlight);
+    outline: none;
+  }
+
+  .filter-control:where(:not(.filter-field):focus-visible) {
+    --filter-line: var(--limi-highlight);
+    outline: none;
+  }
+
+  .filter-option:where(:focus-visible),
+  .filter-segment:where(:focus-visible) {
+    outline: 2px solid var(--limi-fg-muted);
+    outline-offset: -2px;
+  }
+
+  .filter-control:where([aria-invalid="true"]) {
+    --filter-line: var(--limi-error-500);
+    --limi-field-stroke-mix: 82%;
+  }
+
+  .filter-control:where([aria-invalid="true"]:focus-visible),
+  .filter-field:where([aria-invalid="true"]:focus) {
+    --filter-line: var(--limi-error-600);
+  }
+
+  :where(.filter-control, .filter-segment, .filter-option):disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  @media (forced-colors: active) {
+    .filter-field:where(:focus),
+    .filter-control:where(:focus-visible),
+    .limi-tags:focus-within,
+    .limi-sender:focus-within,
+    .filter-segment:where([aria-selected="true"], [aria-pressed="true"]) {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }
+
+  .limi-field-label,
+  .limi-field-error,
+  .limi-check {
+    font: 500 var(--limi-text-body)/1.25rem var(--limi-font-sans);
+    color: var(--limi-fg);
+  }
+
+  .limi-field-label {
+    display: block;
+    margin-bottom: var(--limi-space-1);
+  }
+
+  .limi-field-error {
+    margin: var(--limi-space-2) 0 0;
+    color: var(--limi-negative);
+    font-weight: 400;
+    transition: opacity var(--limi-motion-enter);
+  }
+  @starting-style { .limi-field-error { opacity: 0; } }
+
+  /* 单选和复选共用交互区域。原生字段始终负责键盘、校验与表单状态。 */
+  .limi-check {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    gap: var(--limi-space-2);
+    font-weight: 400;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  label.limi-check:not(.limi-switch) { min-height: 1.5rem; }
+  @media (pointer: coarse) {
+    label.limi-check:not(.limi-switch) { min-height: 2.5rem; }
+  }
+
+  .limi-check > input {
+    position: absolute;
+    margin: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    cursor: inherit;
+    opacity: 0;
+    z-index: 1;
+  }
+
+  /* 表头等无可见标签的复选框也保留 24px 命中区，不撑大表格。 */
+  span.limi-check:not(.limi-switch) > input {
+    inset: -.1875rem;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .limi-choice-mark {
+    --limi-choice-line: color-mix(in srgb, var(--limi-highlight) 42%, var(--limi-surface));
+    --limi-choice-fill: var(--limi-highlight);
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--limi-on-highlight);
+    background-color: var(--limi-surface);
+    box-shadow: inset 0 0 0 1px var(--limi-choice-line);
+    transition: box-shadow var(--limi-motion-rest),
+      background-color var(--limi-motion-rest),
+      transform var(--limi-motion-release);
+  }
+  .limi-check-mark.limi-choice-mark {
+    --squircle-radius: 5px;
+    @apply squircle;
+  }
+  .limi-radio-mark { border-radius: 50%; }
+
+  /* 底色、勾线、半选横线和圆心分别过渡，快速反选从当前进度回退。 */
+  .limi-choice-mark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    background: var(--limi-choice-fill);
+    opacity: 0;
+    transform: scale(.55);
+    transition: opacity var(--limi-time-fast) var(--limi-ease-standard),
+      transform var(--limi-time-base) var(--limi-ease-standard);
+  }
+  /* 未选任何项的单选组也会匹配 :indeterminate，仅复选框显示半选。 */
+  .limi-check > input:is(:checked, [type="checkbox"]:indeterminate) + .limi-choice-mark::before {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity var(--limi-motion-press),
+      transform var(--limi-motion-enter);
+  }
+
+  .limi-choice-mark > svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scale(var(--limi-choice-zoom, 1));
+    transition: transform var(--limi-motion-enter);
+  }
+  .limi-check-tick {
+    opacity: 0;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--limi-time-fast) var(--limi-ease-standard),
+      opacity var(--limi-time-fast) var(--limi-ease-standard);
+  }
+  .limi-check > input:checked:not(:indeterminate) + .limi-choice-mark .limi-check-tick {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--limi-motion-select),
+      opacity var(--limi-motion-hover);
+  }
+
+  .limi-radio-mark::after {
+    content: "";
+    position: relative;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .limi-check-dash, .limi-radio-mark::after {
+    opacity: 0;
+    transform-origin: center;
+    transform: scale(0);
+    transition: opacity var(--limi-time-press) var(--limi-ease-out),
+      transform var(--limi-time-fast) var(--limi-ease-standard);
+  }
+  .limi-check-dash {
+    /* 悬停缩放由外层 SVG 统一承担。 */
+    --limi-choice-zoom: 1;
+    transform: scaleX(0);
+  }
+  .limi-check > input:indeterminate + .limi-choice-mark .limi-check-dash,
+  .limi-check > input:checked + .limi-radio-mark::after {
+    opacity: 1;
+    transform: scale(var(--limi-choice-zoom, 1));
+    transition: opacity var(--limi-motion-hover),
+      transform var(--limi-motion-release);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .limi-check:hover > input:enabled + .limi-choice-mark {
+      --limi-choice-line: color-mix(in srgb, var(--limi-highlight) 76%, var(--limi-surface));
+      background-color: var(--limi-surface-subtle);
+      transition-duration: var(--limi-time-fast), var(--limi-time-fast), var(--limi-time-move);
+    }
+    .limi-switch:hover > input:enabled + .limi-check-mark {
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--limi-highlight) 9%, transparent);
+      transition-duration: var(--limi-time-fast);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (pointer: fine) {
+      .limi-check:hover > input:enabled + .limi-choice-mark { --limi-choice-zoom: 1.1; }
+    }
+    .limi-check:active > input:enabled + .limi-choice-mark {
+      transform: scale(.9);
+      transition-duration: var(--limi-time-press);
+      transition-timing-function: var(--limi-ease-in);
+    }
+    [data-motion="reduced"] .limi-check > input:enabled + .limi-choice-mark {
+      --limi-choice-zoom: 1;
+      transform: none;
+    }
+  }
+
+  .limi-switch { gap: .625rem; }
+  .limi-switch > input { width: 2.125rem; height: 1.25rem; }
+  .limi-switch .limi-check-mark {
+    display: flex;
+    flex: none;
+    box-sizing: border-box;
+    align-items: center;
+    width: 2.125rem;
+    height: 1.25rem;
+    padding: 2px;
+    background: color-mix(in srgb, var(--limi-fg-muted) 50%, var(--limi-surface));
+    border-radius: 2rem;
+    transition: background-color var(--limi-motion-rest),
+      box-shadow var(--limi-motion-rest);
+  }
+  .limi-switch input:checked + .limi-check-mark { background: var(--limi-highlight); }
+
+  .limi-switch .limi-check-mark::after {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    border: 0;
+    background: var(--limi-on-highlight);
+    opacity: 1;
+    transform: translateX(0);
+    box-shadow: var(--limi-shadow-control);
+    transition: transform var(--limi-motion-release),
+      scale var(--limi-motion-enter);
+  }
+
+  .limi-switch input:checked + .limi-check-mark::after { transform: translateX(0.875rem); }
+  .limi-switch:dir(rtl) input:checked + .limi-check-mark::after { transform: translateX(-0.875rem); }
+
+  .limi-check > input:focus-visible + :is(.limi-check-mark, .limi-radio-mark) {
+    outline: 2px solid var(--limi-highlight);
+    outline-offset: 3px;
+  }
+
+  .limi-check:has(> input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .limi-switch:active > input:enabled + .limi-check-mark::after {
+      scale: 1.13 0.94;
+      transition-duration: var(--limi-time-move), var(--limi-time-press);
+    }
+    [data-motion="reduced"] .limi-switch:active > input:enabled + .limi-check-mark::after { scale: none; }
+  }
+
+  @media (prefers-contrast: more) {
+    .limi-check > input:enabled + .limi-choice-mark { box-shadow: inset 0 0 0 1px var(--limi-highlight); }
+  }
+  @media (forced-colors: active) {
+    .limi-switch .limi-check-mark { display: none; }
+    .limi-switch > input { position: static; opacity: 1; width: auto; height: auto; }
+    .limi-check > input + .limi-choice-mark {
+      forced-color-adjust: none;
+      --limi-choice-fill: Highlight;
+      color: HighlightText;
+      background: Canvas;
+      box-shadow: inset 0 0 0 1px CanvasText;
+      outline-color: Highlight;
+    }
+    .limi-check:has(> input:disabled) { opacity: 1; color: GrayText; }
+    .limi-check > input:disabled + .limi-choice-mark {
+      --limi-choice-fill: GrayText;
+      color: Canvas;
+      box-shadow: inset 0 0 0 1px GrayText;
+    }
+  }
+}

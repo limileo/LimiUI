@@ -1,0 +1,9 @@
+.limi-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.9;
+  color: var(--limi-fg);
+  pointer-events: none;
+}
+.limi-scene[data-interactive] { pointer-events: auto; }

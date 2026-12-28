@@ -1,0 +1,143 @@
+@layer components {
+  .limi-dialog.limi-drawer {
+    --squircle-radius: 0px;
+    --limi-dialog-rest: translateX(100%);
+    --limi-dialog-in: var(--limi-time-large);
+    --limi-dialog-out: var(--limi-time-base);
+    height: 100dvh;
+    max-height: 100dvh;
+    width: min(25rem, 100% - 2rem);
+    max-width: none;
+    margin: 0;
+    overscroll-behavior: contain;
+  }
+  .limi-dialog.limi-drawer-left { inset: 0 auto 0 0; --limi-dialog-rest: translateX(-100%); }
+  .limi-drawer-right { inset: 0 0 0 auto; }
+
+  .limi-rail {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: clip;
+    box-sizing: border-box;
+    background-color: var(--limi-surface);
+    border-inline-end: 1px solid var(--limi-border-divider);
+  }
+  .limi-rail-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32px;
+    align-items: center;
+    padding-inline: 10px;
+    flex: 0 0 var(--limi-rail-head-height, 56px);
+  }
+  .limi-rail-title {
+    padding-inline: 10px 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font: var(--limi-font-label);
+  }
+  .limi-rail-toggle {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    color: var(--limi-fg-muted);
+    transition: background-color var(--limi-motion-rest), color var(--limi-motion-rest),
+      scale var(--limi-motion-release);
+  }
+  .limi-rail-toggle path[fill] { opacity: 0; transition: opacity var(--limi-motion-rest); }
+  .limi-rail-toggle[aria-expanded=false] path[fill] { opacity: .22; }
+  .limi-rail-toggle:focus-visible { outline: 2px solid var(--limi-highlight); outline-offset: 2px; }
+  .limi-rail-toggle:active { scale: var(--limi-press-scale); transition-duration: var(--limi-time-press); }
+  @media (hover: hover) and (pointer: fine) {
+    .limi-rail-toggle:hover { background-color: var(--limi-soft); color: var(--limi-highlight); }
+  }
+  .limi-rail-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  /* 展开时立刻允许搜索框接收快捷键焦点，只在收起时延后隐藏。 */
+  .limi-rail-title, .limi-rail-body { transition: opacity var(--limi-motion-enter); }
+  .limi-rail[data-collapsed=true] > .limi-rail-body,
+  .limi-rail[data-collapsed=true] > .limi-rail-head > .limi-rail-title {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--limi-motion-exit), visibility var(--limi-motion-exit);
+  }
+
+  .limi-layout {
+    display: grid;
+    grid-template-columns: min(var(--limi-sidebar-width), 45%) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 100dvh;
+    color: var(--limi-fg);
+    font-family: var(--limi-font-sans);
+    transition: grid-template-columns var(--limi-motion-select);
+  }
+  .limi-layout:has(> .limi-rail[data-collapsed=true]) {
+    grid-template-columns: var(--limi-rail-collapsed-width) minmax(0, 1fr);
+  }
+  .limi-layout:has(> .limi-layout-header) { --limi-header-height: 4rem; }
+  .limi-layout-header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: var(--limi-header-height);
+    grid-column: 1/-1;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--limi-surface);
+    border-bottom: 1px solid var(--limi-border-divider);
+  }
+  .limi-layout-trigger {
+    display: grid;
+    place-content: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-left: .5rem;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: inherit;
+    transition: color var(--limi-motion-rest);
+  }
+  .limi-layout-trigger:hover { color: var(--limi-highlight); }
+  .limi-layout-side {
+    position: sticky;
+    top: var(--limi-header-height, 0px);
+    height: calc(100dvh - var(--limi-header-height, 0px));
+    overflow-y: auto;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+    border-inline-end: 1px solid var(--limi-border-divider);
+    grid-row: 2;
+    grid-column: 1;
+    box-sizing: border-box;
+  }
+  .limi-layout-content { grid-row: 2; grid-column: 2; min-width: 0; }
+  .limi-layout-side.limi-rail { overflow: clip; }
+  .limi-layout:not(:has(> .limi-layout-side)) { grid-template-columns: 0 minmax(0, 1fr); }
+  .limi-layout.limi-embedded { min-height: 0; }
+  .limi-embedded > .limi-rail { --limi-rail-head-height: 42px; }
+  .limi-embedded > .limi-rail .limi-rail-title { padding-inline: 4px; }
+  .limi-embedded > .limi-layout-side, .limi-embedded > .limi-layout-header {
+    height: auto;
+    position: static;
+    z-index: auto;
+  }
+}

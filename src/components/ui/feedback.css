@@ -1,0 +1,237 @@
+@layer components {
+  .limi-avatar {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    overflow: hidden;
+    vertical-align: middle;
+    border-radius: 50%;
+    color: var(--limi-link);
+    background-color: color-mix(in srgb, currentColor 12%, var(--limi-surface));
+    font: 600 1rem/1 var(--limi-font-sans);
+  }
+  .limi-avatar > img { width: 100%; height: 100%; object-fit: cover; }
+
+  .limi-progress {
+    width: 100%;
+    color: var(--limi-fg);
+    font: 500 var(--limi-text-body)/1.25rem var(--limi-font-sans);
+  }
+  .limi-progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--limi-space-2);
+    margin-bottom: var(--limi-space-2);
+    overflow-wrap: anywhere;
+  }
+  .limi-progress-label > span[aria-hidden] {
+    color: var(--limi-fg-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .limi-progress-track {
+    overflow: hidden;
+    height: 0.4375rem;
+    background-color: var(--limi-surface-muted);
+    border-radius: 100vw;
+  }
+  .limi-progress-track > div {
+    height: 100%;
+    background-color: var(--limi-highlight);
+    border-radius: inherit;
+    transform: translateX(calc(var(--limi-progress) - 100%));
+    transition: transform var(--limi-motion-select);
+  }
+  .limi-progress-track:dir(rtl) > div { transform: translateX(calc(100% - var(--limi-progress))); }
+
+  .limi-skeleton {
+    --squircle-radius: var(--limi-radius-control);
+    position: relative;
+    overflow: hidden;
+    display: block;
+    width: 100%;
+    height: 1em;
+    background-color: color-mix(in srgb, var(--limi-fg) 10%, var(--limi-surface));
+  }
+  .limi-skeleton-circle { width: 2.5rem; height: auto; aspect-ratio: 1; border-radius: 50%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .limi-skeleton:not([data-motion="reduced"], [data-motion="reduced"] *)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 15%, color-mix(in srgb, var(--limi-surface) 62%, transparent), transparent 85%);
+      animation: limi-shimmer var(--limi-time-loading) var(--limi-ease-standard) infinite;
+    }
+  }
+  @keyframes limi-shimmer {
+    from { transform: translateX(-100%); }
+    85%, to { transform: translateX(100%); }
+  }
+
+  .limi-empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--limi-space-2);
+    text-align: center;
+    white-space: normal;
+    color: var(--limi-fg-muted);
+    font: 400 var(--limi-text-body)/1.25rem var(--limi-font-sans);
+  }
+  .limi-empty > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .limi-empty-icon { display: grid; grid-template-columns: minmax(0, 1fr); color: var(--limi-fg-muted); }
+  .limi-empty-description { width: min(100%, 26em); text-wrap: balance; }
+  .limi-empty[data-size="sm"] { gap: var(--limi-space-1); }
+  .limi-empty:is([data-size="md"], [data-size="lg"]) .limi-empty-title { font-size: var(--limi-text-intro); }
+  .limi-empty > .limi-button { margin-top: var(--limi-space-2); }
+  .limi-empty-title { color: var(--limi-fg); font-weight: 500; }
+
+  .limi-message {
+    --squircle-radius: var(--limi-radius-action);
+    --limi-message-color: var(--limi-link);
+    --limi-message-line: 1.25rem;
+    --limi-message-first-line: var(--limi-message-line);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--limi-space-2);
+    box-sizing: border-box;
+    padding: var(--limi-space-3) var(--limi-space-4);
+    font: 400 var(--limi-text-body)/var(--limi-message-line) var(--limi-font-sans);
+    color: var(--limi-fg);
+  }
+  .limi-message[data-tone="success"] { --limi-message-color: var(--limi-positive); }
+  .limi-message[data-tone="warning"] { --limi-message-color: var(--limi-warning-text); }
+  .limi-message[data-tone="danger"] { --limi-message-color: var(--limi-negative); }
+  .limi-message > svg {
+    flex: none;
+    margin-block-start: calc((var(--limi-message-first-line) - 18px) / 2);
+    color: var(--limi-message-color);
+  }
+  .limi-message-content { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .limi-message-close {
+    --squircle-radius: var(--limi-radius-control);
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding: 0;
+    border: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-block: calc((var(--limi-message-first-line) - 1.75rem) / 2);
+    margin-inline: -0.25rem -0.5rem;
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--limi-fg-muted);
+  }
+  .limi-message-close:is(:hover, :focus-visible) {
+    color: var(--limi-fg);
+    background-color: var(--limi-soft-hover);
+  }
+  .limi-message-close:focus-visible { outline: 2px solid var(--limi-highlight); outline-offset: 2px; }
+  .limi-alert {
+    width: 100%;
+    background-color: color-mix(in srgb, var(--limi-message-color) 7%, var(--limi-surface));
+    border: 1px solid color-mix(in srgb, var(--limi-message-color) 12%, var(--limi-surface));
+  }
+  .limi-alert > .limi-message-content {
+    color: color-mix(in srgb, var(--limi-message-color) 76%, var(--limi-fg-muted));
+  }
+  .limi-alert-title, .limi-alert .limi-alert-retry {
+    color: color-mix(in srgb, var(--limi-message-color) 68%, var(--limi-fg));
+  }
+  .limi-alert-title { font-weight: 600; margin-bottom: var(--limi-space-1); }
+  .limi-alert[data-variant="inline"] { background: none; padding: 0; border: none; }
+  .limi-alert[data-variant="inline"] > .limi-message-close { margin-inline-end: 0; }
+  /* 有标题时图标对齐标题。无标题时按操作行的高度对齐首行，换行后也不下沉。 */
+  .limi-alert:has(> .limi-message-content > .limi-alert-row:first-child) {
+    --limi-message-first-line: var(--limi-height-sm);
+  }
+  .limi-alert-row {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    column-gap: 6px;
+  }
+  .limi-alert-text {
+    min-width: 0;
+    padding-block: calc((var(--limi-height-sm) - var(--limi-message-line)) / 2);
+  }
+  .limi-alert .limi-alert-retry {
+    max-width: 100%;
+    height: auto;
+    min-height: var(--limi-height-sm);
+    white-space: normal;
+  }
+
+  .limi-toast-region {
+    position: fixed;
+    z-index: 1000;
+    bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(26rem, 100vw - 2rem);
+  }
+  .limi-toast {
+    background-color: var(--limi-surface);
+    border: 1px solid var(--limi-border-surface);
+    box-shadow: var(--limi-shadow-floating);
+    transition: opacity var(--limi-motion-hover),
+      transform var(--limi-time-move) var(--limi-ease-in);
+    transform-origin: center bottom;
+  }
+  @starting-style {
+    .limi-toast[data-open="true"] {
+      opacity: 0;
+      transform: translateY(12px) scale(.98);
+    }
+  }
+  .limi-toast[data-open="false"] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px) scale(.985);
+    transition-duration: var(--limi-time-exit);
+    transition-timing-function: var(--limi-ease-out);
+  }
+
+  .limi-tooltip-anchor { position: relative; display: inline-flex; vertical-align: middle; }
+  .limi-tooltip {
+    --squircle-radius: var(--limi-radius-control);
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, var(--limi-tooltip-offset, 4px)) scale(.97);
+    transform-origin: center bottom;
+    z-index: 10;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(16rem, 100vw - 2rem);
+    overflow-wrap: anywhere;
+    padding: 0.375rem 0.625rem;
+    background-color: var(--limi-action);
+    color: var(--limi-action-text);
+    box-shadow: var(--limi-shadow-floating);
+    font: 400 var(--limi-text-caption)/1.125rem var(--limi-font-sans);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--limi-motion-exit),
+      transform var(--limi-motion-exit),
+      visibility 0s var(--limi-time-exit);
+  }
+  .limi-tooltip[data-visible="true"] {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    pointer-events: auto;
+    transition: opacity var(--limi-motion-hover),
+      transform var(--limi-motion-enter);
+  }
+  .limi-tooltip::before { content: ""; position: absolute; inset-inline: 0; height: 0.5rem; }
+  .limi-tooltip[data-side="top"] { bottom: calc(100% + 0.5rem); }
+  .limi-tooltip[data-side="top"]::before { top: 100%; }
+  .limi-tooltip[data-side="bottom"] {
+    top: calc(100% + 0.5rem);
+    --limi-tooltip-offset: -4px;
+    transform-origin: center top;
+  }
+  .limi-tooltip[data-side="bottom"]::before { bottom: 100%; }
+}

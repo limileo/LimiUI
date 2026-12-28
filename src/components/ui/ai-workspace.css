@@ -1,0 +1,310 @@
+@layer components {
+  .limi-message-list, .limi-model-picker, .limi-message-quote,
+  .limi-context-usage, .limi-artifact {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--limi-fg);
+    font: 400 var(--limi-text-body)/1.5 var(--limi-font-sans);
+    overflow-wrap: anywhere;
+  }
+
+  .limi-message-list {
+    position: relative;
+    width: 100%;
+    container-type: inline-size;
+  }
+  .limi-message-list > [role="log"] {
+    overflow: auto;
+    overflow-anchor: none;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable both-edges;
+    scrollbar-color: var(--limi-border-hover) transparent;
+  }
+  .limi-message-list > [role="log"]:focus-visible {
+    outline: 2px solid var(--limi-highlight);
+    outline-offset: -2px;
+  }
+  .limi-message-list > [role="log"] > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--limi-space-4);
+    margin-inline: auto;
+    padding-block: var(--limi-space-1);
+    width: calc(100% - 2 * var(--limi-message-inset));
+  }
+  /* 按整个列表计算留白，常驻滚动条和浮动滚动条下都与输入框对齐。 */
+  @supports (width: 1cqi) {
+    .limi-message-list > [role="log"] > div {
+      width: min(100%, 100cqi - 2 * var(--limi-message-inset));
+    }
+  }
+  .limi-message-list > button {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--limi-height-sm);
+    min-height: var(--limi-height-sm);
+    padding: 0;
+    border-radius: 50%;
+    corner-shape: round;
+    background-color: var(--limi-surface);
+    border: var(--limi-control-border-width) solid var(--limi-border-surface);
+    box-shadow: var(--limi-shadow-raised);
+    --jump-motion: var(--limi-motion-enter);
+    transition: opacity var(--jump-motion), transform var(--jump-motion),
+      background-color var(--limi-color-motion), color var(--limi-color-motion), scale var(--limi-scale-motion);
+  }
+  .limi-message-list > button[aria-hidden="true"] {
+    opacity: 0;
+    pointer-events: none;
+    --jump-motion: var(--limi-motion-exit);
+    transform: translate(-50%, calc(-2 * var(--limi-lift)));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .limi-message-list > button:hover:not(:disabled) { background-color: var(--limi-page); }
+  }
+
+  .limi-model-picker { display: inline-flex; }
+  .limi-badge.limi-model-tag { padding: 2px 6px; }
+  .limi-listbox .limi-model-tag { margin-inline-start: 6px; vertical-align: middle; }
+  .limi-model-tag.limi-badge-neutral { color: inherit; background-color: var(--limi-soft); }
+  .limi-model-picker > button {
+    min-height: var(--limi-height-sm);
+    padding-inline: var(--limi-row-inset-sm);
+    font-size: .8125rem;
+    font-weight: 500;
+  }
+  .limi-model-picker > button > span, .limi-artifact-head > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .limi-model-picker .limi-select-chevron { width: 14px; height: 14px; }
+  .limi-model-picker > .limi-listbox { width: 16rem; }
+  .limi-model-picker [role="option"] small {
+    display: block;
+    margin-top: 2px;
+    color: var(--limi-fg-muted);
+    font-size: var(--limi-text-caption);
+  }
+
+  .limi-context-usage {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--limi-fg-muted);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--limi-text-caption);
+  }
+  .limi-context-usage > svg { flex: none; color: var(--limi-highlight); }
+  .limi-context-usage, .limi-context-usage > svg { transition: color var(--limi-motion-rest); }
+  .limi-context-usage circle {
+    transition: stroke-dashoffset var(--limi-motion-select),
+      stroke var(--limi-time-fast) var(--limi-ease-standard);
+  }
+  .limi-context-usage[data-full="true"], .limi-context-usage[data-full="true"] > svg { color: var(--limi-negative); }
+  .limi-usage-detail {
+    --ai-indent: calc(var(--limi-row-inset-sm) + 18px + 6px);
+    min-width: 0;
+    max-width: 100%;
+    font: var(--limi-font-caption);
+    color: var(--limi-fg-muted);
+    overflow-wrap: anywhere;
+  }
+  .limi-usage-detail > .limi-ai-head {
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .limi-usage-detail .limi-ai-content {
+    display: grid;
+    gap: var(--limi-space-1);
+  }
+
+  .limi-message-quote {
+    --squircle-radius: var(--limi-radius-action);
+    @apply squircle;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 6px;
+    background-color: var(--limi-soft);
+    font-size: .8125rem;
+  }
+  .limi-message-quote > :first-child {
+    display: grid;
+    grid-template-columns: 2px minmax(0, 1fr);
+    gap: 0 var(--limi-space-2);
+    justify-items: start;
+    min-width: 0;
+    flex: 1;
+    padding: var(--limi-space-1) var(--limi-row-inset-sm);
+    border: 0;
+  }
+  .limi-message-quote > :first-child::before {
+    content: "";
+    grid-row: span 2;
+    width: 2px;
+    height: 100%;
+    background: var(--limi-highlight);
+    border-radius: 2px;
+  }
+  .limi-message-quote strong { font-weight: 500; }
+  .limi-message-quote span {
+    color: var(--limi-fg-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  .limi-message-quote > button + button, .limi-message-quote > div + button,
+  .limi-artifact-head > button {
+    flex: none;
+    width: 28px;
+    min-height: 28px;
+    padding: 0;
+    color: var(--limi-fg-muted);
+  }
+  .limi-artifact {
+    --squircle-radius: var(--limi-radius-action);
+    @apply squircle;
+    width: 100%;
+    padding: var(--limi-space-3);
+    border: var(--limi-control-border-width) solid var(--limi-border-surface);
+    background-color: var(--limi-surface);
+  }
+  .limi-artifact-head {
+    display: flex;
+    align-items: center;
+    gap: var(--limi-space-2);
+    min-height: 28px;
+    font-weight: 500;
+    margin-bottom: var(--limi-space-1);
+  }
+  .limi-artifact-head > svg { flex: none; }
+  .limi-artifact-head > button { margin-inline-start: auto; }
+  .limi-artifact [role="tabpanel"] { min-width: 0; overflow-wrap: anywhere; }
+}
+
+@layer components {
+  .limi-model-picker.limi-permission-picker > button { gap: 5px; }
+  .limi-permission-confirm .limi-dialog-body > div {
+    display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--limi-space-2);
+  }
+}
+
+@layer components {
+  .limi-reasoning-picker {
+    display: inline-flex; min-width: 0; max-width: 100%;
+    color: var(--limi-fg); font: var(--limi-font-label);
+  }
+  .limi-reasoning-picker > button {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    gap: 6px;
+    min-height: var(--limi-height-sm);
+    padding-inline: var(--limi-row-inset-sm);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .limi-reasoning-picker > button[aria-expanded=true] { background-color: var(--limi-soft); }
+  .limi-reasoning-picker > button > span { overflow: hidden; text-overflow: ellipsis; }
+  /* 始终按「极高」留宽，否则弹层居中定位会随触发器的宽度左右跳。 */
+  .limi-reasoning-picker > button > b {
+    min-inline-size: 2em;
+    font-weight: 500;
+    text-align: center;
+    color: var(--limi-fg-muted);
+  }
+  .limi-effort-panel {
+    --squircle-radius: 16px;
+    box-sizing: border-box;
+    width: 256px;
+    max-width: min(100%, 100vw - 16px);
+    padding: 4px 12px 2px;
+    border: var(--limi-control-border-width) solid var(--limi-border-surface);
+    background-color: var(--limi-surface-raised);
+    color: var(--limi-fg);
+    font: var(--limi-font-body);
+    text-align: center;
+    box-shadow: var(--limi-shadow-floating);
+  }
+  .limi-effort-heading {
+    display: grid; grid-template-columns: 32px minmax(0,1fr) 32px;
+    align-items: center; margin-inline: -10px; height: 23px;
+    color: var(--limi-highlight);
+  }
+  .limi-effort-heading > svg { justify-self: center; }
+  .limi-effort-heading > strong { font: 600 14px/20px var(--limi-font-sans); }
+  .limi-effort-heading > .limi-chat-control {
+    width: 32px; min-height: 32px; padding: 0;
+    color: var(--limi-fg-muted);
+  }
+  .limi-effort-heading > button[aria-disabled=true] { opacity: .55; cursor: default; }
+  .limi-effort-panel .limi-effort-model, .limi-effort-caption {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    height: 24px;
+    color: var(--limi-fg-muted);
+    font: var(--limi-font-caption);
+  }
+  .limi-effort-model > .limi-chat-control {
+    font: 400 12px/18px var(--limi-font-sans);
+    min-height: 24px;
+    gap: 1px;
+    padding-block: 0;
+  }
+  .limi-effort-model .limi-select-chevron { rotate: -90deg; width: 12px; height: 12px; }
+  .limi-effort-model > button[aria-expanded=true] .limi-select-chevron { rotate: -180deg; }
+  .limi-effort-particles {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    height: 100%;
+    max-width: none;
+    pointer-events: none;
+    transition: filter var(--limi-motion-rest);
+  }
+  :where([data-theme=dark]) .limi-effort-slider .limi-slider-thumb {
+    background-color: var(--limi-highlight);
+  }
+  .limi-effort-particles:dir(rtl) { transform: scaleX(-1); }
+  @media (forced-colors: active) {
+    .limi-effort-particles { display: none; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .limi-effort-slider:not([aria-disabled=true]):hover .limi-effort-particles {
+      filter: brightness(1.07);
+      transition-duration: var(--limi-time-fast);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .limi-effort-slider[data-dragging]:not([data-motion=reduced], [data-motion=reduced] *) .limi-slider-thumb {
+      scale: 1.12 .97;
+      box-shadow: var(--limi-shadow-raised);
+    }
+    .limi-effort-heading > svg:not([data-motion=reduced] *) {
+      transform-origin: center;
+      animation: limi-bolt-shift var(--limi-motion-release);
+    }
+    @keyframes limi-bolt-shift {
+      from { transform: translateY(1px) rotate(-12deg) scale(.86); }
+      to { transform: none; }
+    }
+    :is(.limi-effort-heading strong, .limi-reasoning-picker > button > b):not([data-motion=reduced] *) {
+      animation: limi-effort-value var(--limi-motion-enter);
+    }
+    @keyframes limi-effort-value {
+      from { transform: translateY(2px); opacity: .45; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  }
+}

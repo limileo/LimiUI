@@ -1,0 +1,19 @@
+name: 功能建议 · Feature request
+description: 描述用户场景与期望的交互。Describe the use case and expected interaction.
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: 使用场景 · What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的交互或接口 · Proposed interaction or API
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 现有方案与局限 · Alternatives and limitations

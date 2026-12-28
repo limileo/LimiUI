@@ -1,0 +1,271 @@
+/* LimiUI 的设计变量。导航和全局重置由使用方管理。 */
+@layer base {
+  :root {
+    --limi-font-mono: 400 13px/1.7 ui-monospace, "SFMono-Regular", monospace;
+    --limi-brand-500: #2b6bf3;
+    --limi-brand-600: #1f57d6;
+    --limi-error-500: #f04438;
+    --limi-error-600: #d92d20;
+    --limi-space-1: 0.25rem;
+    --limi-space-2: 0.5rem;
+    --limi-space-3: 0.75rem;
+    --limi-space-4: 1rem;
+    --limi-space-5: 1.25rem;
+    --limi-space-6: 1.5rem;
+    --limi-space-8: 2rem;
+    /* 交互行的底色与内容边缘之间保持留白，悬停和按压只改变视觉反馈。 */
+    --limi-row-inset: var(--limi-space-3);
+    --limi-row-inset-sm: var(--limi-space-2);
+    --limi-message-inset: var(--limi-space-4);
+    --limi-rail-collapsed-width: 52px;
+    --limi-text-caption: 0.75rem;
+    --limi-text-body: 0.875rem;
+    --limi-text-intro: 1rem;
+    --limi-text-title: 1.25rem;
+    --limi-text-page: 1.5rem;
+    --limi-text-hero: clamp(2.25rem, calc(1.83333rem + 1.66667vw), 4.5rem);
+    --limi-squircle-scale: 1.84;
+    --limi-radius-table: 12px;
+    --limi-radius-control: 8px;
+    --limi-radius-action: 12px;
+    --limi-radius-card: 18px;
+    --limi-radius-dialog: 20px;
+    --limi-radius-panel: 24px;
+    /* 结构线弱于控件，避免密集表格和嵌套卡片形成重框。 */
+    --limi-border-divider: #f1f1f1;
+    --limi-border-surface: #ededed;
+    --limi-border-control: #e7e7e7;
+    --limi-border-hover: #c9c9c9;
+    --limi-control-border-width: 1px;
+    /* 输入表面以整像素内描边控制轮廓，颜色配比独立于屏幕倍率。 */
+    --limi-field-stroke-width: 1px;
+    --limi-field-stroke-mix: 62%;
+    /* 近处的短阴影交代边缘，柔和的长阴影表示离开背景的距离。 */
+    --limi-shadow-none: none;
+    --limi-shadow-control: 0 1px 2px rgb(0 0 0 / 10%), 0 2px 4px -1px rgb(0 0 0 / 8%);
+    --limi-shadow-raised: 0 1px 3px rgb(0 0 0 / 6%), 0 6px 16px -4px rgb(0 0 0 / 10%);
+    --limi-shadow-floating: 0 2px 6px -1px rgb(0 0 0 / 8%), 0 12px 28px -6px rgb(0 0 0 / 15%);
+    --limi-shadow-modal: 0 4px 12px -2px rgb(0 0 0 / 10%), 0 24px 56px -12px rgb(0 0 0 / 24%);
+    --limi-height-sm: 2rem;
+    --limi-height-md: 2.25rem;
+    --limi-height-lg: 2.5rem;
+    --limi-height-hero: 3rem;
+    /* in / out 指进入与离开场景。轻回弹只用于小控件，不作用于文字或整个面板。 */
+    --limi-ease-standard: cubic-bezier(0.32, 0, 0.16, 1);
+    --limi-ease-in: cubic-bezier(0.16, 1, 0.3, 1);
+    --limi-ease-out: cubic-bezier(0.4, 0, 0.8, 0.45);
+    --limi-ease-spring: cubic-bezier(0.2, 1.36, 0.36, 1);
+    --limi-time-press: 90ms;
+    --limi-time-fast: 150ms;
+    --limi-time-base: 200ms;
+    --limi-time-move: 280ms;
+    --limi-time-large: 360ms;
+    --limi-time-exit: 160ms;
+    --limi-time-spin: 750ms;
+    --limi-time-loading: 1500ms;
+    --limi-time-thinking: 2400ms;
+    --limi-time-illustration: 1850ms;
+    --limi-press-scale: 0.965;
+    --limi-lift: -2px;
+    /* 保留 v0.2 的公开变量。 */
+    --limi-ease: var(--limi-ease-in);
+    --limi-enter: var(--limi-time-fast);
+    --limi-leave: var(--limi-time-base);
+    --limi-duration: var(--limi-time-fast);
+    --limi-page: #f4f4f4;
+    --limi-surface: #fff;
+    --limi-surface-muted: #eee;
+    --limi-line: #e1e1e1;
+    --limi-fg: #000;
+    --limi-fg-muted: #686868;
+    --limi-warning-surface: #fdf8e2;
+    --limi-warning-text: #b45309;
+    --limi-link: var(--limi-brand-600);
+    --limi-action: #000;
+    --limi-action-hover: #292929;
+    --limi-action-text: #f5f5f5;
+    --limi-highlight: #000;
+    --limi-on-highlight: #fff;
+    --limi-soft: rgb(0 0 0 / 4%);
+    --limi-soft-hover: rgb(0 0 0 / 12%);
+    --limi-soft-active: rgb(0 0 0 / 20%);
+    --limi-positive: #047857;
+    --limi-negative: #b42318;
+    --limi-recommended: #c44900;
+    --limi-on-recommended: #fff;
+    /* 文档用实色纸面与白色符号，深浅主题共用。 */
+    --limi-file-red: #e34243;
+    --limi-file-blue: #3474de;
+    --limi-file-green: #168450;
+    --limi-file-orange: #e25b2d;
+    --limi-file-slate: #687687;
+    --limi-file-ink: #404858;
+    --limi-file-teal: #0c938f;
+    --limi-file-amber: #c77a13;
+    --limi-file-indigo: #5262ce;
+    --limi-file-pink: #ce4180;
+    --limi-file-purple: #8855d5;
+    --limi-chart-indigo: #6265e9;
+    --limi-chart-jade: #18ab91;
+    --limi-chart-amber: #f2a33c;
+    --limi-chart-rose: #e76b84;
+    --limi-chart-sky: #499cea;
+    --limi-chart-violet: #a377e6;
+  }
+
+  :root, [lang|="zh" i] {
+    /* 复合字阶突出中文可读性。数值列在使用处启用 tabular-nums。 */
+    --limi-font-display: 650 var(--limi-text-hero)/1.12 var(--limi-font-sans);
+    --limi-font-heading: 600 var(--limi-text-title)/1.35 var(--limi-font-sans);
+    --limi-font-body: 400 var(--limi-text-body)/1.72 var(--limi-font-sans);
+    --limi-font-label: 500 var(--limi-text-body)/1.5 var(--limi-font-sans);
+    --limi-font-caption: 400 var(--limi-text-caption)/1.6 var(--limi-font-sans);
+    --limi-tracking-display: -.055em;
+    --limi-tracking-title: -.025em;
+    --limi-font-sans: "PingFang SC", system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+
+  /* Keep local lang boundaries independent of the surrounding document. */
+  [lang|="en" i] {
+    --limi-font-sans: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --limi-tracking-display: -.04em;
+    --limi-tracking-title: -.018em;
+    --limi-font-body: 400 var(--limi-text-body)/1.55 var(--limi-font-sans);
+    --limi-font-caption: 400 var(--limi-text-caption)/1.45 var(--limi-font-sans);
+    --limi-font-heading: 600 var(--limi-text-title)/1.3 var(--limi-font-sans);
+    --limi-font-display: 650 var(--limi-text-hero)/1.12 var(--limi-font-sans);
+    --limi-font-label: 500 var(--limi-text-body)/1.45 var(--limi-font-sans);
+  }
+
+  [data-theme="dark"] {
+    --limi-border-divider: #27292c;
+    --limi-border-surface: #2c2e31;
+    --limi-border-control: #303235;
+    --limi-border-hover: #4f5255;
+    --limi-shadow-control: 0 1px 2px rgb(0 0 0 / 32%), 0 2px 4px -1px rgb(0 0 0 / 24%);
+    --limi-shadow-raised: 0 1px 3px rgb(0 0 0 / 24%), 0 6px 16px -4px rgb(0 0 0 / 32%);
+    --limi-shadow-floating: 0 2px 6px -1px rgb(0 0 0 / 28%), 0 12px 28px -6px rgb(0 0 0 / 44%);
+    --limi-shadow-modal: 0 4px 12px -2px rgb(0 0 0 / 32%), 0 24px 56px -12px rgb(0 0 0 / 60%);
+    --limi-page: #151719;
+    --limi-surface: #1b1d20;
+    --limi-surface-muted: #26282b;
+    --limi-line: #36383b;
+    --limi-fg: #f5f5f5;
+    --limi-fg-muted: #a8a8a8;
+    --limi-warning-surface: #451a03;
+    --limi-warning-text: #fde68a;
+    --limi-link: #a8c5ff;
+    --limi-action: #f5f5f5;
+    --limi-action-hover: #d8d8d8;
+    --limi-action-text: #151719;
+    --limi-highlight: #f5f5f5;
+    --limi-on-highlight: #151515;
+    --limi-soft: rgb(255 255 255 / 12%);
+    --limi-soft-hover: rgb(255 255 255 / 20%);
+    --limi-soft-active: rgb(255 255 255 / 28%);
+    --limi-positive: #6ee7b7;
+    --limi-negative: #fda29b;
+    --limi-recommended: #c94b00;
+    --limi-chart-indigo: #979bff;
+    --limi-chart-jade: #4dd5ba;
+    --limi-chart-amber: #ffc46e;
+    --limi-chart-rose: #ff90a8;
+    --limi-chart-sky: #80c4ff;
+    --limi-chart-violet: #c5a3ff;
+  }
+
+  @media (min-resolution: 2dppx) and (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root { --limi-control-border-width: 0.5px; }
+  }
+  /* 局部主题切换时重新计算派生颜色。 */
+  :root, [data-theme] {
+    --limi-fg-disabled: color-mix(in srgb, var(--limi-fg) 42%, var(--limi-surface));
+    --limi-surface-subtle: color-mix(in srgb, var(--limi-fg) 3%, var(--limi-surface));
+    --limi-surface-raised: var(--limi-surface);
+    --limi-selected: var(--limi-highlight);
+    --limi-on-selected: var(--limi-on-highlight);
+    --limi-focus: var(--limi-highlight);
+    --limi-status-waiting: var(--limi-fg-muted);
+    --limi-status-running: var(--limi-highlight);
+    --limi-ai-running: color-mix(in srgb, var(--limi-fg-muted) 92%, var(--limi-fg));
+    --limi-status-failed: var(--limi-negative);
+    --limi-status-complete: var(--limi-positive);
+  }
+  @media (prefers-contrast: more) {
+    :root, [data-theme="dark"] {
+      --limi-border-divider: var(--limi-fg-muted);
+      --limi-border-surface: var(--limi-fg-muted);
+      --limi-border-control: var(--limi-fg-muted);
+      --limi-border-hover: var(--limi-highlight);
+    }
+  }
+
+  /* 交互语义一一对应时间与曲线。在局部动效边界重新解析，避免继承父级的非零时长。 */
+  :root, [data-motion] {
+    --limi-motion-hover: var(--limi-time-fast) var(--limi-ease-in);
+    --limi-motion-rest: var(--limi-time-base) var(--limi-ease-in);
+    --limi-motion-press: var(--limi-time-press) var(--limi-ease-in);
+    --limi-motion-release: var(--limi-time-move) var(--limi-ease-spring);
+    --limi-motion-select: var(--limi-time-move) var(--limi-ease-standard);
+    --limi-motion-enter: var(--limi-time-base) var(--limi-ease-in);
+    --limi-motion-exit: var(--limi-time-exit) var(--limi-ease-out);
+  }
+
+  [data-motion="reduced"] {
+    --limi-time-press: 0ms;
+    --limi-time-fast: 0ms;
+    --limi-time-base: 0ms;
+    --limi-time-move: 0ms;
+    --limi-time-large: 0ms;
+    --limi-time-exit: 0ms;
+    --limi-time-spin: 0ms;
+    --limi-time-loading: 0ms;
+    --limi-time-thinking: 0ms;
+    --limi-time-illustration: 0ms;
+    --limi-press-scale: 1;
+    --limi-lift: 0px;
+    --limi-enter: 0ms;
+    --limi-leave: 0ms;
+    --limi-duration: 0ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --limi-time-press: 0ms;
+      --limi-time-fast: 0ms;
+      --limi-time-base: 0ms;
+      --limi-time-move: 0ms;
+      --limi-time-large: 0ms;
+      --limi-time-exit: 0ms;
+      --limi-time-spin: 0ms;
+      --limi-time-loading: 0ms;
+      --limi-time-thinking: 0ms;
+      --limi-time-illustration: 0ms;
+      --limi-press-scale: 1;
+      --limi-lift: 0px;
+    }
+  }
+}
+
+@utility squircle {
+  border-radius: var(--squircle-radius, 0.75rem);
+
+  @supports (corner-shape: squircle) {
+    border-radius: calc(var(--squircle-radius, 0.75rem) * var(--limi-squircle-scale));
+    corner-shape: squircle;
+  }
+}
+
+@utility limi-metric-caption {
+  color: var(--limi-fg-muted);
+  font-size: var(--limi-text-caption);
+  font-weight: 400;
+  line-height: 1rem;
+}
+
+@utility limi-metric-type {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}

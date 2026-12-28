@@ -1,0 +1,284 @@
+@layer components {
+  .limi-breadcrumb, .limi-tabs, .limi-pagination, .limi-accordion, .limi-steps {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--limi-fg);
+    font: 400 var(--limi-text-body)/1.5 var(--limi-font-sans);
+    overflow-wrap: anywhere;
+  }
+
+  .limi-breadcrumb > ol, .limi-steps {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+  }
+
+  .limi-tabs, .limi-accordion, .limi-steps { width: 100%; }
+
+  :where(
+    .limi-breadcrumb > ol > li > :is(a, button),
+    .limi-tabs > [role="tablist"] > button,
+    .limi-pagination > button,
+    .limi-accordion > div > h3 > button,
+    .limi-steps > li > button
+  ) {
+    box-sizing: border-box;
+    border: none;
+    padding: 0;
+    background-color: transparent;
+    text-decoration: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--limi-highlight);
+      outline-offset: 2px;
+    }
+    &:disabled { cursor: not-allowed; opacity: 0.4; }
+  }
+
+  .limi-breadcrumb > ol {
+    color: var(--limi-fg-muted);
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: var(--limi-space-1);
+  }
+  .limi-breadcrumb > ol > li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .limi-breadcrumb > ol > li > [aria-current] { color: var(--limi-fg); font-weight: 500; }
+  .limi-crumb-divider { margin-inline: 0.625rem; opacity: 0.55; }
+
+  /* 共享一层底板，连续切换时从当前视觉位置转向新选项。 */
+  :is(.limi-segments, .limi-tabs > [role="tablist"], .limi-conversations, .limi-pagination, .limi-nav-track) {
+    position: relative;
+  }
+  :is(.limi-segments, .limi-tabs > [role="tablist"], .limi-pagination)[data-indicator]::before,
+  :is(.limi-conversations, .limi-nav-track)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    width: var(--limi-indicator-width);
+    height: var(--limi-indicator-height);
+    transform: var(--limi-indicator-position);
+  }
+  :is(.limi-segments, .limi-tabs > [role="tablist"], .limi-conversations, .limi-pagination, .limi-nav-track)[data-indicator="slide"]::before {
+    transition: transform var(--limi-motion-select), width var(--limi-motion-select), height var(--limi-motion-select);
+  }
+  :is(.limi-conversations, .limi-pagination[data-indicator], .limi-nav-track)::before {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    background-color: color-mix(in srgb, var(--limi-highlight) 10%, var(--limi-surface));
+  }
+  /* 保留原来的几何位置，跨组切换时让两处底板交替淡出、淡入。 */
+  :is(.limi-conversations, .limi-nav-track):not([data-indicator])::before {
+    opacity: 0;
+    transition: opacity var(--limi-motion-exit);
+  }
+  :is(.limi-conversations, .limi-nav-track)[data-indicator="still"]::before {
+    transition: opacity var(--limi-motion-enter);
+  }
+  :is(.limi-conversations, .limi-pagination[data-indicator], .limi-nav-track) > :is(button, a, span) {
+    position: relative;
+  }
+  .limi-tabs > [role="tablist"] {
+    display: flex;
+    column-gap: var(--limi-space-5);
+    flex-wrap: wrap;
+    box-shadow: inset 0 -1px var(--limi-border-divider);
+  }
+  .limi-tabs > [role="tablist"] > button {
+    position: relative;
+    padding: 0.625rem 0;
+    color: var(--limi-fg-muted);
+    font-weight: 500;
+  }
+  .limi-tabs > [role="tablist"]:not([data-indicator]) > button[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .limi-tabs > [role="tablist"][data-indicator]::before {
+    background: var(--limi-highlight);
+    border-radius: 1px;
+    top: calc(var(--limi-indicator-height) - 2px);
+    height: 2px;
+  }
+  .limi-tabs > [role="tablist"] > button[aria-selected="true"] { color: var(--limi-highlight); }
+  .limi-tabs > [role="tabpanel"] {
+    padding-block: var(--limi-space-4);
+    outline-offset: 2px;
+    outline-color: var(--limi-highlight);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .limi-tabs > [data-indicator="slide"] ~ [role="tabpanel"]:not([hidden], [data-motion="reduced"] *) {
+      animation: limi-tab-enter var(--limi-motion-enter);
+    }
+  }
+  @keyframes limi-tab-enter {
+    from { opacity: 0; transform: translateY(4px); }
+  }
+
+  .limi-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--limi-space-1);
+    font-variant-numeric: tabular-nums;
+  }
+  .limi-pagination > :is(button, span) {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    display: grid;
+    place-items: center;
+    min-width: var(--limi-height-sm);
+    height: var(--limi-height-sm);
+  }
+  .limi-pagination > button { padding-inline: var(--limi-row-inset-sm); }
+  .limi-pagination > span { color: var(--limi-fg-muted); min-width: 1rem; padding-inline: var(--limi-space-1); }
+  .limi-pagination > button[aria-current] {
+    background-color: var(--limi-action);
+    color: var(--limi-action-text);
+    cursor: default;
+  }
+  .limi-pagination[data-indicator]::before { background-color: var(--limi-selected); }
+  .limi-pagination[data-indicator] > button[aria-current] { background-color: transparent; }
+  .limi-pagination[data-indicator] > button {
+    transition: color var(--limi-motion-select), background-color var(--limi-color-motion),
+      opacity var(--limi-color-motion), scale var(--limi-scale-motion);
+  }
+
+  .limi-accordion > div + div { border-top: 1px solid var(--limi-border-divider); }
+  .limi-accordion > div > h3 { margin: 0; font: inherit; }
+  .limi-accordion > div > h3 > button {
+    width: 100%;
+    padding-block: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--limi-space-3);
+    font-weight: 500;
+    text-align: start;
+  }
+  .limi-accordion > div > h3 > button > svg:last-child {
+    flex: none;
+    transition: transform var(--limi-motion-select);
+  }
+  .limi-accordion > div > h3 > button[aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
+  .limi-accordion > div > [role="region"] {
+    display: grid;
+    grid-template-rows: 1fr;
+    color: var(--limi-fg-muted);
+    transition: grid-template-rows var(--limi-motion-select),
+      opacity var(--limi-motion-enter), visibility 0s;
+  }
+  .limi-accordion > div > [role="region"][aria-hidden="true"] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows var(--limi-motion-select),
+      opacity var(--limi-motion-exit), visibility 0s var(--limi-time-move);
+  }
+  .limi-accordion > div > [role="region"] > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .limi-accordion > div > [role="region"] > div::after {
+    content: "";
+    display: block;
+    height: 0.875rem;
+  }
+
+  .limi-separator { flex: none; background-color: var(--limi-border-divider); }
+  .limi-separator-horizontal { width: 100%; height: 1px; }
+  .limi-separator-vertical { align-self: stretch; width: 1px; min-height: 1em; }
+
+  .limi-steps { font-size: var(--limi-text-caption); }
+  .limi-steps > li {
+    position: relative;
+    min-width: 0;
+    flex: 1;
+    color: var(--limi-fg-muted);
+    font-weight: 500;
+    transition: color var(--limi-motion-rest);
+  }
+  .limi-steps > li:not(:last-child)::before,
+  .limi-steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 0.75rem;
+    inset-inline-start: calc(50% + 1.125rem);
+    width: calc(100% - 2.25rem);
+    height: 1px;
+    background-color: var(--limi-border-surface);
+  }
+  .limi-steps > li:not(:last-child)::after {
+    background-color: var(--limi-highlight);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform var(--limi-motion-select);
+  }
+  .limi-steps:dir(rtl) > li:not(:last-child)::after { transform-origin: right; }
+  .limi-steps > li[data-done="true"]::after { transform: scaleX(1); }
+  .limi-steps > li > :is(span, button) {
+    width: 100%;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--limi-space-2);
+  }
+  .limi-step-marker {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--limi-soft);
+    font: 500 var(--limi-text-caption)/1 var(--limi-font-sans);
+    transform: scale(.94);
+    transition: color var(--limi-time-fast) var(--limi-ease-standard),
+      background-color var(--limi-motion-rest),
+      transform var(--limi-motion-release);
+  }
+  .limi-steps > li[data-done="true"] > * > .limi-step-marker {
+    color: var(--limi-highlight);
+    background-color: color-mix(in srgb, currentColor 10%, var(--limi-surface));
+  }
+  .limi-step-marker > :is(svg, span) { grid-area: 1 / 1; }
+  .limi-step-marker > span {
+    transition: opacity var(--limi-motion-hover), transform var(--limi-motion-release);
+  }
+  .limi-steps > li[data-done="true"] .limi-step-marker > span {
+    opacity: 0;
+    transform: scale(.75);
+    transition: opacity var(--limi-motion-press), transform var(--limi-motion-hover);
+  }
+  .limi-steps > li[aria-current] { color: var(--limi-highlight); }
+  .limi-steps > li[aria-current] > * > .limi-step-marker {
+    background-color: var(--limi-highlight);
+    color: var(--limi-on-highlight);
+    transform: scale(1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .limi-breadcrumb > ol > li > :is(a, button):hover,
+    .limi-steps > li > button:hover { color: var(--limi-highlight); }
+    .limi-accordion > div > h3 > button:hover:not(:disabled) { color: var(--limi-fg-muted); }
+    .limi-steps > li:not([aria-current]) > button:hover > .limi-step-marker {
+      background-color: var(--limi-soft-hover);
+      transform: scale(1);
+    }
+    .limi-tabs > [role="tablist"] > button[aria-selected="false"]:hover:not(:disabled) { color: var(--limi-fg); }
+    .limi-pagination > button:hover:not(:disabled, [aria-current]) { background-color: var(--limi-soft); }
+  }
+}

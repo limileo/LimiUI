@@ -1,0 +1,117 @@
+/* 曲线实验区与真实组件共用主题变量，慢放仅作用于曲线。 */
+.motion { display: grid; grid-template-columns: minmax(0, 1fr); gap: 42px; }
+.motion h2 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
+.motion h3 { margin: 0; font-size: 16px; font-weight: 550; }
+.motion-row, .motion-actions, .timeline { display: flex; gap: 12px; align-items: center; }
+.motion-row { justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
+.motion-actions { flex-wrap: wrap; }
+.motion-note { font-size: 13px; color: var(--limi-fg-muted); line-height: 1.7; margin-top: 12px; }
+.motion-link { color: var(--limi-link); }
+.motion-link:hover { color: var(--limi-fg); }
+.curves, .motion-examples { display: grid; gap: var(--gap); }
+.curves { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.curve, .motion-box, .motion-lab {
+  --squircle-radius: var(--limi-radius-card);
+  border: 1px solid var(--rule);
+  padding: clamp(14px, 1.4vw, 24px);
+  min-width: 0;
+}
+.curve { background: linear-gradient(to bottom, var(--limi-surface), var(--subtle)); }
+.curve-demo { color: var(--accent); max-width: 248px; margin: 0 auto 12px; }
+.curve-demo svg { display: block; width: 100%; overflow: visible; }
+.curve p { font-size: 13px; color: var(--limi-fg-muted); }
+.copy-curve {
+  --squircle-radius: var(--limi-radius-control);
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 6px;
+  width: calc(100% + 2 * var(--limi-row-inset-sm));
+  padding: 7px var(--limi-row-inset-sm);
+  margin: 8px calc(-1 * var(--limi-row-inset-sm)) 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.copy-curve code { text-wrap: balance; }
+.copy-curve:hover { color: var(--limi-highlight); background: var(--limi-soft); }
+.copy-curve svg { flex: none; }
+.copy-curve span { position: absolute; right: 0; bottom: 100%; background: var(--limi-surface); color: var(--limi-highlight); }
+.curve-token { font-size: 11px; color: var(--limi-fg-muted); }
+.timeline { gap: 14px; margin-top: 30px; }
+.timeline > span { white-space: nowrap; font-size: 13px; }
+.timeline > span:last-child {
+  --squircle-radius: 7px;
+  flex: none;
+  width: 3.65em;
+  text-align: center;
+  font: 600 13px/28px var(--limi-font-sans);
+  color: var(--limi-highlight);
+  background: var(--active);
+  font-variant-numeric: tabular-nums;
+}
+.motion-lab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; justify-items: start; }
+.motion-scene {
+  width: 100%; display: grid; grid-template-columns: minmax(225px, 1fr) minmax(260px, 1fr);
+  align-items: center; gap: clamp(18px, 3vw, 44px);
+  transition: opacity var(--limi-motion-enter);
+}
+@starting-style { .motion-scene { opacity: 0; } }
+.motion-target {
+  --squircle-radius: var(--limi-radius-control);
+  background: var(--subtle); display: grid; place-items: center; min-height: 172px;
+}
+.motion-target .limi-select-root { width: min(180px, 90%); }
+.motion-target .limi-button { font-variant-numeric: tabular-nums; }
+.motion-scene dl, .motion-scene dd { margin: 0; }
+.motion-scene dl > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 12px; }
+.motion-scene dl > div + div { padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--rule); }
+.motion-scene dt { font-weight: 550; }
+.motion-scene dd { font-size: 13px; font-variant-numeric: tabular-nums; }
+.motion-scene dd:last-child { grid-column: 1/-1; font-size: 12px; color: var(--limi-fg-muted); }
+.motion-examples { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.motion-box { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: start; gap: 20px; min-height: 188px; }
+.motion-box:has(.limi-radio-group) { row-gap: 14px; }
+.motion-box .motion-actions { gap: 12px 8px; }
+.motion-box .motion-actions:has(.limi-check) { column-gap: 18px; }
+.motion-box .limi-button { padding-inline: 12px; }
+.motion-box .limi-accordion h3 { font-size: 14px; }
+.timings { margin: 16px 0 0; }
+.timings > div { display: grid; grid-template-columns: 1.2fr 1fr 2.15fr 4fr; gap: 10px; align-items: center; border-block-start: 1px solid var(--rule); padding-block: 16px; }
+.timings dt { font-weight: 550; }
+.timings dd { margin: 0; color: var(--limi-fg-muted); }
+.timings dd:first-of-type { color: var(--limi-highlight); font-variant-numeric: tabular-nums; }
+.timings code { font-size: 12px; }
+@media (max-width: 1230px) {
+  .curves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .motion-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .motion-box:last-child { min-height: 0; grid-column: 1/-1; }
+  .timings > div { grid-template-columns: 1fr 1fr 2fr; }
+  .timings dd:last-child { grid-column: 1/-1; }
+}
+@media (max-width: 860px) {
+  .motion-scene { grid-template-columns: minmax(0, 1fr); }
+  .motion-target { min-height: 120px; }
+  .motion-lab .filter-segment { padding-inline: 10px; }
+}
+@media (max-width: 680px) {
+  .motion { gap: 32px; }
+  .motion-row, .motion-actions { gap: 8px; }
+  .motion-row { margin-bottom: 12px; }
+  .motion h2 { font-size: 18px; }
+  .motion h3 { font-size: 15px; }
+  .curves { gap: 10px; }
+  .curve { padding: 14px 12px; }
+  .curve-demo { margin-bottom: 8px; }
+  .curve p { min-height: 3em; font-size: 12px; }
+  .curve-token { display: none; }
+  .copy-curve { margin-block: 4px 0; font-size: 11px; }
+  .motion-examples { grid-template-columns: 1fr; }
+  .motion-box { min-height: 0; padding: 18px; }
+  .motion-actions .filter-segment { padding-inline: 10px; }
+  .timings > div { grid-template-columns: 1fr auto; }
+  .timings dd:nth-of-type(2) { grid-column: 1/-1; }
+}

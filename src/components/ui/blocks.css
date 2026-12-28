@@ -1,0 +1,88 @@
+@layer components {
+  .limi-block {
+    width: 100%; display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr);
+    font: var(--limi-font-body); color: var(--limi-fg); gap: var(--limi-space-3);
+    overflow-wrap: anywhere;
+  }
+  .limi-block, .limi-block * { box-sizing: border-box; }
+  .limi-block-tools { display: flex; align-items: center; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+  .limi-block small, .limi-block output { font: var(--limi-font-caption); color: var(--limi-fg-muted); font-variant-numeric: tabular-nums; }
+  .limi-block small[role=alert] { color: var(--limi-status-failed); }
+  .limi-block strong { font: var(--limi-font-label); font-weight: 600; }
+  .limi-block.limi-queue { gap: var(--limi-space-2); }
+  .limi-queue > [role="listitem"] > small { margin-inline-start: var(--limi-row-inset); }
+  .limi-composer .limi-sender-footer { flex-wrap: wrap; gap: 4px; }
+  .limi-composer .limi-sender-footer > .limi-button { padding-inline: 8px; }
+  .limi-composer .limi-sender-footer > .limi-model-picker { max-width: min(100%, 10rem); }
+  .limi-composer .limi-sender-footer > .limi-model-picker > button { max-width: 100%; }
+  .limi-composer .limi-sender-footer > .limi-model-picker > .limi-listbox { max-width: min(16rem, 72vw); }
+  .limi-composer .limi-sender-footer > .limi-sender-submit { margin-inline-start: auto; }
+  .limi-sources-view > section, .limi-compare > section {
+    --squircle-radius: var(--limi-radius-table); padding: 18px;
+    background: var(--limi-surface-subtle); min-width: 0;
+  }
+  .limi-sources-view p { margin: 7px 0 0; white-space: pre-wrap; max-height: 18rem; overflow-y: auto; }
+  .limi-block.limi-compare { grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); }
+  .limi-compare > section {
+    display: grid; gap: 10px; grid-template-rows: auto 1fr auto auto; border: 1px solid transparent;
+    transition: border-color var(--limi-motion-rest), background-color var(--limi-motion-rest);
+  }
+  .limi-compare > section[data-selected=true] {
+    border-color: var(--limi-selected);
+    background-color: var(--limi-surface-subtle);
+  }
+  .limi-trend > svg { overflow: visible; color: var(--limi-chart-indigo); width: 100%; height: clamp(110px, 24vw, 180px); touch-action: pan-y; }
+  .limi-usage .limi-block-tools:first-child > :first-child { flex: 1 1 150px; min-width: 0; }
+  .limi-usage .limi-block-tools:first-child > :nth-child(2) { flex: 0 0 130px; width: 130px; }
+  .limi-usage table { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .limi-usage th button {
+    display: inline-flex; align-items: center; gap: var(--limi-space-1);
+    font: inherit; color: inherit; border: 0; background: transparent; cursor: pointer; padding: 4px 0;
+    transition: color var(--limi-motion-rest);
+  }
+  .limi-usage th button:hover { color: var(--limi-highlight); transition: color var(--limi-motion-hover); }
+  .limi-usage [aria-sort] svg { transition: transform var(--limi-motion-select); }
+  .limi-usage [aria-sort="ascending"] svg { transform: rotate(180deg); }
+  .limi-usage tbody tr { transition: background-color var(--limi-motion-rest); }
+  @media (hover: hover) and (pointer: fine) {
+    .limi-usage tbody tr:hover { background-color: var(--limi-surface-subtle); transition: background-color var(--limi-motion-hover); }
+  }
+  .limi-usage tbody tr:has(input:checked) { background-color: var(--limi-soft); }
+  .limi-usage th:first-child, .limi-usage td:first-child { width: 32px; padding-inline-end: 0; }
+}
+
+@layer components {
+  .limi-composer:has(.limi-permission-picker, .limi-reasoning-picker) { container: limi-composer / inline-size; }
+  .limi-composer .limi-sender-footer:has(.limi-permission-picker, .limi-reasoning-picker) {
+    color: var(--limi-fg); gap: 4px;
+  }
+  .limi-composer .limi-sender-footer > .limi-model-picker > button { gap: 5px; }
+  .limi-composer .limi-sender-footer > .limi-context-usage { margin-inline-start: auto; padding-inline: 5px; }
+  .limi-composer .limi-sender-footer > .limi-context-usage + :is(.limi-voice, .limi-sender-submit) {
+    margin-inline-start: 0;
+  }
+  @container limi-composer (max-width: 490px) {
+    .limi-composer .limi-sender-footer > .limi-model-picker > button { padding-inline: 5px; gap: 3px; }
+    .limi-composer:not(:has(.limi-workspace-bar)) .limi-permission-picker > button > span { display: none; }
+    .limi-composer .limi-sender-footer > .limi-context-usage { font-size: 0; gap: 0; }
+  }
+  @container limi-composer (max-width: 365px) {
+    .limi-composer .limi-sender-footer:has(.limi-permission-picker, .limi-reasoning-picker) { gap: 1px; }
+    .limi-composer .limi-permission-picker > button > span,
+    .limi-composer .limi-permission-picker .limi-select-chevron { display: none; }
+    .limi-composer .limi-permission-picker > button { width: var(--limi-height-sm); }
+    .limi-composer .limi-sender-footer > .limi-context-usage { padding-inline: 2px; }
+  }
+  @container limi-composer (max-width: 298px) {
+    .limi-composer .limi-sender-footer > .limi-model-picker .limi-select-chevron { display: none; }
+    .limi-composer .limi-sender-footer > .limi-model-picker > button { padding-inline: 4px; }
+    .limi-composer .limi-reasoning-picker > button { padding-inline: 4px; gap: 4px; }
+    .limi-composer .limi-sender-footer > .limi-model-picker:not(.limi-permission-picker,.limi-reasoning-picker) { max-width: 30%; }
+  }
+  @container limi-composer (max-width: 265px) {
+    .limi-composer .limi-sender-footer:has(.limi-permission-picker, .limi-reasoning-picker) { gap: 0; }
+    .limi-composer .limi-reasoning-picker > button { font-size: 12px; gap: 2px; padding-inline: 2px; }
+    .limi-composer .limi-sender-footer > .limi-model-picker > button { padding-inline: 2px; }
+    .limi-composer .limi-sender-footer > .limi-context-usage { padding-inline: 0; }
+  }
+}

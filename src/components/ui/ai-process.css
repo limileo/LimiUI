@@ -1,0 +1,261 @@
+@layer components {
+  .limi-ai {
+    --ai-mark-size: 20px;
+    --ai-indent: calc(var(--limi-row-inset-sm) + var(--ai-mark-size) + var(--limi-space-2));
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    color: var(--limi-fg);
+    font: 400 var(--limi-text-body)/1.5 var(--limi-font-sans);
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+  .limi-ai-head {
+    display: flex;
+    box-sizing: border-box;
+    align-items: flex-start;
+    gap: var(--limi-space-2);
+    width: 100%;
+    min-height: var(--limi-height-sm);
+    margin: 0;
+    padding: 6px var(--limi-row-inset-sm);
+    color: inherit;
+    line-height: 20px;
+  }
+  .limi-ai-head > svg { flex: none; }
+  .limi-ai-title {
+    color: var(--limi-highlight);
+    font-weight: 550;
+    min-width: 0;
+    transition: color var(--limi-motion-rest);
+  }
+  .limi-ai-head > .limi-ai-title { flex: 1; }
+  /* 名称与状态按实际内容换行，两侧图标始终留在首行。 */
+  .limi-ai-head > .limi-ai-step {
+    flex-basis: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--limi-space-2);
+  }
+  .limi-ai-step > span { min-width: 0; }
+  .limi-ai-step > .limi-ai-note { font-weight: 400; }
+  .limi-ai-note { transition: color var(--limi-motion-rest); }
+  .limi-ai-note, .limi-ai-chevron {
+    color: var(--limi-fg-muted);
+    font-size: var(--limi-text-caption);
+    font-variant-numeric: tabular-nums;
+  }
+  .limi-ai-chevron {
+    margin-block: 3px;
+    transition: transform var(--limi-motion-select), color var(--limi-motion-rest);
+  }
+  button.limi-ai-head {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    border: 0;
+    cursor: pointer;
+    background: transparent;
+    text-align: inherit;
+    font: inherit;
+    line-height: 20px;
+    transition: background-color var(--limi-motion-rest);
+  }
+  button.limi-ai-head:hover {
+    background-color: var(--limi-soft);
+    transition-duration: var(--limi-time-fast);
+  }
+  button.limi-ai-head:active {
+    background-color: var(--limi-soft-hover);
+    transition: background-color var(--limi-motion-press);
+  }
+  button.limi-ai-head:focus-visible { outline: 2px solid var(--limi-highlight); outline-offset: -2px; }
+  button.limi-ai-head:is(:hover, :focus-visible) > .limi-ai-chevron { color: var(--limi-highlight); }
+  .limi-ai-head[aria-expanded="true"] > .limi-ai-chevron { transform: rotate(90deg); }
+
+  .limi-ai-details {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--limi-motion-select),
+      opacity var(--limi-motion-enter), visibility 0ms;
+  }
+  .limi-ai-details[aria-hidden="true"] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows var(--limi-motion-select),
+      opacity var(--limi-motion-exit), visibility 0ms var(--limi-time-move);
+  }
+  .limi-ai-details > div {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .limi-ai-content, .limi-ai-description {
+    color: var(--limi-fg-muted);
+    margin-inline-start: var(--ai-indent);
+    white-space: pre-line;
+  }
+  .limi-ai-content { padding-block: var(--limi-space-1); }
+  /* 嵌套链路的首个图标对齐上级标题，内侧留白只计算一次。 */
+  .limi-ai-content:has(> .limi-thought-chain:only-child) {
+    margin-inline-start: calc(var(--ai-indent) - var(--limi-row-inset-sm));
+  }
+  .limi-ai-retry {
+    margin-block-start: var(--limi-space-2);
+    margin-inline-start: var(--ai-indent);
+  }
+  .limi-ai-mark {
+    width: var(--ai-mark-size);
+    height: var(--ai-mark-size);
+    color: var(--limi-highlight);
+    transition: color var(--limi-motion-rest);
+  }
+  /* 处理进度属于辅助信息，选中态和键盘焦点仍沿用高亮色。 */
+  [data-status="running"] > .limi-ai-head > :is(.limi-ai-mark, .limi-ai-title) {
+    color: var(--limi-ai-running);
+  }
+  .limi-thinking > button.limi-ai-head:is(:hover, :focus-visible) > .limi-ai-chevron {
+    color: var(--limi-ai-running);
+  }
+  [data-status="error"] > .limi-ai-head > :is(.limi-ai-mark, .limi-ai-note),
+  [data-status="error"] > .limi-ai-head > .limi-ai-step > .limi-ai-note,
+  .limi-thinking[data-status="error"] > .limi-ai-head > .limi-ai-title { color: var(--limi-negative); }
+  :is([data-status="pending"], [data-status="stopped"], .limi-thinking[data-status="success"],
+    .limi-thought-chain > [data-status="success"]) > .limi-ai-head > :is(.limi-ai-mark, .limi-ai-title) {
+    color: var(--limi-fg-muted);
+  }
+  .limi-thinking > .limi-ai-head { width: fit-content; max-width: 100%; }
+  .limi-thinking > .limi-ai-head > .limi-ai-title { flex: 0 1 auto; font-weight: 500; }
+  .limi-thinking > .limi-ai-head > .limi-ai-note { flex: none; }
+  .limi-ai-timer {
+    margin-inline-start: calc(-1 * var(--limi-space-1));
+    white-space: nowrap;
+  }
+  /* 部分中文字体即使启用 tabular-nums 也会压窄 1 和 7。只给数值使用等宽字形。 */
+  .limi-ai-time-value {
+    display: inline-block;
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-kerning: none;
+    letter-spacing: normal;
+  }
+  .limi-ai-time-value > span {
+    display: inline-flex;
+    justify-content: center;
+    inline-size: 1ch;
+  }
+  .limi-ai-time-value > .limi-ai-time-point { inline-size: .5ch; }
+
+  .limi-thought-chain {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font: var(--limi-font-caption);
+  }
+  .limi-thought-chain > li > .limi-ai-head > .limi-ai-title { font-weight: inherit; }
+  .limi-thought-chain > li > .limi-ai-head > .limi-ai-mark {
+    box-sizing: border-box;
+    padding: 3px;
+  }
+  /* 保留 20px 槽位。24 单位画布映射到 16px，完成圆、四点外沿和星形峰值均为 18 单位（12px）。 */
+  .limi-thought-chain > li:is([data-status="success"], [data-status="running"]) > .limi-ai-head > .limi-ai-mark {
+    padding: 2px;
+    --spark-start: 6px;
+    & > circle { r: 9px; }
+    & > .limi-ai-spark > path { scale: calc(18 / 21); }
+  }
+  .limi-thought-chain > li { position: relative; }
+  .limi-thought-chain > li:not(:last-child) { padding-block-end: var(--limi-space-1); }
+  .limi-thought-chain > li:not(:last-child)::before,
+  .limi-thought-chain > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--limi-row-inset-sm) + var(--ai-mark-size) / 2);
+    inset-block: 27px -5px;
+    width: 1px;
+    background-color: var(--limi-border-control);
+    pointer-events: none;
+  }
+  .limi-thought-chain > li:not(:last-child)::after {
+    background-color: color-mix(in srgb, var(--limi-fg-muted) 35%, transparent);
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: transform var(--limi-time-large) var(--limi-ease-standard);
+  }
+  .limi-thought-chain > li[data-status="success"]:not(:last-child)::after { transform: scaleY(1); }
+
+  .limi-tool-call, .limi-tool-approval {
+    --squircle-radius: var(--limi-radius-action);
+    @apply squircle;
+    background-color: var(--limi-surface);
+    border: 1px solid var(--limi-border-surface);
+    padding: var(--limi-space-2) var(--limi-space-1);
+  }
+  .limi-tool-call .limi-ai-content { margin-inline: var(--limi-row-inset-sm); }
+  .limi-tool-call dl, .limi-tool-call dd { margin: 0; }
+  .limi-tool-call dt { font-size: var(--limi-text-caption); margin-bottom: var(--limi-space-1); }
+  .limi-tool-call dd + dt { margin-top: var(--limi-space-2); }
+  .limi-tool-call pre {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    margin: 0;
+    padding: var(--limi-space-2) var(--limi-space-3);
+    color: var(--limi-fg);
+    background-color: var(--limi-soft);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: 400 var(--limi-text-caption)/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  .limi-tool-call .limi-ai-retry { margin: var(--limi-space-1) var(--limi-row-inset-sm); }
+  .limi-tool-approval { padding: var(--limi-space-4); }
+  .limi-tool-approval > .limi-ai-head {
+    padding: 0;
+    min-height: 0;
+    align-items: center;
+    color: var(--limi-fg-muted);
+    font-size: var(--limi-text-caption);
+    margin-bottom: var(--limi-space-2);
+  }
+  .limi-tool-approval > .limi-ai-description { margin: var(--limi-space-1) 0 0; }
+  .limi-ai-decisions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--limi-space-2);
+    justify-content: flex-end;
+    margin-top: var(--limi-space-4);
+  }
+
+  /* 减少动态效果时只显示圆角星。四点通过静态的 90° 对称关系共用一条轨迹。 */
+  .limi-ai-spark > g { display: none; }
+  .limi-ai-spark > path { transform-origin: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .limi-ai-spark:not([data-motion="reduced"] *) {
+      --spark-cycle: var(--limi-time-thinking) var(--limi-ease-standard) infinite;
+    }
+    .limi-ai-spark:not([data-motion="reduced"] *) > g { display: inline; }
+    .limi-ai-spark:not([data-motion="reduced"] *) circle {
+      animation: limi-spark-gather var(--spark-cycle);
+    }
+    .limi-ai-spark:not([data-motion="reduced"] *) > path {
+      animation: limi-spark-bloom var(--spark-cycle);
+    }
+  }
+  /* 常规圆点直径 5px，链路内为 4px。直接移动圆心，两种尺寸展开时边界都落在整像素。 */
+  @keyframes limi-spark-gather {
+    0%, 4% { cx: var(--spark-start, 6.6px); }
+    27%, 65% { cx: 12px; }
+    94%, 100% { cx: calc(24px - var(--spark-start, 6.6px)); }
+    0%, 12%, 85%, 100% { cy: var(--spark-start, 6.6px); }
+    35%, 58% { cy: 12px; }
+    0%, 21%, 71%, 100% { fill-opacity: 1; }
+    27%, 63% { fill-opacity: 0; }
+  }
+  @keyframes limi-spark-bloom {
+    0%, 16%, 82%, 100% { transform: scale(.14); }
+    0%, 20%, 72%, 100% { opacity: 0; }
+    24%, 66% { opacity: 1; }
+    41% { transform: scale(1); }
+    54% { transform: scale(.92); }
+    59% { transform: scale(.96); }
+  }
+}

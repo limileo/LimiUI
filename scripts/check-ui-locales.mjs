@@ -1,0 +1,193 @@
+// Exercise the shipped offline site so the checks do not depend on a dev server.
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { chromium, firefox, webkit } from 'playwright';
+import { destinations, entries } from '../build/ui/types/public.mjs';
+
+const engine = process.argv[2] ?? 'chromium';
+const browserType = { chromium, firefox, webkit }[engine];
+assert.ok(browserType?.launch, 'Choose chromium, firefox or webkit');
+// Isolate Nightly's profile registry on Macs that have never launched Firefox.
+const home = engine === 'firefox' && process.platform === 'darwin'
+  ? join(homedir(), 'Library', 'Caches', 'limiui-playwright') : undefined;
+if (home) await mkdir(home, { recursive: true, mode: 0o700 });
+let browser;
+const errors = [];
+try {
+  browser = await browserType.launch({
+    executablePath: engine === 'chromium' ? chromium.executablePath() : undefined,
+    env: home ? { ...process.env, CFFIXED_USER_HOME: home } : undefined,
+  });
+  console.log('Testing', browserType.name(), browser.version());
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+  page.setDefaultTimeout(12000);
+  page.on('pageerror', error => errors.push(error.message));
+  const gallery = page.locator('.gallery');
+  const language = page.locator('.topbar .language-picker');
+  const toggle = language.getByRole('combobox');
+  const menu = language.getByRole('listbox');
+  const preview = name => gallery.locator('.example').filter({ has: page.getByRole('heading', { name, exact: true }) }).locator('.sample');
+  const locale = async lang => {
+    await page.locator('html[lang="' + lang + '"] .gallery').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await gallery.locator('.example').count(), entries.length);
+  };
+
+  await page.goto(new URL('../build/ui/index.html?lang=zh#components', import.meta.url).href);
+  await locale('zh-CN');
+  const secondary = page.getByRole('button', { name: '次要', exact: true }).first();
+  assert.ok(await secondary.isVisible());
+  assert.equal(await toggle.evaluate(el => getComputedStyle(el).boxShadow), 'none');
+  await toggle.click();
+  assert.deepEqual(await menu.getByRole('option').allInnerTexts(), ['English', '简体中文']);
+  assert.equal(await menu.getByRole('option', { selected: true }).innerText(), '简体中文');
+  await page.keyboard.press('Escape');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  assert.ok(await toggle.evaluate(el => document.activeElement === el));
+  await toggle.press('ArrowUp');
+  await toggle.press('Home');
+  await toggle.press('Enter');
+  await locale('en-US');
+  assert.equal(await toggle.innerText(), 'English');
+  assert.ok(page.url().endsWith('?lang=en#components'));
+  const samples = await gallery.locator('.sample').evaluateAll(nodes => nodes.map(node => [
+    node.innerText,
+    ...[...node.querySelectorAll('*')].flatMap(el =>
+      [el.ariaLabel, el.alt, el.placeholder, el.title, el.value, el.getAttribute('aria-valuetext')]),
+  ].join(' ')));
+  for (const sample of samples) assert.doesNotMatch(sample, /\p{Script=Han}/u);
+  assert.match(await preview('Switch').innerText(), /Stream responses[\s\S]*Web search[\s\S]*Deep thinking/);
+
+  const button = preview('Button').getByRole('button', { name: 'Secondary' });
+  for (const width of [1680, 1440, 1280, 1120, 810, 390, 320]) {
+    await page.setViewportSize({ width, height: 960 });
+    await page.emulateMedia({ reducedMotion: width < 900 ? 'reduce' : 'no-preference' });
+    // A responsive sidebar transition can change the grid width while resizing.
+    await button.evaluate(async el => {
+      const transitions = document.getAnimations().filter(animation =>
+        animation instanceof CSSTransition && animation.effect.target.contains(el));
+      await Promise.allSettled(transitions.map(animation => animation.finished));
+    });
+    const tool = preview('ToolCall').getByText('search_notes', { exact: true });
+    const lines = await tool.evaluate(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getClientRects().length;
+    });
+    assert.equal(lines, 1, 'Tool name split at ' + width + 'px');
+    const initial = await button.boundingBox();
+    await button.click();
+    await page.waitForFunction(() => {
+      const loader = document.querySelector('.gallery .limi-button[aria-busy="true"] .limi-button-loader');
+      return loader && getComputedStyle(loader).opacity === '1';
+    });
+    const measured = await button.evaluate(el => {
+      const button = el.getBoundingClientRect();
+      const icon = el.querySelector('.limi-spinner').getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(el.lastChild);
+      const text = range.getBoundingClientRect();
+      return {
+        width: button.width, height: button.height, inset: Math.min(icon.left - button.left, button.right - text.right),
+        gap: text.left - icon.right, lines: range.getClientRects().length,
+      };
+    });
+    assert.equal(measured.lines, 1);
+    // Firefox can round the same fractional position differently after scrolling.
+    assert.ok(Math.abs(measured.width - initial.width) < .01, 'Loading changed the button width');
+    assert.ok(Math.abs(measured.height - initial.height) < .01, 'Loading changed the button height');
+    assert.ok(measured.inset >= 4 && measured.gap >= 3, width + 'px ' + JSON.stringify(measured));
+    const overflow = await gallery.locator('.sample').evaluateAll(nodes => nodes
+      .filter(el => el.scrollWidth > el.clientWidth + 1)
+      .map(el => el.closest('.example').querySelector('h2').textContent));
+    assert.deepEqual(overflow, [], 'Preview overflow at ' + width + 'px ' + overflow.join(', '));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator('.gallery .limi-button[aria-busy="true"]').first().waitFor({ state: 'detached' });
+  }
+
+  const select = preview('Select').getByRole('combobox', { name: 'Model type' });
+  await select.click();
+  await page.getByRole('option', { name: 'Image generation', exact: true }).click();
+  assert.equal(await select.innerText(), 'Image generation');
+
+  const picker = preview('DatePicker').locator('button').first();
+  await picker.click();
+  const calendar = page.getByRole('dialog', { name: 'Select date' });
+  await calendar.getByRole('button', { name: 'Next month' }).click();
+  assert.doesNotMatch(await calendar.innerText(), /\p{Script=Han}/u);
+  await page.keyboard.press('Escape');
+  await calendar.waitFor({ state: 'hidden' });
+  assert.ok(await picker.evaluate(el => document.activeElement === el));
+  await picker.press('ArrowDown');
+  await calendar.getByRole('grid').waitFor();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  await calendar.waitFor({ state: 'hidden' });
+  assert.ok(await picker.evaluate(el => document.activeElement === el));
+  assert.notEqual(await picker.innerText(), 'Pick a publish date');
+
+  await preview('Dialog').getByRole('button', { name: 'New project' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByPlaceholder('Enter a name').fill('项目 A');
+  await dialog.getByRole('button', { name: 'Create', exact: true }).click();
+  await preview('Dialog').getByText('Created 项目 A').waitFor();
+  await toggle.click();
+  const bounds = await menu.boundingBox();
+  assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= page.viewportSize().width);
+  await menu.getByRole('option', { name: '简体中文', exact: true }).click();
+  await locale('zh-CN');
+  assert.ok(await secondary.isVisible());
+  assert.match(await gallery.innerText(), /流式输出[\s\S]*联网搜索[\s\S]*深度思考/);
+
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await toggle.click();
+  await menu.getByRole('option', { name: 'English', exact: true }).click();
+  await locale('en-US');
+  const navigate = async route => {
+    const oldTitle = await page.title();
+    await page.evaluate(id => { location.hash = id; }, route);
+    await page.waitForFunction(title => document.title !== title, oldTitle);
+    await page.evaluate(() => document.fonts.ready);
+  };
+
+  // The quick-start example deliberately nests both languages in one page.
+  await navigate('guide');
+  const local = page.locator('.locale-sample');
+  for (const [name, lang, lineHeight] of [['简体中文', 'zh-CN', '1.72'], ['English', 'en-US', '1.55']]) {
+    await local.getByText(name, { exact: true }).click();
+    const sample = local.locator('div[lang="' + lang + '"]');
+    const font = await sample.evaluate(el => getComputedStyle(el).getPropertyValue('--limi-font-body'));
+    assert.ok(font.includes('/' + lineHeight), font);
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en-US');
+  }
+
+  const templates = destinations.map(([id]) => id).filter(id => id.startsWith('templates/'));
+  for (const route of ['home', 'blocks', 'changelog', ...templates]) {
+    await navigate(route);
+    if (route === 'home') {
+      const footer = page.locator('.store-foot .language-picker');
+      const trigger = footer.getByRole('combobox');
+      assert.equal(await trigger.innerText(), 'English');
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await trigger.click();
+      const options = footer.getByRole('listbox');
+      assert.equal(await options.getAttribute('data-side'), 'top');
+      await options.getByRole('option', { selected: true }).click();
+      await options.waitFor({ state: 'hidden' });
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+    }
+    const content = await page.evaluate(() => [
+      document.title, document.body.innerText,
+      ...[...document.querySelectorAll('input, textarea, [aria-label], [alt], [title]')].flatMap(el =>
+        [el.placeholder, el.value, el.ariaLabel, el.alt, el.title]),
+    ].join(' '));
+    assert.doesNotMatch(content, /\p{Script=Han}/u, route);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route);
+  }
+  assert.deepEqual(errors, []);
+  console.log('Verified language switching, %d previews, %d templates, overlays, input and loading at 7 widths.', entries.length, templates.length);
+} finally {
+  await browser?.close();
+}

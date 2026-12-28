@@ -1,0 +1,151 @@
+.limi-dashboard, .limi-dashboard *, .db-nav * { box-sizing: border-box; }
+.limi-dashboard {
+  width: 100%; height: 100dvh; container: dashboard / inline-size; font: var(--limi-font-body);
+  color: var(--limi-fg); background: var(--limi-surface); font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.limi-dashboard[data-preview] { height: 100%; pointer-events: none; }
+.db-shell {
+  --db-rail: 206px;
+  display: grid; grid-template-columns: var(--db-rail) minmax(0,1fr); height: 100%;
+  grid-template-rows: minmax(0,1fr); transition: grid-template-columns var(--limi-motion-select);
+}
+.db-shell[data-folded=true] { grid-template-columns: var(--limi-rail-collapsed-width) minmax(0,1fr); }
+.db-rail { --limi-rail-head-height: 62px; }
+.db-rail > .limi-rail-body { width: calc(var(--db-rail) - 1px); }
+.db-nav { min-height: 100%; padding: 0 14px 20px; display: flex; flex-direction: column; gap: 4px; }
+.db-rail .db-brand, .db-bar, .db-row, .db-crumb, .db-toolbar, .db-controls, .db-link, .db-kpi > span:first-child, .db-detail h3 {
+  display: flex; align-items: center; gap: 10px;
+}
+.db-rail .db-brand { font: 680 21px/1 var(--limi-font-sans); letter-spacing: -.05em; }
+.db-nav > small { margin: 24px 12px 7px; color: var(--limi-fg-muted); font: var(--limi-font-caption); }
+.db-nav .db-link, .db-ledger th button {
+  appearance: none; cursor: pointer; color: var(--limi-fg-muted); border: none; background-color: transparent;
+  font: 480 14px/1.4 var(--limi-font-sans); text-decoration: none;
+  transition: color var(--limi-motion-rest), background-color var(--limi-motion-rest);
+}
+.db-nav .db-link { width: 100%; padding: 11px var(--limi-row-inset); --squircle-radius: 10px; }
+.db-nav .db-link:hover { background-color: var(--limi-soft); color: var(--limi-fg); }
+.db-nav .db-link[aria-current] { color: var(--limi-highlight); background: color-mix(in srgb, var(--limi-highlight) 7%, var(--limi-surface)); font-weight: 580; }
+.db-bottom { margin-top: auto; padding-top: 34px; }
+.db-main { min-width: 0; display: flex; flex-direction: column; }
+.db-bar { height: 62px; flex: none; padding-inline: 20px 28px; border-bottom: 1px solid var(--limi-border-divider); font-size: 13px; }
+.db-crumb, .db-bar .limi-button { font-size: 13px; color: var(--limi-fg-muted); }
+.db-bar .limi-button:hover { color: var(--limi-highlight); }
+.db-bar strong { font-weight: 540; }
+.db-space { flex: 1; }
+.db-bar .db-mobile { display: none; }
+.db-scroll { flex: 1; width: 100%; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--limi-border-hover) transparent; background-color: color-mix(in srgb, var(--limi-fg) 2.2%,var(--limi-surface)); }
+.db-content {
+  --gap: clamp(14px, 1.35cqi, 22px);
+  width: min(100%,1580px); margin-inline: auto; padding: 28px clamp(20px,2.5cqi,44px) 42px;
+  display: grid; grid-template-columns: minmax(0,1fr); gap: var(--gap);
+}
+.db-toolbar, .db-row { justify-content: space-between; flex-wrap: wrap; }
+.db-toolbar { padding: 0 0 6px; gap: 16px; }
+.db-toolbar h1 { font: 630 28px/1.35 var(--limi-font-sans); letter-spacing: -.035em; margin: 0; }
+.db-controls .limi-select-root { width: 134px; font-size: 13px; }
+.db-controls .limi-select-root:nth-child(2) { width: 110px; }
+@container dashboard (max-width: 360px) {
+  .db-toolbar .db-controls:lang(en) { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
+  .db-controls:lang(en) .limi-button { grid-column: 1 / -1; }
+}
+.db-controls .limi-button { font-size: 13px; white-space: nowrap; }
+.db-period, .db-panel .db-caption, .db-hint {
+  color: var(--limi-fg-muted); margin: 4px 0 0; line-height: 1.6; font-size: 12px;
+}
+.db-kpis { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--gap); }
+.db-kpi, .db-panel, .db-detail {
+  --squircle-radius: 16px; background: var(--limi-surface); color: var(--limi-fg);
+  border: 1px solid var(--limi-border-surface); min-width: 0; box-shadow: var(--limi-shadow-none);
+}
+.db-kpi {
+  position: relative; font: inherit; font-variant-numeric: tabular-nums;
+  display: grid; text-align: left; gap: 6px; cursor: pointer; padding: 17px clamp(14px,1.4cqi,24px);
+  transition: border-color var(--limi-motion-rest), box-shadow var(--limi-motion-rest), transform var(--limi-motion-rest);
+}
+.db-kpi:hover { box-shadow: var(--limi-shadow-raised); }
+.db-kpi:active { transform: scale(.99); }
+.db-kpi[aria-pressed=true] { border-color: color-mix(in srgb,var(--limi-highlight) 36%,var(--limi-surface)); }
+.db-kpi > span:first-child { font-size: 13px; color: var(--limi-fg-muted); }
+.db-kpi i {
+  --squircle-radius: 9px; display: grid; place-items: center; width: 30px; height: 30px;
+  color: color-mix(in srgb,var(--db-color) 88%,var(--limi-fg)); background: color-mix(in srgb, var(--db-color) 12%,transparent);
+}
+.db-kpi b { font: 605 clamp(23px,2.05cqi,33px)/1.3 var(--limi-font-sans); letter-spacing: -.045em; white-space: nowrap; }
+.db-delta { margin-top: 3px; font-size: 12px; color: var(--limi-negative); font-weight: 540; }
+.db-delta[data-good=true] { color: var(--limi-positive); }
+.db-spark { position: absolute; right: 8%; bottom: 11%; width: min(37%,122px); }
+.db-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0,1.92fr) minmax(306px,1fr); }
+.db-panel { padding: clamp(16px,1.65cqi,28px); display: flex; flex-direction: column; }
+.db-panel .db-row { min-height: 25px; }
+.db-panel h2, .db-detail h3 { margin: 0; font: 590 16px/1.4 var(--limi-font-sans); color: var(--limi-fg); letter-spacing: -.02em; }
+.db-panel .limi-segments { font-size: 12px; }
+.db-panel .filter-segment { min-height: 26px; padding-inline: 10px; font-size: 12px; }
+.db-panel > .limi-chart { margin-block: 12px 0; }
+.db-panel > :is(.limi-donut,.limi-funnel,.limi-rank,.limi-heat) { margin-block: auto; padding-top: 16px; }
+.db-panel .limi-donut { row-gap: 8px; }
+.db-panel .limi-ring { width: min(56%,144px); }
+.db-panel .limi-ring b { font-size: 17px; }
+.db-panel .limi-ring-key { max-width: 340px; }
+.db-panel .limi-ring-key button { padding-block: 5px; min-height: 30px; }
+.db-panel .limi-funnel { gap: 6px; }
+.db-panel .limi-funnel > * > div { height: 49px; }
+.db-panel .limi-rank { gap: 11px; }
+.db-panel .limi-rank > button { grid-template-columns: minmax(57px,27%) 1fr minmax(53px,23%); }
+.db-ledger .db-row { margin-bottom: 16px; }
+.db-ledger .limi-table-wrap { font-variant-numeric: tabular-nums; }
+.db-ledger .db-date { margin-inline-start: -8px; padding-inline: 8px; gap: 6px; font-variant-numeric: tabular-nums; }
+.db-ledger .db-date svg { color: var(--limi-fg-muted); }
+.db-ledger table { white-space: nowrap; }
+.db-ledger :is(th,td):not(:first-child) { text-align: right; }
+.db-ledger th button { padding: 4px 0; font-size: 13px; }
+.db-ledger th button:hover, .db-ledger th:not([aria-sort=none]) button { color: var(--limi-highlight); }
+.db-ledger th button span { margin-left: 5px; }
+.db-ledger .limi-pagination { align-self: end; margin-top: 14px; }
+.db-guide { margin: 10px 0 18px; line-height: 1.8; color: var(--limi-fg-muted); }
+.db-guide strong { color: var(--limi-fg); margin-right: 10px; }
+.db-detail { margin-bottom: 16px; padding: 16px; }
+.db-detail h3 i { width: 10px; height: 10px; border-radius: 50%; }
+.db-detail .db-row { margin-top: 12px; color: var(--limi-fg-muted); }
+.db-detail b { color: var(--limi-fg); font-variant-numeric: tabular-nums; font-weight: 550; }
+.db-menu .db-nav { padding-inline: 0; }
+.db-menu .db-nav > small:first-child { display: none; }
+@container dashboard (max-width:1099px) {
+  .db-shell[data-folded] { grid-template-columns: minmax(0,1fr); }
+  .db-rail { display: none; }
+  .db-bar .db-mobile { display: inline-flex; }
+}
+@container dashboard (min-width:841px) {
+  .db-grid[data-growth=true] { grid-template-columns: minmax(320px,1fr) minmax(0,1.55fr); }
+}
+@container dashboard (max-width:840px) {
+  .db-grid { grid-template-columns: minmax(0,1fr); }
+  .db-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .db-bar { padding-inline: 8px; }
+  .db-content { --gap: 12px; padding: 22px 16px; }
+  .db-panel > .limi-donut { padding-top: 20px; }
+  .db-panel .limi-funnel > * > div { height: 36px; }
+}
+@container dashboard (max-width:620px) {
+  .db-content { --gap: 10px; padding: 18px 12px 32px; }
+  .db-crumb { display: none; }
+  .db-bar { height: 54px; gap: 4px; }
+  .db-toolbar h1 { font-size: 24px; }
+  .db-controls { width: 100%; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) auto; gap: 6px; }
+  .db-controls .limi-select-root:nth-child(n) { width: 100%; font-size: 12px; }
+  .db-controls .limi-select-trigger,.db-controls .limi-button { padding-inline: 9px; gap: 3px; font-size: 12px; }
+  .db-kpi { padding: 12px; }
+  .db-kpi > span:first-child { font-size: 12px; gap: 6px; }
+  .db-kpi i { width: 26px; height: 26px; }
+  .db-kpi b { font-size: 21px; }
+  .db-spark { width: 33%; bottom: 6%; }
+  .db-spark svg { height: 24px; }
+  .db-hint { font-size: 11px; }
+  .db-panel .limi-ring { width: 144px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=reduced]) .db-content { animation: db-appear var(--limi-motion-enter); }
+}
+@keyframes db-appear { from {opacity: 0; transform: translateY(4px);} to {opacity:1; transform:none;} }
+

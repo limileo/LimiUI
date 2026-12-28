@@ -1,0 +1,25 @@
+/* 图形在自身坐标系内变化，父按钮负责命中范围和键盘焦点。 */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    svg[data-limi-icon] > g {
+      transform-box: view-box;
+      transition: transform var(--limi-time-base) var(--limi-ease-in);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      :where(a, button, [role="button"]):hover > svg[data-limi-icon] > g,
+      svg[data-limi-icon]:hover > g {
+        transform: var(--limi-icon-to);
+        transition: transform var(--limi-time-move) var(--limi-ease-spring);
+      }
+    }
+    :where(a, button, [role="button"]):is(:focus-visible, :active, [data-limi-play]) > svg[data-limi-icon] > g,
+    svg[data-limi-icon]:active > g {
+      transform: var(--limi-icon-to);
+      transition: transform var(--limi-time-move) var(--limi-ease-spring);
+    }
+    :is([data-motion="reduced"], :disabled, [aria-disabled="true"]) svg[data-limi-icon] > g {
+      transition: none;
+      transform: none;
+    }
+  }
+}

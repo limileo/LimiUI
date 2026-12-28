@@ -1,0 +1,39 @@
+name: 缺陷反馈 · Bug report
+description: 记录一个可以复现的问题。Report a reproducible issue with fictional data.
+body:
+  - type: markdown
+    attributes:
+      value: 请勿包含敏感数据或安全漏洞细节。See SECURITY.md for private reporting.
+  - type: input
+    id: scope
+    attributes:
+      label: 组件、模块或页面 · Component or page
+      placeholder: DatePicker
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 版本与运行环境 · Environment
+      description: LimiUI, React, browser, OS, locale, viewport, theme and motion preferences
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最小复现步骤 · Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期表现 · Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 实际表现 · Actual behavior
+      description: 可附脱敏截图或代码。Only include sanitized examples.
+    validations:
+      required: true

@@ -1,0 +1,132 @@
+@layer components {
+  .limi-date-trigger > span {
+    flex: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .limi-date-trigger > span[data-empty="true"], .limi-date-trigger > svg:first-child {
+    color: var(--limi-fg-muted);
+  }
+  .limi-date-trigger > svg:first-child {
+    flex: none;
+    transition: color var(--limi-motion-rest);
+  }
+  .limi-date-trigger:is(:focus-visible, [aria-expanded="true"]) > svg:first-child {
+    color: var(--limi-highlight);
+  }
+  .limi-date-panel {
+    --limi-popup-max-height: 26rem;
+    --squircle-radius: var(--limi-radius-card);
+    width: clamp(18rem, var(--limi-trigger-width, 19rem), 20rem);
+    padding: var(--limi-space-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .limi-date-panel button {
+    --squircle-radius: var(--limi-radius-control);
+    @apply squircle;
+    appearance: none;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--limi-space-1);
+    padding: 0 var(--limi-row-inset-sm);
+    margin: 0;
+    border: none;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    min-height: var(--limi-height-sm);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .limi-date-panel button:disabled { color: var(--limi-fg-disabled); cursor: not-allowed; }
+  .limi-date-panel button:focus-visible {
+    outline: 2px solid var(--limi-highlight);
+    outline-offset: 1px;
+  }
+  .limi-date-head, .limi-date-foot {
+    display: flex;
+    align-items: center;
+    gap: var(--limi-space-1);
+  }
+  .limi-date-head { font-weight: 600; margin-bottom: var(--limi-space-2); }
+  .limi-date-head > :first-child { margin-inline-end: auto; }
+  .limi-date-head > strong { padding-inline: var(--limi-row-inset-sm); font-weight: inherit; }
+  .limi-date-head button:not(:first-child) { width: var(--limi-height-sm); padding: 0; }
+  .limi-date-head button:nth-child(2) > svg { rotate: 180deg; }
+  .limi-date-head button:first-child svg { color: var(--limi-fg-muted); }
+  .limi-date-panel [role="grid"] {
+    display: grid;
+    height: 15.25rem;
+    grid-template-rows: repeat(3, 1fr);
+    transition: opacity var(--limi-motion-rest), translate var(--limi-motion-rest);
+  }
+  .limi-date-panel [data-view="day"] { grid-template-rows: 1.75rem repeat(6, 1fr); }
+  @starting-style {
+    .limi-date-panel [role="grid"] {
+      opacity: .72;
+      translate: 0 calc(-1 * var(--limi-lift));
+    }
+  }
+  .limi-date-panel [role="row"] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .limi-date-panel [data-view="day"] [role="row"] { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .limi-date-week {
+    align-items: center;
+    text-align: center;
+    color: var(--limi-fg-muted);
+    font: var(--limi-font-caption);
+  }
+  .limi-date-panel [role="gridcell"] { display: grid; place-items: center; }
+  .limi-date-panel [role="gridcell"] button {
+    position: relative;
+    padding: 0;
+    height: var(--limi-height-md);
+    width: calc(100% - var(--limi-space-2));
+  }
+  .limi-date-panel [data-view="day"] button {
+    width: min(var(--limi-height-sm), calc(100% - 2px));
+    height: var(--limi-height-sm);
+  }
+  .limi-date-panel button[data-adjacent]:enabled { color: var(--limi-fg-muted); }
+  .limi-date-panel button[aria-current="date"]::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    width: 3px;
+    height: 3px;
+    background-color: currentColor;
+    border-radius: 50%;
+  }
+  .limi-date-foot {
+    border-top: 1px solid var(--limi-border-divider);
+    padding-top: var(--limi-space-2);
+    margin-top: var(--limi-space-2);
+    font-size: .8125rem;
+  }
+  .limi-date-foot button:last-child { margin-inline-start: auto; }
+  .limi-date-foot button:last-child:enabled { color: var(--limi-fg-muted); }
+  @media (hover: hover) and (pointer: fine) {
+    .limi-date-panel button:enabled:hover { background-color: var(--limi-soft); color: var(--limi-highlight); }
+    .limi-date-trigger:enabled:hover > svg:first-child {
+      color: var(--limi-highlight);
+      transition: color var(--limi-motion-hover);
+    }
+  }
+  .limi-date-panel [aria-selected="true"] button:enabled {
+    color: var(--limi-on-selected);
+    background-color: var(--limi-selected);
+    font-weight: 550;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .limi-date-panel, .limi-date-panel :is(button, [role="grid"]) { transition: none; }
+  }
+  [data-motion="reduced"] .limi-date-panel,
+  [data-motion="reduced"] .limi-date-panel :is(button, [role="grid"]) { transition: none; }
+  @media (forced-colors: active) {
+    .limi-date-panel [aria-selected="true"] button:enabled {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background-color: Highlight;
+    }
+  }
+}

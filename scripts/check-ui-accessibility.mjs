@@ -1,0 +1,138 @@
+// Run against the deployable site on a loopback port, including installations under a prefix.
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import { createApp } from '../build/ui/kits/chat/server.mjs';
+import { destinations } from '../build/ui/types/public.mjs';
+import { sitePaths } from './site-url.mjs';
+
+const dir = fileURLToPath(new URL('../build/ui/site/', import.meta.url));
+const html = await readFile(dir + 'index.html', 'utf8');
+const { base } = sitePaths(html.match(/\bdata-base="([^"]*)"/)?.[1]);
+const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+const browser = await chromium.launch({ executablePath: chromium.executablePath() });
+const server = createApp({ dir, staticBase: base });
+const errors = [];
+const violations = [];
+const requests = [];
+const routes = ['', 'components', 'blocks', 'guide', 'tokens', 'motion', 'templates', 'icons', 'illustrations',
+  ...destinations.map(([id]) => id).filter(id => id.startsWith('templates/'))];
+try {
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const url = 'http://127.0.0.1:' + server.address().port + base + '/';
+  async function open(page, path, lang = 'en') {
+    const response = await page.goto(url + path + '?lang=' + lang);
+    assert.ok(response.ok(), path);
+    await page.waitForSelector('#root > :not(noscript)');
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.locator('html').getAttribute('lang'), lang === 'en' ? 'en-US' : 'zh-CN');
+  }
+  async function context(options) {
+    const page = await browser.newPage({ reducedMotion: 'reduce', ...options });
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('request', request => requests.push(request.url()));
+    page.setDefaultTimeout(10000);
+    return page;
+  }
+  const page = await context({ viewport: { width: 1440, height: 900 } });
+  async function audit(page, label) {
+    await page.addScriptTag({ path: axe });
+    const findings = await page.evaluate(async () => {
+      const result = await window.axe.run(document, {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+        resultTypes: ['violations'],
+      });
+      return result.violations.flatMap(rule => rule.nodes.map(node => ({
+        rule: rule.id, selector: node.target.join(' '), reason: node.failureSummary,
+      })));
+    });
+    for (const finding of findings) {
+      violations.push({ label, ...finding });
+      console.error(label, finding.rule, finding.selector, finding.reason);
+    }
+  }
+
+  for (const [lang, colorScheme] of [['en', 'light'], ['zh', 'dark'], ['zh', 'light'], ['en', 'dark']]) {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    for (const path of routes) {
+      await open(page, path, lang);
+      assert.equal(await page.locator('html').getAttribute('data-theme'), colorScheme);
+      await audit(page, lang + ' ' + (path || 'home'));
+      if (!path) {
+        const first = page.locator('.kit-screen').first();
+        await first.scrollIntoViewIfNeeded();
+        await first.locator(':scope > *').first().waitFor({ state: 'attached' });
+      }
+    }
+    console.log('Scanned', routes.length, lang, colorScheme, 'pages.');
+  }
+
+  // Interrupt hover while the transition is in progress. Reduced motion must also return to rest.
+  await open(page, 'components/button');
+  const language = page.locator('.topbar .language-toggle');
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    await page.emulateMedia({ reducedMotion });
+    await page.mouse.move(1, 1);
+    const rest = await language.evaluate(el => {
+      const style = getComputedStyle(el);
+      return [style.backgroundColor, style.borderColor, style.boxShadow, el.offsetWidth, el.offsetHeight];
+    });
+    assert.equal(rest[2], 'none');
+    await language.hover();
+    const duration = await language.evaluate(el => parseFloat(getComputedStyle(el).transitionDuration));
+    assert.equal(duration > 0, reducedMotion === 'no-preference');
+    await page.mouse.move(1, 1);
+    const end = await language.evaluate(async el => {
+      await Promise.allSettled(el.getAnimations().map(animation => animation.finished));
+      const style = getComputedStyle(el);
+      return [style.backgroundColor, style.borderColor, style.boxShadow, el.offsetWidth, el.offsetHeight];
+    });
+    assert.deepEqual(end, rest);
+  }
+
+  // Only Code requests raw TSX. Exercise recovery from a failed request and both import modes.
+  const example = url + 'assets/examples/button.json';
+  assert.ok(!requests.some(href => href.startsWith(url + 'assets/examples/')));
+  await page.route(example, route => route.fulfill({ status: 503, body: '' }), { times: 1 });
+  await page.getByRole('button', { name: 'Code', exact: true }).click();
+  const source = page.locator('.source');
+  await source.getByRole('button', { name: 'Retry' }).click();
+  const code = source.locator('pre code');
+  assert.match(await code.textContent(), /from 'limiui'/);
+  await source.getByRole('button', { name: 'Local source' }).click();
+  assert.match(await code.textContent(), /from '@\/components\/ui'/);
+  assert.equal(requests.filter(href => href === example).length, 2);
+
+  await open(page, 'components/illustration');
+  const links = await page.locator('.art-files a[download]').evaluateAll(links => links.map(link => link.href));
+  assert.equal(links.length, 2);
+  for (const link of links) {
+    assert.ok(link.startsWith(url + 'assets/illustrations/'));
+    assert.match(await (await page.request.get(link)).text(), /<svg\b/);
+  }
+
+  const touch = await context({ viewport: { width: 390, height: 840 }, hasTouch: true, isMobile: true });
+  await open(touch, 'components');
+  await audit(touch, 'mobile components');
+  const remove = touch.locator('.limi-tile-remove');
+  const count = await remove.count();
+  assert.ok(count > 0);
+  const rect = await remove.first().boundingBox();
+  assert.ok(rect.width >= 24 && rect.height >= 24);
+  await remove.first().tap();
+  await touch.waitForFunction(n => document.querySelectorAll('.limi-tile-remove').length === n - 1, count);
+  await touch.locator('.topbar .language-toggle').tap();
+  await touch.getByRole('option', { name: '简体中文' }).tap();
+  await touch.locator('html[lang="zh-CN"] .gallery').waitFor();
+
+  assert.deepEqual(errors, []);
+  assert.equal(violations.length, 0, 'See axe findings above');
+  console.log('Verified mobile controls, code retry, imports and SVG downloads under', base || '/');
+} finally {
+  await browser.close();
+  server.close();
+}

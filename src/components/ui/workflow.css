@@ -1,0 +1,221 @@
+@layer components {
+  .limi-flow, .limi-diffs, .limi-inline {
+    display:grid; width:100%; min-width:0; grid-template-columns:minmax(0,1fr); gap:var(--limi-space-3);
+    box-sizing:border-box; color:var(--limi-fg); font:var(--limi-font-body); text-align:start;
+    font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+  }
+  .limi-flow {
+    --squircle-radius:var(--limi-radius-card);
+    padding:var(--limi-space-4); background:var(--limi-surface); border:1px solid var(--limi-border-surface);
+  }
+  .limi-flow[data-compact=true] { padding:12px; gap:8px; --squircle-radius:var(--limi-radius-action); }
+  .limi-flow :is(p,ol) { margin:0; padding:0; }
+  .limi-flow :is(header,footer), .limi-inline-bar, .limi-diff summary {
+    display:flex; gap:8px; align-items:center; min-width:0;
+  }
+  .limi-flow header, .limi-inline-bar { justify-content:space-between; }
+  .limi-flow footer,.limi-inline-bar { flex-wrap:wrap; }
+  .limi-flow footer { justify-content:flex-end; }
+  .limi-flow :is(strong,b) { font-weight:580; }
+  .limi-flow small, .limi-inline small { display:block; font:var(--limi-font-caption); color:var(--limi-fg-muted); }
+  .limi-flow [role=alert] { color: var(--limi-negative); }
+  .limi-flow svg { flex:none; }
+  .limi-flow :is(button, summary, [tabindex]):focus-visible { outline:2px solid var(--limi-focus); outline-offset:2px; }
+  .limi-flow .limi-button:has(>svg:only-child) { padding-inline:8px; }
+  .limi-flow .limi-button { white-space:nowrap; }
+  .limi-plan li { display:flex; align-items:center; padding-block:7px; border-top:1px solid var(--limi-border-divider); }
+  .limi-plan .limi-check { flex:1; min-width:0; align-items:start; padding-block:6px; }
+  .limi-plan .limi-check-mark { margin-top:2px; flex:none; }
+  .limi-plan b { display:block; transition:color var(--limi-motion-rest); }
+  .limi-plan li[data-selected=false] b { text-decoration:line-through; color:var(--limi-fg-muted); }
+  .limi-plan[data-compact=true] li { padding-block:2px; }
+  .limi-up { transform:rotate(180deg); }
+  .limi-memory form,.limi-memory-list { display:grid; gap:8px; min-width:0; grid-template-columns:minmax(0,1fr); }
+  .limi-memory-list:empty { display:none; }
+  .limi-memory-row {
+    --squircle-radius:12px;
+    position:relative; display:grid; grid-template-columns:minmax(0,1fr);
+    min-width:0; overflow:clip; background:var(--limi-surface-subtle);
+    touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none;
+  }
+  .limi-memory-row > button {
+    appearance:none; min-width:0; min-height:44px; border:0; border-radius:0;
+    padding:8px var(--limi-row-inset); background:transparent; font:inherit; text-align:start;
+    color:inherit; cursor:pointer; overflow-wrap:anywhere; box-sizing:border-box;
+    transition:background-color var(--limi-color-motion,var(--limi-motion-rest));
+  }
+  .limi-memory-row > button:disabled { cursor:default; }
+  .limi-memory-row:has(.limi-memory-edit:focus-visible) { outline:2px solid var(--limi-focus); outline-offset:2px; }
+  .limi-memory-row .limi-memory-edit:focus-visible { outline:none; }
+  .limi-memory-row .limi-memory-delete:focus-visible { outline-offset:-3px; }
+  /* 操作区独立滑入，避免在窄栏拖动时反复挤压文字、改变行高。 */
+  .limi-memory-row > .limi-memory-delete {
+    position:absolute; top:0; right:0; height:100%; transform:translateX(100%);
+    display:flex; align-items:center; justify-content:center; gap:5px;
+    padding-inline:var(--limi-row-inset);
+    color:var(--limi-negative); background:color-mix(in srgb,currentColor 9%,var(--limi-surface));
+    font-size:13px; font-weight:520; white-space:nowrap;
+    transition:transform var(--limi-motion-rest),background-color var(--limi-color-motion,var(--limi-motion-rest));
+  }
+  .limi-memory-delete::before {
+    content:""; pointer-events:none; position:absolute; inset:0 100% 0 auto; width:24px;
+    background:linear-gradient(to right,transparent,var(--limi-surface-subtle) 85%);
+    opacity:0; transition:opacity var(--limi-motion-rest);
+  }
+  .limi-memory-row[data-open=true] .limi-memory-delete { transform:translateX(0); }
+  .limi-memory-row[data-dragging=true] .limi-memory-delete { transition:none; }
+  .limi-memory-row:is([data-open=true],[data-dragging=true]) .limi-memory-delete::before { opacity:1; }
+  .limi-memory-row[data-open=false] .limi-memory-delete { pointer-events:none; }
+  .limi-memory .limi-memory-remove { color:var(--limi-negative); margin-inline-end:auto; }
+  @media (hover:hover) and (pointer:fine) {
+    .limi-memory-row > button:hover:enabled { --limi-color-motion:var(--limi-motion-hover); }
+    .limi-memory-row[data-open=false][data-dragging=false] .limi-memory-edit:hover:enabled { background-color:var(--limi-soft); }
+    .limi-memory-row .limi-memory-delete:hover:enabled { background-color:color-mix(in srgb,currentColor 16%,var(--limi-surface)); }
+  }
+  .limi-memory-row[data-open=false][data-dragging=false] .limi-memory-edit:active:enabled { background-color:var(--limi-soft-hover); --limi-color-motion:var(--limi-motion-press); }
+  .limi-memory[data-compact=true] .limi-memory-edit { padding-inline:var(--limi-row-inset-sm); }
+  .limi-memory[data-compact=true] .limi-memory-list small { display:inline-block; margin-left:6px; max-width:calc(100% - 6px); }
+  .limi-insight > div,.limi-quota { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+  .limi-quota > div { flex:1 1 140px; }
+  .limi-quota > div > div { margin-block:10px 6px; height:4px; border-radius:4px; background:var(--limi-soft-hover); }
+  .limi-quota i { height:100%; border-radius:4px; display:block; background:var(--limi-highlight); transition:width var(--limi-motion-select); }
+  .limi-insight { gap:6px; }
+  .limi-insight header { color:var(--limi-fg-muted); }
+  .limi-insight > div strong { font:610 26px/1.3 var(--limi-font-sans); letter-spacing:var(--limi-tracking-title); }
+  .limi-insight > div span { width:min(32%,110px); }
+  .limi-insight b[data-good=true], .limi-diff ins { color:var(--limi-positive); }
+  .limi-insight b[data-good=false], .limi-diff del { color:var(--limi-negative); }
+  .limi-insight footer { flex-wrap:nowrap; align-items:start; justify-content:flex-start; padding-top:12px; margin-top:6px; border-top:1px solid var(--limi-border-divider); font-size:13px; }
+  .limi-insight footer svg { margin-top:3px; }
+  .limi-hint header strong { flex:1; }
+  .limi-hint-mark { color:var(--limi-fg-muted); }
+  .limi-hint > div { color:var(--limi-fg-muted); font-size:13px; }
+  .limi-hint > button { justify-self:start; }
+  .limi-inline { gap:8px; }
+  .limi-inline textarea { line-height:1.85; resize:vertical; min-height:90px; }
+  .limi-inline-bar { min-height:var(--limi-height-sm); }
+  .limi-inline-bar small { margin-right:auto; }
+  .limi-diff summary { flex-wrap:wrap; row-gap:2px; cursor:pointer; list-style:none; padding:6px 8px; margin:-6px -8px; border-radius:8px; transition:background-color var(--limi-motion-rest); }
+  .limi-diff summary::-webkit-details-marker { display:none; }
+  .limi-diff summary:hover { background:var(--limi-soft); }
+  .limi-diff summary svg { transition:transform var(--limi-motion-select); }
+  .limi-diff [open] summary svg { transform:rotate(90deg); }
+  .limi-diff summary small { margin-inline-start:auto; flex:none; max-inline-size:100%; }
+  .limi-diff summary :is(del,ins) { text-decoration:none; font-weight:530; }
+  .limi-diff-body { overflow:auto; max-height:320px; margin-top:14px; white-space:pre-wrap; font:var(--limi-font-body); }
+  .limi-diff-body[data-lines=true] { font:var(--limi-font-mono); }
+  .limi-diff-body[data-lines=true] > * { display:block; padding-inline:5px; }
+  .limi-diff-body i { display:inline-block; width:1.5em; font-style:normal; user-select:none; }
+  .limi-diff-body :is(del,ins) { background:color-mix(in srgb,currentColor 9%,transparent); }
+  .limi-diff-body ins { text-underline-offset:3px; }
+  .limi-conv-label,.limi-step-detail { display:block; color:var(--limi-fg-muted); font:var(--limi-font-caption); }
+  .limi-conv-label { padding:8px 10px 2px; }
+  .limi-conv-row { z-index:1; display:flex; gap:4px; min-width:0; }
+  .limi-conv-row button:first-child { flex:1; min-width:0; }
+  .limi-conv-row button:last-child svg { transition:transform var(--limi-motion-select); }
+  .limi-conv-row button[aria-pressed=true]:last-child svg { transform:rotate(-30deg); }
+  .limi-conv-row button:last-child { flex:none; color:var(--limi-fg-muted); padding-inline:9px; }
+  .limi-conv-row button[aria-pressed=true] { color:var(--limi-highlight); }
+  .limi-code-expand { margin:0 10px 8px; padding:4px 8px; }
+  .limi-code-line::before { content:attr(data-n); display:inline-block; width:3ch; margin-right:2ch; text-align:right; color:var(--limi-fg-muted); user-select:none; }
+  .limi-tool-call[data-variant=chip] { display:inline-block; width:fit-content; max-width:100%; padding:2px 4px; --squircle-radius:12px; font-size:12px; }
+  .limi-tool-call[data-variant=chip] .limi-ai-title { font-size:12px; }
+  .limi-wait { display:inline-flex; align-items:center; gap:3px; height:18px; color:var(--limi-fg-muted); }
+  .limi-wait i { border-radius:50%; width:4px; height:4px; background:currentColor; }
+  .limi-wait[data-kind=bar] { gap:2px; }
+  .limi-wait[data-kind=bar] i { width:10px; height:3px; border-radius:3px; }
+  @media(prefers-reduced-motion:no-preference){
+    .limi-wait:not([data-motion=reduced] *) i { animation:limi-wait calc(var(--limi-time-thinking) / 2) var(--limi-ease-standard) infinite; }
+    .limi-wait:not([data-motion=reduced] *) i:nth-child(2) { animation-delay:calc(var(--limi-time-move) / 2); }
+    .limi-wait:not([data-motion=reduced] *) i:nth-child(3) { animation-delay:var(--limi-time-move); }
+  }
+  @keyframes limi-wait { 0%,80%,100% {opacity:.32} 35% {opacity:1} }
+  .limi-voice[data-variant=button]:not([data-phase=review]) {
+    display:inline-grid; width:fit-content; max-width:100%; padding:0;
+    vertical-align:middle; gap:var(--limi-space-2); border:none; background:none;
+  }
+  .limi-voice-actions {
+    --filter-height:2.75rem;
+    display:flex; align-items:center; justify-content:center; gap:var(--limi-space-1); min-width:0;
+  }
+  /* 居中展示时为取消操作留出对称空间。窄栏优先让出左边的空位。 */
+  .limi-voice[data-phase=recording] .limi-voice-actions::before {
+    content:""; width:var(--filter-height);
+  }
+  .limi-voice[data-phase=recording] .limi-voice-button {
+    flex:none; max-width:calc(100% - var(--filter-height) - 2 * var(--limi-space-1));
+  }
+  .limi-voice-actions > .limi-button {
+    width:var(--filter-height); padding-inline:0; color:var(--limi-fg-muted);
+  }
+  .limi-voice-button {
+    display:inline-flex; align-items:center; gap:var(--limi-space-2); min-width:0;
+    width:8.5rem; max-width:100%; height:var(--filter-height); padding:0 .875rem 0 .3125rem;
+    box-sizing:border-box; appearance:none; cursor:pointer; border-radius:100vw;
+    border:1px solid var(--limi-border-surface); background:var(--limi-surface);
+    box-shadow:var(--limi-shadow-control); color:var(--limi-fg-muted);
+    font:400 var(--limi-text-caption)/1.5 var(--limi-font-sans); font-variant-numeric:tabular-nums;
+  }
+  .limi-voice-disc {
+    display:grid; place-items:center; flex:none; width:var(--limi-height-sm);
+    aspect-ratio:1; border-radius:50%; color:var(--limi-on-highlight);
+    background:color-mix(in srgb,var(--limi-highlight) 91%,var(--limi-surface));
+    transition:background-color var(--limi-color-motion);
+  }
+  .limi-voice-disc > span { grid-area:1 / 1; display:grid; place-items:center; }
+  .limi-voice-stop { width:10px; height:10px; border-radius:2px; background:currentColor; }
+  .limi-voice-label { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .limi-voice-meter { display:flex; align-items:center; justify-content:center; flex:1; min-width:0; gap:6px; color:var(--limi-fg); }
+  .limi-voice-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .limi-voice-button .limi-wave { gap:2px; height:18px; overflow:hidden; }
+  .limi-voice-button .limi-wave i { flex:none; width:2px; }
+  @media(hover:hover) and (pointer:fine) {
+    .limi-voice-button:hover { color:var(--limi-fg); box-shadow:var(--limi-shadow-raised); }
+    .limi-voice-button:hover .limi-voice-disc { background-color:var(--limi-highlight); }
+  }
+  .limi-voice-button:active { box-shadow:var(--limi-shadow-control); }
+  @media(prefers-reduced-motion:no-preference) {
+    :is(.limi-voice-meter,.limi-voice-label,.limi-voice-actions > .limi-button):not([data-motion=reduced] *) {
+      animation:limi-flow-enter var(--limi-motion-enter);
+    }
+  }
+  .limi-wave { display:flex; gap:4px; height:36px; justify-content:center; align-items:center; }
+  .limi-wave i { width:4px; background:var(--limi-highlight); border-radius:4px; transition:height var(--limi-motion-press); }
+  @media(prefers-reduced-motion:reduce){ .limi-wave i { height:8px !important; } }
+  [data-motion=reduced] .limi-wave i { height:8px !important; }
+  @media(prefers-reduced-motion:no-preference){
+    :is(.limi-diff-body,.limi-inline > .limi-diffs,.limi-hint,.limi-memory form):not([data-motion=reduced] *) { animation:limi-flow-enter var(--limi-motion-enter); }
+  }
+  @keyframes limi-flow-enter { from {opacity:0;transform:translateY(3px)} to {opacity:1;transform:none} }
+}
+
+@layer components {
+  .limi-voice[data-variant=icon] {
+    padding: 0; border: 0; background: none; gap: var(--limi-space-2);
+  }
+  .limi-voice[data-variant=icon][data-phase=idle]:not(:has([role=alert])) { width: var(--limi-height-sm); }
+  .limi-dictation {
+    display: flex; align-items: center; gap: var(--limi-space-2);
+    min-width: 0; color: var(--limi-fg-muted); font: var(--limi-font-caption);
+  }
+  .limi-dictation .limi-chat-control {
+    flex: none; width: var(--limi-height-sm); min-height: var(--limi-height-sm); padding: 0;
+    color: var(--limi-fg);
+  }
+  .limi-dictation .limi-wave { height: var(--limi-height-sm); flex: 1; min-width: 0; gap: 3px; }
+  .limi-dictation .limi-wave i { width: 3px; }
+  .limi-dictation time { min-width: 5ch; font-variant-numeric: tabular-nums; }
+  .limi-dictation .limi-dictation-done {
+    background: var(--limi-highlight); color: var(--limi-on-highlight);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .limi-dictation .limi-dictation-done:hover:enabled {
+      background: var(--limi-action-hover); color: var(--limi-on-highlight);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .limi-voice[data-variant=icon] :is(.limi-wave, footer):not([data-motion=reduced] *) {
+      animation: limi-flow-enter var(--limi-motion-enter);
+    }
+  }
+}
