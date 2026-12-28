@@ -4,9 +4,9 @@
 
 ## 1.0.0 已发布 · Available now
 
-通过 `npm install limiui` 安装。可以先试[一个组件](docs/getting-started.md)，也可以让 [AI 编程工具](docs/coding-assistants.md)用本地组件目录搭建看板。用 `npx create-limiui@latest` 新建 Vite 或 Next.js 项目。离线包可选。
+在[在线编辑器](https://ui.limi.art/playground/?lang=zh)中修改示例并预览，或通过 `npm install limiui` 安装。可以先试[一个组件](docs/getting-started.md)，也可以让 [AI 编程工具](docs/coding-assistants.md)用本地组件目录搭建看板。用 `npx create-limiui@latest` 新建 Vite 或 Next.js 项目。离线包可选。
 
-Install with `npm install limiui`. Try [one component](docs/getting-started.en.md) or [build a dashboard with a coding assistant](docs/coding-assistants.en.md). Run `npx create-limiui@latest` to start a Vite or Next.js app. Offline packages are optional.
+Edit examples in the [Playground](https://ui.limi.art/playground/?lang=en) or install with `npm install limiui`. Try [one component](docs/getting-started.en.md) or [build a dashboard with a coding assistant](docs/coding-assistants.en.md). Run `npx create-limiui@latest` to start a Vite or Next.js app. Offline packages are optional.
 
 ## 当前重点 · In focus
 
@@ -22,8 +22,6 @@ Focus on first-render issues, imports, styling and server rendering. Review loca
 
 | 方向 · Area | 预期体验 · Goal |
 | --- | --- |
-| 在线示例 · Playground | 在隔离预览里编辑参数、重置并复制可运行代码。Edit props, reset and copy a working example in an isolated preview. |
-| 创建项目 · Scaffolding | 从 npm 创建 Vite 或 Next.js 项目，直接运行首个页面。Start a working Vite or Next.js app from npm. |
 | 文档检索 · Discovery | 分享组件链接时保留语言和页面信息，方便搜索和预览。Preserve locale and page identity in search results and link previews. |
 
 [反馈缺陷 · Bug](https://github.com/limileo/LimiUI/issues/new?template=bug.yml) · [建议功能 · Feature](https://github.com/limileo/LimiUI/issues/new?template=feature.yml) · [修正文档 · Docs](https://github.com/limileo/LimiUI/issues/new?template=docs.yml)

@@ -10,6 +10,7 @@ import { compile } from 'tailwindcss';
 import { checksum } from './checksum.mjs';
 import { brandDefines, favicon } from '../ui/apps/brand.mjs';
 import { sitePaths } from './site-url.mjs';
+import { buildPlayground } from './build-playground.mjs';
 import { buildKits } from './kit-ui.mjs';
 
 const source = 'src/components/ui';
@@ -214,7 +215,7 @@ const guide = [
 ];
 await writeFile(site + '/llms.txt', guide.join('\n').replaceAll('](/', '](' + publicPath('/')) + '\n');
 const css = (await Promise.all([target + '/styles.css', target + '/blocks.css', 'ui/preview.css', 'ui/motion.css',
-  'ui/market.css', 'ui/home.css', 'ui/studio.css', 'ui/lab.css', 'ui/apps/app.css', 'ui/apps/dashboard/dashboard.css','ui/apps/workflow/workflow.css','ui/apps/sites/sites.css'].map(read))).join('\n');
+  'ui/live/playground.css', 'ui/market.css', 'ui/home.css', 'ui/studio.css', 'ui/lab.css', 'ui/apps/app.css', 'ui/apps/dashboard/dashboard.css','ui/apps/workflow/workflow.css','ui/apps/sites/sites.css'].map(read))).join('\n');
 async function buildClient(online) {
   const link = async filename => online ? publicPath('/downloads/' + filename) :
     'data:application/' + (filename.endsWith('.tgz') ? 'gzip' : 'zip') + ';base64,' + (await readFile('build/ui/' + filename)).toString('base64');
@@ -228,6 +229,7 @@ async function buildClient(online) {
       UI_ART_BASE: JSON.stringify(online ? publicPath('/assets/illustrations/') : ''),
       UI_ILLUSTRATIONS: JSON.stringify(online ? {} : illustrations), UI_ART_CSS: JSON.stringify(online ? '' : artCSS),
       UI_ART_ARCHIVE: JSON.stringify(artArchive), UI_ART_DOWNLOAD: JSON.stringify(await link(artArchive)),
+      UI_PLAYGROUND: JSON.stringify(online ? playground : null),
       UI_SOURCE_BASE: JSON.stringify(online ? publicPath('/assets/examples/') : ''),
       UI_SOURCES: JSON.stringify(online ? playgroundSources : sources),
       // Only the standalone HTML embeds an installable package and downloadable notices.
@@ -259,6 +261,7 @@ async function writeAsset(name, content) {
   await writeFile(site + path, content);
   return publicPath(path) + '?v=' + checksum(content).slice(0, 12);
 }
+const playground = await buildPlayground({ alias, target, writeAsset, avatarPhoto });
 const scriptUrl = await writeAsset('site.js', await buildClient(true));
 const styleUrl = await writeAsset('site.css', (await transform(css, {loader: 'css', minify: true})).code);
 const links = routes.map(([id,title]) => '<a href="' + publicPath(pathFor(id, entries)) + '">' + escape(title) + '</a>').join(' · ');

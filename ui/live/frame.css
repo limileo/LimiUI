@@ -1,0 +1,19 @@
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; background: var(--limi-surface-subtle); color: var(--limi-fg); font: var(--limi-font-body); }
+#example {
+  box-sizing: border-box;
+  min-height: 100vh;
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  padding: clamp(14px, 5vw, 36px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  align-content: center;
+  gap: var(--limi-space-4);
+  overflow-wrap: anywhere;
+}
+#example > * { min-width: 0; max-width: 100%; }
+#example .limi-toolbar { justify-content: center; }
+#example .limi-table-wrap { width: 100%; }

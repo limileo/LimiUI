@@ -28,10 +28,13 @@ import { isPage } from './apps/dashboard/data';
 import { ChatStarter } from './apps/chat';
 import { InterviewDesk } from './apps/interviews';
 import { displayName, version } from './package.json';
+import { PlaygroundPage } from './live/playground';
 
+const online = document.documentElement.hasAttribute('data-site');
 const sidebarPages = [
   { id: 'components', title: siteText("组件总览", "Components"), icon: 'grid', description: siteText(`极简于形，精致于微。${entries.length} 个 React 组件，覆盖基础控件、AI 对话、数据可视化与科技动效。`, `Explore ${entries.length} React components for forms, AI chat, charts and motion.`) },
   { id: 'guide', title: siteText("快速接入", "Quick start"), icon: 'book', description: siteText("把 LimiUI 安装到你的 React 项目。组件库只依赖 React，样式可独立使用。", "Install LimiUI in your React project and load the styles you need.") },
+  ...(online ? [{ id: 'playground', title: siteText('在线编辑器', 'Playground'), icon: 'code', description: siteText('编辑 React 示例，实时预览组件效果。', 'Edit React examples and preview components live.') }] as const : []),
   { id: 'tokens', title: siteText("设计规范", "Design"), icon: 'palette', description: siteText("从组件的实际用法查找设计变量，切换深浅主题，对照尺寸、颜色和交互状态。", "Explore tokens, dimensions, colors and interaction states in light and dark themes.") },
   { id: 'motion', title: siteText("动效规范", "Motion"), icon: 'motion', description: siteText("Limi Motion 定义了交互时长与缓动曲线。拖动时间轴比较曲线，或直接操作组件感受响应速度。", "Compare Limi Motion easing curves on the timeline or try the controls.") },
   { id: 'illustrations', title: siteText("插画库", "Illustrations"), icon: 'picture', description: siteText(`悬浮助手与 ${artCount} 个空状态。选择场景预览微动效、复制组件代码或下载 SVG。`, `Meet the assistant in ${artCount} empty states. Preview animations, copy React code or download SVGs.`) },
@@ -454,7 +457,6 @@ function Blocks({ filter }: { filter?: string }) {
   </>;
 }
 
-const online = document.documentElement.hasAttribute('data-site');
 function readRoute() {
   return canonicalRoute(location.hash.slice(1)) || (online ? routeFor(routePath(location.pathname), entries) : 'home');
 }
@@ -540,6 +542,10 @@ function App() {
   if (key==='templates' && isPage(filter)) return <Dashboard key={filter} page={filter} dark={dark} toggleTheme={toggleTheme} />;
   if (route === 'templates/chat') return <ChatStarter home="#templates" dark={dark} onToggleTheme={toggleTheme} />;
   if (route === 'templates/research') return <InterviewDesk home="#templates" dark={dark} onToggleTheme={toggleTheme} />;
+  if (online && key === 'playground') return <>
+    <div className="site-mast"><Header query={query} onSearch={setQuery} dark={dark} onToggleTheme={toggleTheme} active="guide" store /></div>
+    <PlaygroundPage dark={dark} />
+  </>;
   if (landing) return <>
     <div className="site-mast"><Header query={query} onSearch={setQuery} dark={dark} onToggleTheme={toggleTheme} active={key} store /></div>
     <Market page={key} onSearch={setQuery} theme={theme} onThemeChange={chooseTheme} />

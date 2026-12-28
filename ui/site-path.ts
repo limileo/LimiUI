@@ -5,5 +5,14 @@ export function routePath(pathname: string) {
 }
 
 export function siteHref(path: string) {
-  return base + path + (typeof location === 'undefined' ? '' : location.search);
+  if (typeof location === 'undefined') return base + path;
+  const params = new URLSearchParams(location.search);
+  if (path !== '/playground') params.delete('example');
+  return base + path + (params.size ? '?' + params : '');
+}
+
+export function playgroundHref(id: string) {
+  const url = new URL(siteHref('/playground/'), location.origin);
+  url.searchParams.set('example', id);
+  return url.pathname + url.search;
 }

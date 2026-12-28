@@ -18,7 +18,7 @@ const server = createApp({ dir, staticBase: base });
 const errors = [];
 const violations = [];
 const requests = [];
-const routes = ['', 'components', 'blocks', 'guide', 'tokens', 'motion', 'templates', 'plans', 'icons', 'illustrations',
+const routes = ['', 'playground', 'components', 'blocks', 'guide', 'tokens', 'motion', 'templates', 'plans', 'icons', 'illustrations',
   ...destinations.map(([id]) => id).filter(id => id.startsWith('templates/'))];
 try {
   server.listen(0, '127.0.0.1');
@@ -96,6 +96,9 @@ try {
     for (const path of routes) {
       await open(page, path, lang);
       assert.equal(await page.locator('html').getAttribute('data-theme'), colorScheme);
+      if (path === 'playground') {
+        await page.locator('.live-status').filter({ hasText: lang === 'en' ? 'Ready' : '运行成功' }).waitFor();
+      }
       await audit(page, lang + ' ' + (path || 'home'));
       if (['components', 'blocks', 'guide', 'tokens', 'motion', 'icons', 'illustrations'].includes(path)) {
         await checkDocsHeader(page, lang);

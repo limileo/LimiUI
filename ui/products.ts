@@ -65,6 +65,7 @@ export const destinations = [
   ...dashboards.map(d=>['templates/'+d.id,d.title+siteText("看板", " dashboard"),d.description] as const),
   ['templates/chat',siteText("对话助手", "Chat assistant"),siteText("管理会话、选择提示词，编辑和导出不同版本的文稿。", "Manage chats and prompts, edit drafts and export versions.")],
   ['templates/research',siteText("资料研究工作台", "Research workspace"),siteText("从模拟访谈查阅原文、整理笔记并导出报告。", "Review interviews, take notes and export a report.")],
+  ['playground',siteText('在线编辑器', 'Playground'),siteText('编辑 React 示例，实时预览组件效果。', 'Edit React examples and preview components live.')],
   ['guide',siteText("快速接入", "Quick start"),siteText("在 React 项目中安装 LimiUI。", "Install LimiUI in React.")],
   ['tokens',siteText("设计规范", "Design"),siteText("从组件的实际用法查找设计变量，切换深浅主题，对照尺寸、颜色和交互状态。", "Explore tokens, dimensions, colors and interaction states in light and dark themes.")],
   ...Object.entries(tokenSections).map(([id, info]) => [id, ...info]),

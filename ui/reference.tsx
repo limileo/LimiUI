@@ -304,6 +304,8 @@ export function Guide() {
     <div className="stack">
       <Section title={siteText('安装到你的 React 项目', 'Install in a React project')}>
         <p>{siteText('在项目根目录运行安装命令，在应用入口引入一次样式。支持 React 18.2 至 19，构建工具需支持 ESM 和 CSS 导入。', 'Run the install command in your project root and import the styles once in your app entry point. Use React 18.2 through 19 and a bundler with ESM and CSS support.')}</p>
+        {!UI_ARCHIVE && <a className="live-doc" href="#playground"><Icon name="code" size={16} />
+          {siteText('在浏览器中试用', 'Try in the playground')}</a>}
         <Code language="Shell" text={`npm install ${packageName}`} />
         <Code text={`import '${packageName}/styles.css';
 import { Button } from '${packageName}';

@@ -114,6 +114,8 @@ In Limi Studio, open the global network dashboard, pick a city to locate its nod
 
 ## Quick start
 
+Try a component in the [Playground](https://ui.limi.art/playground/?lang=en). Edit the TSX, preview the result and copy the code into your app.
+
 ### Add LimiUI to a React app
 
 Install [LimiUI from npm](https://www.npmjs.com/package/limiui) in an app running React 18.2 through 19. Import `limiui/styles.css` once in your app entry point.

@@ -14,6 +14,8 @@ function measure(name, bytes, limit) {
 const script = await read('site/assets/site.js');
 measure('site.js', script, 425000);
 measure('site.css', await read('site/assets/site.css'), 60000);
+measure('play-editor.js', await read('site/assets/play-editor.js'), 160000);
+measure('play-frame.html', await read('site/assets/play-frame.html'), 300000);
 assert.ok((script.toString().match(/data:image\/png;base64,/g) || []).length <= 1,
   'Use one shared avatar for all previews');
 

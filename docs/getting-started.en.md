@@ -2,6 +2,10 @@
 
 [Home](../README.md) · [简体中文](getting-started.md)
 
+Try a component in the [Playground](https://ui.limi.art/playground/?lang=en). Edit the TSX, preview the result and copy the code into your app.
+
+The preview runs in your browser with React, LimiUI, icons and blocks. Use Ctrl+Enter or ⌘+Enter to run manually. Drafts stay in the current tab. Run your project’s type checker before shipping.
+
 ## Install from npm
 
 Run this command in your React app directory.

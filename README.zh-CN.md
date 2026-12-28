@@ -114,6 +114,8 @@ LimiUI 提供 **89 个组件**、**10 个可导入模块**、**4 个源码示例
 
 ## 快速开始
 
+先在[在线编辑器](https://ui.limi.art/playground/?lang=zh)里试试组件。修改 TSX 后就能看到效果，满意后把代码复制到项目里。
+
 ### 在已有 React 应用里使用
 
 在 React 18.2 至 19 的项目中，从 [npm 安装 LimiUI](https://www.npmjs.com/package/limiui)，然后在应用入口引入一次 `limiui/styles.css`。

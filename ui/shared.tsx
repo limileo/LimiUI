@@ -2,6 +2,8 @@ import { siteText } from './language';
 import { useEffect, useRef, useState } from 'react';
 import { Button, SegmentedControl, buttonClassName } from '@/components/ui';
 import { Icon } from '@/components/ui/icons';
+import { recipes } from './catalog';
+import { playgroundHref } from './site-path';
 import { name as packageName } from './package.json';
 
 export { Icon };
@@ -135,6 +137,9 @@ function SourceCode({ id, example }: { id: string; example: string }) {
           try { localStorage.setItem('limiui:imports', key); } catch { /* 离线禁用存储时只记录本页 */ }
         }}
         options={[{ value: 'package', label: siteText("独立安装", "Package") }, { value: 'local', label: siteText("项目内引用", "Local source") }]} />
+      {UI_SOURCE_BASE && <a className="install-link" href={playgroundHref(
+        recipes.some(recipe => recipe.id === id) ? 'recipes/' + id : id
+      )}><Icon name="code" size={14} />{siteText('在线编辑', 'Open playground')}</a>}
       {target === 'package' && <a className="install-link" href="#guide">{siteText("安装组件包", "Install package")} <Icon name="arrow" size={14} /></a>}
       <Code key={target} text={text} />
     </div>

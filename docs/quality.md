@@ -20,7 +20,8 @@ npm run release:check
 | `npm run test:locales -- webkit` | 可将引擎替换为 chromium 或 firefox。验证 89 个预览、中英文切换、下拉与日历焦点、弹窗、用户输入、按钮加载和 320 至 1680px 的七个宽度 |
 | `npm run test:docs` | Chromium 检查 89 个详情页的 480 行 API、属性顺序、空值、英文残留中文与横向溢出。英文 320px，中文 390px。断网读取示例源码，验证双语接入指南在 320px 下的框架切换及命令显示 |
 | `npm run test:starters` | Chromium 打开 12 个独立模板，沿用同一浏览器存储往返切换语言。另验证对话、访谈、写作的用户编辑保留 |
-| `npm run test:accessibility` | Chromium 使用 axe-core 检查 22 个页面的中英文和深浅主题组合，另查移动组件页。包含 GitHub 与 npm 入口、触控移除附件、语言按钮悬停反向、减少动态效果、代码加载重试和 SVG 下载 |
+| `npm run test:accessibility` | Chromium 使用 axe-core 检查 23 个页面的中英文和深浅主题组合，另查移动组件页。包含 GitHub 与 npm 入口、触控移除附件、语言按钮悬停反向、减少动态效果、代码加载重试和 SVG 下载 |
+| `npm run test:playground` | Chromium 运行全部 103 个示例。Chromium、Firefox、WebKit 检查按需加载、隔离预览、编辑、报错恢复、草稿、复制、主题和窄屏排版 |
 | `npm run test:cli` | 从打包的 create-limiui 生成 Vite 和 Next.js 的三种模板，安装 npm 依赖、检查类型、构建并启动，在 Chromium 验证交互和中英文窄屏布局 |
 | `npm run release:check` | 核对版本、清单、资源路径、示例源码、插画和下载校验值。追加 `-- --archive` 可生成独立源码包 |
 
@@ -30,15 +31,17 @@ npm run release:check
 
 | 文件或单独引入的组件 | 0.19 gzip | 0.20 gzip | 0.21 gzip | 1.0.0 gzip | 1.0.0 预算 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| site.js | 541,931 | 393,303 | 404,725 | 404,857 | 425,000 |
-| site.css | 53,548 | 53,574 | 53,601 | 53,601 | 60,000 |
+| site.js | 541,931 | 393,303 | 404,725 | 410,298 | 425,000 |
+| site.css | 53,548 | 53,574 | 53,601 | 54,876 | 60,000 |
+| play-editor.js | — | — | — | 141,786 | 160,000 |
+| play-frame.html | — | — | — | 269,166 | 300,000 |
 | Button | 28,384 | 1,166 | 1,166 | 1,166 | 2,000 |
 | DatePicker | 28,385 | 15,885 | 15,933 | 15,933 | 18,000 |
 | LineChart | 31,923 | 11,238 | 11,238 | 11,238 | 13,000 |
 | Icon | 5,586 | 4,803 | 4,803 | 4,803 | 6,000 |
 | AIComposer | 40,696 | 30,548 | 30,653 | 30,653 | 35,000 |
 
-官网在打开源码时请求对应文件，下载插画时读取独立 SVG。首页接近模板区才挂载预览。部署时完整保留 `site/assets/`。单文件离线页面内嵌源码、插画和压缩包，单独控制其分发。
+官网进入在线编辑器后才加载编辑和预览资源。打开源码时请求对应文件，下载插画时读取独立 SVG。首页接近模板区才挂载预览。部署时完整保留 `site/assets/`。单文件离线页面内嵌源码、插画和压缩包，单独控制其分发。
 
 ## 人工复核
 
@@ -49,6 +52,6 @@ npm run release:check
 
 ## English
 
-Run the commands above from a clean source directory. `test:guides` checks repository links, local routes, issue template paths, archive names and bilingual guide structure without contacting third parties. Consumer tests type-check the TSX samples and dashboard against React 18 and 19 and build the same Vite and Next.js projects that users generate. `test:browsers` covers localization in three engines, then checks API tables, starter templates and accessibility in Chromium. The table reports gzip bytes for production assets and isolated ESM imports with React and CSS excluded from component measurements. Keep all files under `site/assets/` when deploying.
+Run the commands above from a clean source directory. `test:guides` checks repository links, local routes, issue template paths, archive names and bilingual guide structure without contacting third parties. Consumer tests type-check the TSX samples and dashboard against React 18 and 19 and build the same Vite and Next.js projects that users generate. `test:browsers` covers localization in three engines, then checks API tables, starter templates and accessibility in Chromium. It includes `test:playground`, which renders every example in Chromium and exercises the editor in all three engines. The table reports gzip bytes for production assets and isolated ESM imports with React and CSS excluded from component measurements. Keep all files under `site/assets/` when deploying.
 
 Manual checks still include screen readers, physical mobile devices, translation quality and production hosting. Automated results alone cannot establish WCAG conformance.

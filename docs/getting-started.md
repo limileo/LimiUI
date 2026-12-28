@@ -2,6 +2,10 @@
 
 [返回首页](../README.zh-CN.md) · [English](getting-started.en.md)
 
+先在[在线编辑器](https://ui.limi.art/playground/?lang=zh)里试试组件。修改 TSX 后就能看到效果，满意后把代码复制到项目里。
+
+预览在浏览器内运行，内置 React、LimiUI、图标和组合模块。按 Ctrl+Enter 或 ⌘+Enter 可手动运行。草稿仅保留在当前标签页。发布前请在项目中运行类型检查。
+
 ## 从 npm 安装
 
 在 React 应用根目录执行以下命令。
