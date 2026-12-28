@@ -1,0 +1,26 @@
+name: 文档与示例 · Docs and examples
+description: 指出错误、缺失的步骤或无法运行的示例。Report a broken example or unclear instructions.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请使用虚构数据，移除凭据和本地路径。Remove credentials and private data from examples.
+        [私密报告漏洞 · Report a vulnerability privately](https://github.com/limileo/LimiUI/security/advisories/new)
+  - type: input
+    id: page
+    attributes:
+      label: 页面地址或文件路径 · Page URL or file path
+      placeholder: https://ui.limi.art/guide/?lang=en
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题描述 · What went wrong?
+      description: 请指出具体段落或步骤。Include the relevant paragraph or command.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: 建议的更正 · Suggested correction

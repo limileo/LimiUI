@@ -14,8 +14,8 @@ npm run release:check
 
 | 入口 | 检查范围 |
 | --- | --- |
-| `npm run check` | 类型、组件行为、分发文件、5 个独立工程、React 18 和 19 的 103 个示例、18 段 Markdown TSX 类型检查、生成 Vite 和 Next.js 工程并构建、指南检查与体积预算 |
-| `npm run test:guides` | 检查仓库相对链接、Markdown 锚点、本机文档路由和压缩包文件名。比对中英文首页及六组指南的标题层级、链接目标、命令和示例。首页示例可使用不同语言的文案。第三方网址和独立服务端口不在此检查内 |
+| `npm run check` | 类型、组件行为、分发文件、5 个独立工程、React 18 和 19 的 103 个示例、20 段 Markdown TSX 和配套看板的类型检查、生成 Vite 和 Next.js 工程并构建、指南检查与体积预算 |
+| `npm run test:guides` | 检查仓库相对链接、Markdown 锚点、本机文档路由、Issue 表单路径和压缩包文件名。比对中英文首页及七组指南的标题层级、链接目标、命令和示例。首页示例可使用不同语言的文案。第三方网址和独立服务端口不在此检查内 |
 | `npm run test:locales -- webkit` | 可将引擎替换为 chromium 或 firefox。验证 89 个预览、中英文切换、下拉与日历焦点、弹窗、用户输入、按钮加载和 320 至 1680px 的七个宽度 |
 | `npm run test:docs` | Chromium 检查 89 个详情页的 480 行 API、属性顺序、空值、英文残留中文与横向溢出。英文 320px，中文 390px。断网读取示例源码，验证双语接入指南在 320px 下的框架切换及命令显示 |
 | `npm run test:starters` | Chromium 打开 12 个独立模板，沿用同一浏览器存储往返切换语言。另验证对话、访谈、写作的用户编辑保留 |
@@ -47,6 +47,6 @@ npm run release:check
 
 ## English
 
-Run the commands above from a clean source directory. `test:guides` checks repository links, local routes, archive names and bilingual guide structure without contacting third parties. Consumer tests type-check the TSX samples against React 18 and 19 and build the same Vite and Next.js projects that users generate. `test:browsers` covers localization in three engines, then checks API tables, starter templates and accessibility in Chromium. The table reports gzip bytes for production assets and isolated ESM imports with React and CSS excluded from component measurements. Keep all files under `site/assets/` when deploying.
+Run the commands above from a clean source directory. `test:guides` checks repository links, local routes, issue template paths, archive names and bilingual guide structure without contacting third parties. Consumer tests type-check the TSX samples and dashboard against React 18 and 19 and build the same Vite and Next.js projects that users generate. `test:browsers` covers localization in three engines, then checks API tables, starter templates and accessibility in Chromium. The table reports gzip bytes for production assets and isolated ESM imports with React and CSS excluded from component measurements. Keep all files under `site/assets/` when deploying.
 
 Manual checks still include screen readers, physical mobile devices, translation quality and production hosting. Automated results alone cannot establish WCAG conformance.

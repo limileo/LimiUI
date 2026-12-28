@@ -32,7 +32,11 @@ for (const [file, text] of markdown) {
     const url = new URL(link, pathToFileURL(file));
     if (url.origin === origin || url.origin === homepage) {
       const target = join('build/ui/site', decodeURIComponent(url.pathname));
-      assert.ok(existsSync(target + '/index.html') || (url.pathname.startsWith('/downloads/') && existsSync(target)), label);
+      const asset = url.pathname.startsWith('/downloads/') || url.pathname === '/llms.txt';
+      assert.ok(existsSync(asset ? target : target + '/index.html'), label);
+    } else if (url.origin === 'https://github.com' && url.pathname === '/limileo/LimiUI/issues/new' && url.searchParams.has('template')) {
+      const template = url.searchParams.get('template');
+      assert.ok(/^[\w-]+\.yml$/.test(template) && existsSync(join('.github/ISSUE_TEMPLATE', template)), label);
     } else if (url.protocol === 'file:') {
       const resolved = fileURLToPath(url);
       assert.ok(resolved.startsWith(process.cwd() + sep) && existsSync(resolved), label);
@@ -67,7 +71,7 @@ function structure(text, path) {
     samples: path === 'README' ? samples.length : samples,
   };
 }
-const guides = ['getting-started', 'patterns', 'customization', 'model', 'faq', 'upgrade'];
+const guides = ['getting-started', 'patterns', 'customization', 'coding-assistants', 'model', 'faq', 'upgrade'];
 for (const path of ['README', ...guides.map(name => 'docs/' + name)]) {
   const zh = structure(markdown.get(path + '.md'), path);
   const en = structure(markdown.get(path + '.en.md'), path);

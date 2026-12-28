@@ -10,7 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="LimiUI v1.0.0 · 更新记录" src="https://img.shields.io/badge/LimiUI-v1.0.0-18181b"></a>
+  <a href="https://www.npmjs.com/package/limiui"><img alt="npm 最新版本" src="https://img.shields.io/npm/v/limiui?logo=npm&amp;color=cb3837"></a>
+  <a href="https://www.npmjs.com/package/limiui?activeTab=versions"><img alt="查看 npm 下载统计" src="https://img.shields.io/badge/downloads-npm-7252d3"></a>
+  <a href="https://github.com/limileo/LimiUI/actions/workflows/ci.yml?query=branch%3Amain"><img alt="主分支持续集成状态" src="https://img.shields.io/github/actions/workflow/status/limileo/LimiUI/ci.yml?branch=main&amp;label=CI"></a>
   <a href="ui/package.json"><img alt="React 18.2–19" src="https://img.shields.io/badge/React-18.2%E2%80%9319-087EA4?logo=react&amp;logoColor=61DAFB"></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-469527"></a>
   <a href="https://ui.limi.art/?lang=zh"><img alt="官网文档 · ui.limi.art" src="https://img.shields.io/badge/docs-ui.limi.art-7050d4"></a>
@@ -18,6 +20,8 @@
 </p>
 
 LimiUI 提供 **89 个组件**、**10 个可导入模块**、**4 个源码示例**和 **12 套应用模板**。你可以只引入一个日期选择器，也可以直接改造完整的对话工作台、数据看板或产品主页。
+
+**使用 AI 编程工具？** [配置 Codex、Cursor 或 Claude Code](docs/coding-assistants.md)，用一个能切换统计周期的数据看板验证接入。
 
 ## 组件实录
 
@@ -327,6 +331,8 @@ npm run example -- next build/my-next
 | 升级已有项目 | [迁移指南](docs/upgrade.md) · [更新记录](CHANGELOG.md) |
 
 ## 参与贡献
+
+[搜索已有问题](https://github.com/limileo/LimiUI/issues) · [反馈缺陷](https://github.com/limileo/LimiUI/issues/new?template=bug.yml) · [建议功能](https://github.com/limileo/LimiUI/issues/new?template=feature.yml) · [纠正文档](https://github.com/limileo/LimiUI/issues/new?template=docs.yml) · [私密报告漏洞](https://github.com/limileo/LimiUI/security/advisories/new)
 
 欢迎提交可复现的问题、使用场景和代码改进。提交前请阅读[贡献指南](CONTRIBUTING.md)与[行为准则](CODE_OF_CONDUCT.md)。涉及安全问题，请按[私密反馈流程](SECURITY.md)联系维护者。
 

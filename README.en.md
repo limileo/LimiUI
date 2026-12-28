@@ -10,7 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="LimiUI v1.0.0 · Changelog" src="https://img.shields.io/badge/LimiUI-v1.0.0-18181b"></a>
+  <a href="https://www.npmjs.com/package/limiui"><img alt="Latest version on npm" src="https://img.shields.io/npm/v/limiui?logo=npm&amp;color=cb3837"></a>
+  <a href="https://www.npmjs.com/package/limiui?activeTab=versions"><img alt="View npm download statistics" src="https://img.shields.io/badge/downloads-npm-7252d3"></a>
+  <a href="https://github.com/limileo/LimiUI/actions/workflows/ci.yml?query=branch%3Amain"><img alt="Checks on main" src="https://img.shields.io/github/actions/workflow/status/limileo/LimiUI/ci.yml?branch=main&amp;label=CI"></a>
   <a href="ui/package.json"><img alt="React 18.2–19" src="https://img.shields.io/badge/React-18.2%E2%80%9319-087EA4?logo=react&amp;logoColor=61DAFB"></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-469527"></a>
   <a href="https://ui.limi.art/?lang=en"><img alt="Documentation · ui.limi.art" src="https://img.shields.io/badge/docs-ui.limi.art-7050d4"></a>
@@ -18,6 +20,8 @@
 </p>
 
 LimiUI includes **89 components**, **10 importable blocks**, **4 source examples**, and **12 application templates**. Start with a date picker or adapt a complete chat workspace, analytics dashboard or product site.
+
+**Working with a coding assistant?** [Set up Codex, Cursor or Claude Code](docs/coding-assistants.en.md) and try a dashboard with a working date range filter.
 
 ## Components in action
 
@@ -327,6 +331,8 @@ Replace the internal import paths when you copy these examples into an app.
 | Upgrade an app | [Migration guide](docs/upgrade.en.md) · [Changelog](CHANGELOG.md) |
 
 ## Contributing
+
+[Search issues](https://github.com/limileo/LimiUI/issues) · [Report a bug](https://github.com/limileo/LimiUI/issues/new?template=bug.yml) · [Request a feature](https://github.com/limileo/LimiUI/issues/new?template=feature.yml) · [Report a docs issue](https://github.com/limileo/LimiUI/issues/new?template=docs.yml) · [Report a vulnerability privately](https://github.com/limileo/LimiUI/security/advisories/new)
 
 We welcome reproducible bugs, use cases and code improvements. Read the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) first. Use the [private reporting process](SECURITY.md) for security issues.
 

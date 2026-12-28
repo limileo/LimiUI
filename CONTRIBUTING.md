@@ -4,7 +4,12 @@
 
 ## 反馈问题
 
-用[缺陷模板](.github/ISSUE_TEMPLATE/bug.yml)提交可复现的问题。记录组件、版本、系统、浏览器、视口、语言、主题与减少动态效果设置。说明实际结果和预期结果，用虚构数据复现。功能建议可用[需求模板](.github/ISSUE_TEMPLATE/feature.yml)描述使用场景。凭据、真实用户数据和未披露漏洞请勿写入公开记录。
+先[搜索已有问题](https://github.com/limileo/LimiUI/issues)，再选择合适的反馈入口。公开内容请使用虚构数据，移除凭据和真实用户信息。
+
+- [报告缺陷](https://github.com/limileo/LimiUI/issues/new?template=bug.yml)　提供复现步骤、预期结果和实际表现，注明组件、版本、系统、浏览器、视口、语言、主题与减少动态效果设置。
+- [建议功能](https://github.com/limileo/LimiUI/issues/new?template=feature.yml)　说明使用场景和现有方案的局限。
+- [纠正文档](https://github.com/limileo/LimiUI/issues/new?template=docs.yml)　附上页面地址、具体步骤和改进建议。
+- [私密报告漏洞](https://github.com/limileo/LimiUI/security/advisories/new)　请遵循[安全反馈说明](SECURITY.md)，避免公开披露技术细节。
 
 ## 开发与预览
 
@@ -34,7 +39,7 @@ npm run release:check
 
 ## Contributing in English
 
-Use the bug or feature template above. Include a minimal example with fictional data, expected behavior, package and browser versions, language, viewport, theme and motion preferences. Keep security reports private.
+Search [existing issues](https://github.com/limileo/LimiUI/issues), then [report a bug](https://github.com/limileo/LimiUI/issues/new?template=bug.yml), [request a feature](https://github.com/limileo/LimiUI/issues/new?template=feature.yml) or [correct the docs](https://github.com/limileo/LimiUI/issues/new?template=docs.yml). Include a minimal example with fictional data, expected behavior, package and browser versions, language, viewport, theme and motion preferences. [Report vulnerabilities privately](https://github.com/limileo/LimiUI/security/advisories/new).
 
 Use Node.js 22 or newer. Run `npm ci` and `npm run dev` at the project root. Rebuild with `npm run build` and refresh after edits. Work on a branch and keep each pull request focused.
 

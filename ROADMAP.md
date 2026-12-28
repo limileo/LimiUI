@@ -1,29 +1,29 @@
 # LimiUI 路线图 · Roadmap
 
-版本号用于组织工作，未约定公开日期。历史变化见[更新记录](CHANGELOG.md)。
+[官网文档](https://ui.limi.art/guide/?lang=zh) · [npm](https://www.npmjs.com/package/limiui) · [更新记录](CHANGELOG.md) · [CI](https://github.com/limileo/LimiUI/actions/workflows/ci.yml)
 
-## 0.19 与 0.20 · 基础能力 / Foundations
+## 1.0.0 已发布 · Available now
 
-支持组件与文档的中英文切换、离线预览和静态子路径。引入跨浏览器交互验证、键盘与无障碍检查和单组件体积预算。详见[验证范围](docs/quality.md)。
+通过 `npm install limiui` 安装。可以先试[一个组件](docs/getting-started.md)，也可以让 [AI 编程工具](docs/coding-assistants.md)用本地组件目录搭建看板。离线安装包、Vite 和 Next.js 示例仍然保留。
 
-These local builds introduced localization, offline previews, subdirectory builds, browser checks and bundle budgets.
+Install with `npm install limiui`. Try [one component](docs/getting-started.en.md) or [build a dashboard with a coding assistant](docs/coding-assistants.en.md). Offline packages and the Vite and Next.js examples remain available.
 
-## 0.21 · 文档与开发者体验 / Documentation and developer experience
+## 当前重点 · In focus
 
-这一版重点是从源码构建、接入应用、调整设计和语言、调试流式请求与升级验证。中英文入口分别见 [README](README.md) 和 [English README](README.en.md)。
+- **接入体验**　跟进从安装到首次渲染的反馈。优先修复导入、样式和服务端渲染问题，把可复现的案例加到测试中。
+- **交互与无障碍**　在真实设备和读屏工具上复核中英文的长文本、弹层焦点和键盘操作。已覆盖的自动检查见[验证范围](docs/quality.md)。
+- **文档一致性**　用 React 18 和 19 编译指南示例，核对公开包的类型、组件目录与 AI 工具生成的代码。
 
-This version added bilingual guides, runnable Vite and Next.js examples, documentation checks and migration guidance.
+Focus on first-render issues, imports, styling and server rendering. Review localized layouts, focus and keyboard behavior on physical devices with screen readers. Check guide examples against React 18 and 19 and compare generated code with the published types and catalog. See [test coverage](docs/quality.md).
 
-## 公开预览前 / Before public preview
+## 1.1 候选方向 · Under consideration
 
-- 确认维护渠道、私密安全反馈和默认分支检查。复核提交历史、授权与素材。
-- 在真实设备和读屏工具中复核交互，邀请首次接触项目的开发者按指南独立接入。
-- 仓库公开、官网部署和 npm 发布分别决策。官网上线后再验证下载、深层路由、分享和多语言链接。
+按实际使用反馈确定范围，暂未排期。These ideas have no scheduled release date.
 
-Review maintenance, reporting, repository history, attribution and branch checks. Test with physical devices, screen readers and new users. Repository visibility, hosting and package publication are separate decisions.
+| 方向 · Area | 预期体验 · Goal |
+| --- | --- |
+| 在线示例 · Playground | 在隔离预览里编辑参数、重置并复制可运行代码。Edit props, reset and copy a working example in an isolated preview. |
+| 创建项目 · Scaffolding | 从 npm 创建 Vite 或 Next.js 项目，直接运行首个页面。Start a working Vite or Next.js app from npm. |
+| 文档检索 · Discovery | 分享组件链接时保留语言和页面信息，方便搜索和预览。Preserve locale and page identity in search results and link previews. |
 
-## 1.0 · 接口维护 / API maintenance
-
-审核公开导出、主题变量、文案键和迁移策略。若发布到 npm，先确认包名、所有权、发布权限和包内容，保留离线安装方式。
-
-Review public exports, tokens, message keys and migration policy. Verify registry ownership and package contents before any npm release. Preserve offline installation.
+[反馈缺陷 · Bug](https://github.com/limileo/LimiUI/issues/new?template=bug.yml) · [建议功能 · Feature](https://github.com/limileo/LimiUI/issues/new?template=feature.yml) · [修正文档 · Docs](https://github.com/limileo/LimiUI/issues/new?template=docs.yml)

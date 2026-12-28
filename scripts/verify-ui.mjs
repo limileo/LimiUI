@@ -27,7 +27,10 @@ async function verifyExamples(cwd) {
   }
   // Compile the Markdown users copy against each consumer's installed tarball.
   let snippets = 0;
-  for (const doc of ['README', 'ui/README', 'docs/patterns', 'docs/customization']) {
+  const dashboard = join(folder, 'Dashboard.tsx');
+  await copyFile('docs/examples/Dashboard.tsx', dashboard);
+  files.push(dashboard);
+  for (const doc of ['README', 'ui/README', 'docs/patterns', 'docs/customization', 'docs/coding-assistants']) {
     for (const suffix of ['.md', '.en.md']) {
       const source = await readFile(doc + suffix, 'utf8');
       const blocks = [...source.matchAll(/^```tsx\r?\n([\s\S]*?)^```/gm)];

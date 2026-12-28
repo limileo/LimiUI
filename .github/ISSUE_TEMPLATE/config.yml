@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 私密报告漏洞 · Report a vulnerability privately
+    url: https://github.com/limileo/LimiUI/security/advisories/new
+    about: 仅向维护者报告，请勿公开漏洞细节。Share sensitive findings with maintainers in private.
+  - name: 常见问题 · FAQ
+    url: https://github.com/limileo/LimiUI/blob/main/docs/faq.md
+    about: 安装、样式与多语言排查。Troubleshoot installation, styles and localization.

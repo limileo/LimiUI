@@ -3,7 +3,7 @@ description: 记录一个可以复现的问题。Report a reproducible issue wit
 body:
   - type: markdown
     attributes:
-      value: 请勿包含敏感数据或安全漏洞细节。See SECURITY.md for private reporting.
+      value: 请移除敏感数据。若涉及安全漏洞，请[私密报告 · Report a vulnerability privately](https://github.com/limileo/LimiUI/security/advisories/new)。
   - type: input
     id: scope
     attributes:
