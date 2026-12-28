@@ -1,28 +1,29 @@
 # LimiUI 路线图 · Roadmap
 
-以下是开发计划，版本号用于组织工作，未约定发布日期。
+版本号用于组织工作，未约定公开日期。历史变化见[更新记录](CHANGELOG.md)。
 
-## 0.19 · 国际化基础 / Localization
+## 0.19 与 0.20 · 基础能力 / Foundations
 
-- 实现组件级语言配置、内置提示和无障碍标签，默认简体中文，支持英文。
-- 组件预览、组合模块、设计与动效规范及模板提供双语内容。覆盖语言切换、排版、加载态和自定义输入。
-- 提供中英文 README、离线文档、静态子路径构建与本地发布检查。
+支持组件与文档的中英文切换、离线预览和静态子路径。引入跨浏览器交互验证、键盘与无障碍检查和单组件体积预算。详见[验证范围](docs/quality.md)。
 
-## 0.20 · 文档与可用性 / Documentation and accessibility
+These local builds introduced localization, offline previews, subdirectory builds, browser checks and bundle budgets.
 
-当前为本地候选版。[验证范围](docs/quality.md)列出自动检查与需要人工复核的内容。
+## 0.21 · 文档与开发者体验 / Documentation and developer experience
 
-- 逐条校对 API 参数、设计和动效指南、示例数据及独立模板的英文内容，补充语言覆盖测试。
-- 扩展键盘、读屏、触摸、窄屏、减少动态效果及深浅主题的浏览器回归。
-- 记录组件体积与静态首屏加载基线，检查可选模块的按需引入。
+这一版重点是从源码构建、接入应用、调整设计和语言、调试流式请求与升级验证。中英文入口分别见 [README](README.md) 和 [English README](README.en.md)。
 
-## 0.21 · 公开预览 / Public preview
+This version added bilingual guides, runnable Vite and Next.js examples, documentation checks and migration guidance.
 
-- 确认仓库地址和维护渠道，启用私密安全反馈与默认分支检查。
-- 部署预定官网，复查深层路由、下载、分享卡片、英文页面和链接，再更新对外说明。
-- 依据反馈修订贡献流程、示例和兼容性说明。
+## 公开预览前 / Before public preview
 
-## 1.0 · 稳定接口 / Stable API
+- 确认维护渠道、私密安全反馈和默认分支检查。复核提交历史、授权与素材。
+- 在真实设备和读屏工具中复核交互，邀请首次接触项目的开发者按指南独立接入。
+- 仓库公开、官网部署和 npm 发布分别决策。官网上线后再验证下载、深层路由、分享和多语言链接。
 
-- 审核公开导出、主题变量、文案键和迁移策略，建立破坏性变更记录。
-- 若决定发布到 npm，先确认包名、所有权和发布授权，再单独配置发布流程。保留本地安装方式。
+Review maintenance, reporting, repository history, attribution and branch checks. Test with physical devices, screen readers and new users. Repository visibility, hosting and package publication are separate decisions.
+
+## 1.0 · 接口维护 / API maintenance
+
+审核公开导出、主题变量、文案键和迁移策略。若发布到 npm，先确认包名、所有权、发布权限和包内容，保留离线安装方式。
+
+Review public exports, tokens, message keys and migration policy. Verify registry ownership and package contents before any npm release. Preserve offline installation.

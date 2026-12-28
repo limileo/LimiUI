@@ -1,7 +1,7 @@
 {
   "name": "limiui",
   "displayName": "LimiUI",
-  "version": "0.20.0",
+  "version": "1.0.0",
   "private": true,
   "homepage": "https://ui.limi.art",
   "type": "module",

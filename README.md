@@ -1,103 +1,323 @@
-# LimiUI
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-dark-zh.png">
+    <img src="docs/assets/cover-light-zh.png" width="100%" alt="LimiUI — 为现代数字产品打造的极简 React 组件库">
+  </picture>
+</h1>
 
-简体中文 · [English](README.en.md) · [路线图](ROADMAP.md) · [更新记录](CHANGELOG.md)
+<p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a>　<a href="#start">快速开始</a>　<a href="#templates">应用模板</a>　<a href="#components">组件索引</a>　<a href="ui/README.md">组件手册</a>　<a href="CONTRIBUTING.md">参与贡献</a>
+</p>
 
-![LimiUI 首页和组件预览](docs/assets/limiui-zh.png)
+<p align="center">
+  <a href="CHANGELOG.md"><strong>v1.0.0</strong></a> &nbsp;·&nbsp; React 18.2–19 &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; <a href="LICENSE">MIT</a>
+</p>
 
-**LimiUI — 为现代数字产品打造的极简 React 组件库。**
+LimiUI 提供 **89 个组件**、**10 个可导入模块**、**4 个源码示例**和 **12 套应用模板**。你可以只引入一个日期选择器，也可以直接改造完整的对话工作台、数据看板或产品主页。
 
-提供 89 个组件、14 个组合模块与 12 个页面模板，适用于 AI 产品、效率工具、数据看板、办公与创意应用。
+## 组件实录
 
-**[组件文档](ui/README.md) · [设计规范](ui/STYLE.md) · [动效规范](ui/MOTION.md) · [插画库](ui/ILLUSTRATIONS.md) · [参与贡献](CONTRIBUTING.md)**
+下方动图录自 LimiUI 的 React 示例。点击图片或组件名查看源码。
 
-[ui.limi.art](https://ui.limi.art) 是预定官网，尚未部署。当前请使用本地站点或离线文件。
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="ui/examples/composer-attachments.tsx">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/previews/composer-attachments-zh-still.webp">
+    <img src="docs/assets/previews/composer-attachments-zh.webp" width="100%" alt="对话附件">
+  </picture>
+</a>
+<br>
+<a href="ui/examples/composer-attachments.tsx"><strong>对话附件</strong></a><br>
+文件依次上传，每张卡片单独显示进度。
+</td>
+<td width="50%" valign="top">
+<a href="ui/examples/reasoning-picker.tsx">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/previews/reasoning-picker-zh-still.webp">
+    <img src="docs/assets/previews/reasoning-picker-zh.webp" width="100%" alt="推理强度">
+  </picture>
+</a>
+<br>
+<a href="ui/examples/reasoning-picker.tsx"><strong>推理强度</strong></a><br>
+拖动滑块切换四档强度，粒子和底色随之变化。
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="ui/examples/line-chart.tsx">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/previews/line-chart-zh-still.webp">
+    <img src="docs/assets/previews/line-chart-zh.webp" width="100%" alt="折线图">
+  </picture>
+</a>
+<br>
+<a href="ui/examples/line-chart.tsx"><strong>折线图</strong></a><br>
+移动指针查看当天的新增和激活人数。
+</td>
+<td width="50%" valign="top">
+<a href="ui/examples/donut-chart.tsx">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/previews/donut-chart-zh-still.webp">
+    <img src="docs/assets/previews/donut-chart-zh.webp" width="100%" alt="环形图">
+  </picture>
+</a>
+<br>
+<a href="ui/examples/donut-chart.tsx"><strong>环形图</strong></a><br>
+悬停图例，查看各类请求的占比。
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="ui/examples/switch.tsx">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/previews/switch-zh-still.webp">
+    <img src="docs/assets/previews/switch-zh.webp" width="100%" alt="偏好设置">
+  </picture>
+</a>
+<br>
+<a href="ui/examples/switch.tsx"><strong>偏好开关</strong></a><br>
+分别控制流式输出、联网搜索和深度思考。
+</td>
+<td width="50%" valign="top">
+<a href="ui/examples/dot-globe.tsx">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/previews/dot-globe-still.webp">
+    <img src="docs/assets/previews/dot-globe.webp" width="100%" alt="点阵地球">
+  </picture>
+</a>
+<br>
+<a href="ui/examples/dot-globe.tsx"><strong>点阵地球</strong></a><br>
+旋转地球，观察不同地区的节点和连线。
+</td>
+</tr>
+</table>
 
-## 在本地预览
+## 用这些组件搭建工作台
 
-需要 Node.js 22 或更高版本和 npm。在仓库根目录执行以下命令。
+在 Limi Studio 打开「全球节点看板」，点击城市定位节点，再切到「代码」查看生成的 TSX。项目列表、对话和预览可以独立操作，演示数据在本地运行。
+
+[![Limi Studio 的项目列表、开发对话和全球节点预览](docs/assets/studio-zh.png)](ui/home-studio.tsx)
+
+[工作台源码](ui/home-studio.tsx) · [智能输入](ui/blocks/composer.tsx) · [工具授权](ui/examples/tool-approval.tsx) · [节点预览](ui/playground/network.tsx) · [接入真实模型](docs/model.md)
+
+<a name="start"></a>
+
+## 快速开始
+
+使用 Node.js 22 或更高版本和 npm。已有源码时，在项目根目录执行最后两行即可。预览无需账号或模型密钥。
 
 ```sh
+git clone https://github.com/limileo/LimiUI.git
+cd LimiUI
 npm ci
 npm run dev
 ```
 
-浏览器打开 [LimiUI](http://127.0.0.1:3101/)。首次运行会构建文档和可下载的示例工程。默认使用本地模拟数据，无需账号、数据库或模型密钥。修改源码后重新构建，刷新页面查看变化。
+打开 [本地文档](http://127.0.0.1:3101/?lang=zh)，按 ⌘ K 或 Ctrl K 搜索 `DatePicker`。进入「代码 → 独立安装」可复制适用于自己项目的示例。构建后也可以直接打开 `build/ui/index.html` 离线浏览。
 
-- `/components` 可切换预览和源码，查看属性说明。
-- `/blocks/composer` 演示附件、工作区、权限、推理强度和语音操作。
-- `/templates/research` 使用 8 份虚构访谈，演示读取授权、流式生成、核对来源和导出笔记。
-- `/templates` 提供 AI 工作区、工作流、可视化看板、产品主页与着陆页。
+### 在已有 React 应用里使用
 
-使用顶部或首页页脚的语言菜单切换中英文，或用 `?lang=en` 和 `?lang=zh` 分享指定语言的页面。组件预览、设计与动效规范、组合模块和模板共享语言设置。
+当前版本使用本地安装包，尚未发布到公共 npm。官网 `https://ui.limi.art` 尚未上线。
 
-## 在 React 应用中使用
-
-运行 `npm run build`，将 `build/ui/limiui-0.20.0.tgz` 复制到应用根目录，然后安装。组件包使用 ESM，带 TypeScript 声明，支持 React 18.2 至 19。
+在仓库根目录运行 `npm run build`（上一步 `npm run dev` 已包含构建）。把 `build/ui/limiui-1.0.0.tgz` 复制到应用根目录，在**应用目录**执行安装。
 
 ```sh
-npm install ./limiui-0.20.0.tgz
+npm install ./limiui-1.0.0.tgz
 ```
 
+这个例子会在选定发布日期后启用清空按钮。应用需要支持 ESM 和 CSS 导入。
+
 ```tsx
+'use client';
+
 import 'limiui/styles.css';
-import { Button, InputGroup } from 'limiui';
+import { useState } from 'react';
+import { Button, DatePicker, LimiProvider } from 'limiui';
 
-export function ProjectForm() {
+export default function Schedule() {
+  const [date, setDate] = useState('');
   return (
-    <form>
-      <InputGroup label="项目名称" name="project" required />
-      <Button type="submit">创建项目</Button>
-    </form>
+    <LimiProvider locale="zh-CN">
+      <section lang="zh-CN" style={{ display: 'grid', gap: 12 }}>
+        <DatePicker aria-label="发布日期" value={date} onChange={setDate} />
+        <Button disabled={!date} onClick={() => setDate('')}>清空日期</Button>
+      </section>
+    </LimiProvider>
   );
 }
 ```
 
-组件默认使用简体中文。用 `LimiProvider` 切换内置提示、日期和读屏标签。在页面或局部容器上同步设置 `lang` 以应用相应的字阶与行高。业务文案可通过 `useLimiLocale().localize('联网搜索', 'Web search')` 选择，局部组件可用 `messages` 自定义内置提示。用户输入与文件名保持原样。
+### 从新项目开始
 
-```tsx
-import { DatePicker, LimiProvider } from 'limiui';
+在已构建的仓库根目录选一个命令，生成带组件包、样式和示例页面的独立工程。
 
-export function Schedule() {
-  return (
-    <div lang="en-US">
-      <LimiProvider locale="en-US" messages={{ '选择日期': 'Pick a date' }}>
-        <DatePicker />
-      </LimiProvider>
-    </div>
-  );
-}
+```sh
+npm run example -- vite build/my-vite
 ```
 
-图标从 `limiui/icons` 引入。使用 `limiui/blocks` 时，请在基础样式后引入 `limiui/blocks.css`。
+```sh
+npm run example -- next build/my-next
+```
 
-## 构建与验证
+进入生成的目录，运行 `npm install` 和 `npm run dev`。[完整接入步骤](docs/getting-started.md) · [Vite 入口](docs/examples/vite/main.jsx) · [Next.js 入口](docs/examples/next/app/layout.jsx) · [常见问题](docs/faq.md)
 
-| 命令 | 用途 |
+<a name="templates"></a>
+
+## 12 套应用模板
+
+点击截图查看大图，点击标题打开对应源码。三个看板共用同一套布局，通过[数据配置](ui/apps/dashboard/data.ts)切换指标。
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/gateway-zh.webp"><img src="docs/assets/templates/gateway-zh.webp" width="100%" alt="AI 网关主页"></a>
+<br>
+<a href="ui/apps/sites/gateway.tsx"><strong>AI 网关主页</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/usage-zh.webp"><img src="docs/assets/templates/usage-zh.webp" width="100%" alt="模型用量看板"></a>
+<br>
+<a href="ui/apps/dashboard/dashboard.tsx"><strong>模型用量看板</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/vault-zh.webp"><img src="docs/assets/templates/vault-zh.webp" width="100%" alt="企业私有部署"></a>
+<br>
+<a href="ui/apps/sites/vault.tsx"><strong>企业私有部署</strong></a>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/chat-zh.webp"><img src="docs/assets/templates/chat-zh.webp" width="100%" alt="对话助手"></a>
+<br>
+<a href="ui/apps/chat.tsx"><strong>对话助手</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/writing-zh.webp"><img src="docs/assets/templates/writing-zh.webp" width="100%" alt="写作工作台"></a>
+<br>
+<a href="ui/apps/workflow/writing.tsx"><strong>写作工作台</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/research-zh.webp"><img src="docs/assets/templates/research-zh.webp" width="100%" alt="访谈研究"></a>
+<br>
+<a href="ui/apps/interviews.tsx"><strong>访谈研究</strong></a>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/agent-zh.webp"><img src="docs/assets/templates/agent-zh.webp" width="100%" alt="智能体工作台"></a>
+<br>
+<a href="ui/apps/workflow/agent.tsx"><strong>智能体工作台</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/analytics-zh.webp"><img src="docs/assets/templates/analytics-zh.webp" width="100%" alt="智能分析"></a>
+<br>
+<a href="ui/apps/workflow/analytics.tsx"><strong>智能分析</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/notes-zh.webp"><img src="docs/assets/templates/notes-zh.webp" width="100%" alt="会议纪要主页"></a>
+<br>
+<a href="ui/apps/sites/notes.tsx"><strong>会议纪要主页</strong></a>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/growth-zh.webp"><img src="docs/assets/templates/growth-zh.webp" width="100%" alt="增长转化看板"></a>
+<br>
+<a href="ui/apps/dashboard/dashboard.tsx"><strong>增长转化看板</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/revenue-zh.webp"><img src="docs/assets/templates/revenue-zh.webp" width="100%" alt="订阅收入看板"></a>
+<br>
+<a href="ui/apps/dashboard/dashboard.tsx"><strong>订阅收入看板</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/build-zh.webp"><img src="docs/assets/templates/build-zh.webp" width="100%" alt="开发者日着陆页"></a>
+<br>
+<a href="ui/apps/sites/build-day.tsx"><strong>开发者日着陆页</strong></a>
+</td>
+</tr>
+</table>
+
+启动本地文档后，在[模板库](http://127.0.0.1:3101/templates?lang=zh)试用完整页面。`build/ui/` 下的五个独立工程覆盖全部模板。
+
+工程说明 · [对话与研究](ui/apps/README.md) · [AI 工作流](ui/apps/workflow/README.md) · [数据看板](ui/apps/dashboard/README.md) · [产品主页与着陆页](ui/apps/sites/README.md)
+
+<a name="components"></a>
+
+## 组件索引
+
+从 `limiui` 引入组件，从 `limiui/icons` 引入图标。下方链接打开仓库示例，示例中的 `@/components/ui` 是内部路径。自己的项目请使用[组件手册](ui/README.md)里的包入口。
+
+<details>
+<summary><strong>按分类浏览 89 个组件的源码示例</strong></summary>
+
+### 通用 (3)
+
+[Button](ui/examples/button.tsx) · [Toolbar](ui/examples/toolbar.tsx) · [Separator](ui/examples/separator.tsx)
+
+### 导航 (6)
+
+[SidebarLayout](ui/examples/sidebar-layout.tsx) · [Breadcrumb](ui/examples/breadcrumb.tsx) · [Tabs](ui/examples/tabs.tsx) · [SegmentedControl](ui/examples/segmented-control.tsx) · [Steps](ui/examples/steps.tsx) · [Pagination](ui/examples/pagination.tsx)
+
+### 表单 (12)
+
+[Input](ui/examples/input.tsx) · [InputGroup](ui/examples/input-group.tsx) · [Textarea](ui/examples/textarea.tsx) · [SearchField](ui/examples/search-field.tsx) · [PasswordInput](ui/examples/password-input.tsx) · [TagInput](ui/examples/tag-input.tsx) · [Select](ui/examples/select.tsx) · [DatePicker](ui/examples/date-picker.tsx) · [Checkbox](ui/examples/checkbox.tsx) · [RadioGroup](ui/examples/radio-group.tsx) · [Switch](ui/examples/switch.tsx) · [Slider](ui/examples/slider.tsx)
+
+### 数据展示 (9)
+
+[Avatar](ui/examples/avatar.tsx) · [Badge](ui/examples/badge.tsx) · [Card](ui/examples/card.tsx) · [Metric](ui/examples/metric.tsx) · [Table](ui/examples/table.tsx) · [Accordion](ui/examples/accordion.tsx) · [Tooltip](ui/examples/tooltip.tsx) · [Empty](ui/examples/empty.tsx) · [Illustration](ui/examples/illustration.tsx)
+
+### 反馈 (7)
+
+[Alert](ui/examples/alert.tsx) · [Dialog](ui/examples/dialog.tsx) · [Drawer](ui/examples/drawer.tsx) · [Progress](ui/examples/progress.tsx) · [Skeleton](ui/examples/skeleton.tsx) · [Spinner](ui/examples/spinner.tsx) · [Toast](ui/examples/toast.tsx)
+
+### AI 对话 (37)
+
+[Thinking](ui/examples/thinking.tsx) · [ThoughtChain](ui/examples/thought-chain.tsx) · [ToolCall](ui/examples/tool-call.tsx) · [ToolApproval](ui/examples/tool-approval.tsx) · [StreamingText](ui/examples/streaming-text.tsx) · [Markdown](ui/examples/markdown.tsx) · [CodeBlock](ui/examples/code-block.tsx) · [Sources](ui/examples/sources.tsx) · [Citation](ui/examples/citation.tsx) · [Artifact](ui/examples/artifact.tsx) · [Welcome](ui/examples/welcome.tsx) · [AgentPlan](ui/examples/agent-plan.tsx) · [InlineEdit](ui/examples/inline-edit.tsx) · [DiffView](ui/examples/diff-view.tsx) · [VoiceInput](ui/examples/voice-input.tsx) · [InsightCard](ui/examples/insight-card.tsx) · [MemoryChips](ui/examples/memory-chips.tsx) · [QuotaBanner](ui/examples/quota-banner.tsx) · [SuggestionBanner](ui/examples/suggestion-banner.tsx) · [Prompts](ui/examples/prompts.tsx) · [Conversations](ui/examples/conversations.tsx) · [MessageList](ui/examples/message-list.tsx) · [Bubble](ui/examples/bubble.tsx) · [MessageQuote](ui/examples/message-quote.tsx) · [MessageActions](ui/examples/message-actions.tsx) · [Feedback](ui/examples/feedback.tsx) · [MessageBranch](ui/examples/message-branch.tsx) · [Suggestion](ui/examples/suggestion.tsx) · [Sender](ui/examples/sender.tsx) · [ComposerWorkspace](ui/examples/composer-workspace.tsx) · [ComposerAttachments](ui/examples/composer-attachments.tsx) · [ModelPicker](ui/examples/model-picker.tsx) · [PermissionPicker](ui/examples/permission-picker.tsx) · [ReasoningPicker](ui/examples/reasoning-picker.tsx) · [ContextUsage](ui/examples/context-usage.tsx) · [Attachments](ui/examples/attachments.tsx) · [FileCard](ui/examples/file-card.tsx)
+
+### 数据可视化 (11)
+
+[LineChart](ui/examples/line-chart.tsx) · [AreaChart](ui/examples/area-chart.tsx) · [BarChart](ui/examples/bar-chart.tsx) · [DonutChart](ui/examples/donut-chart.tsx) · [RankChart](ui/examples/rank-chart.tsx) · [FunnelChart](ui/examples/funnel-chart.tsx) · [Heatmap](ui/examples/heatmap.tsx) · [ActivityCalendar](ui/examples/activity-calendar.tsx) · [RadarChart](ui/examples/radar-chart.tsx) · [ScatterChart](ui/examples/scatter-chart.tsx) · [Sparkline](ui/examples/sparkline.tsx)
+
+### 科技动效 (4)
+
+[DotGlobe](ui/examples/dot-globe.tsx) · [ParticleWave](ui/examples/particle-wave.tsx) · [OrbitCore](ui/examples/orbit-core.tsx) · [BeamFlow](ui/examples/beam-flow.tsx)
+
+</details>
+
+### 10 个可导入模块
+
+从 `limiui/blocks` 导入模块，在 `limiui/styles.css` 之后引入 `limiui/blocks.css`。
+
+| 场景 | 模块示例 |
 | --- | --- |
-| `npm run build` | 输出组件包、文档、图标、插画和五套示例工程 |
-| `npm start` | 预览已构建的文档站，可通过环境变量 `PORT` 指定端口 |
-| `npm test` | 重新构建并运行组件、示例和分发测试 |
-| `npm run check` | 检查类型与测试，在隔离目录安装模板，验证 React 18、React 19、Vite 和 Next.js |
-| `npm run test:size` | 测量网站脚本、样式与单组件引入的 gzip 体积，已包含在 `npm run check` |
-| `npm run test:browsers` | 构建后运行三种浏览器、组件文档、独立模板与无障碍测试。首次执行前运行 `npx playwright install chromium firefox webkit` |
-| `npm run test:locales -- webkit` | 单独检查 WebKit 下的语言切换、弹层和七种宽度，可替换为 chromium 或 firefox |
-| `npm run release:check` | 检查版本号、源码和打包文件、下载路径、大小与校验值 |
+| 输入与上传 | [AIComposer](ui/blocks/composer.tsx) · [FileQueue](ui/blocks/queue.tsx) |
+| 执行与检索 | [AgentProgress](ui/blocks/progress.tsx) · [WebSearch](ui/blocks/search.tsx) · [SourceViewer](ui/blocks/references.tsx) |
+| 编辑与对比 | [ArtifactWorkspace](ui/blocks/versions.tsx) · [ModelCompare](ui/blocks/compare.tsx) |
+| 配置与用量 | [AgentBuilder](ui/blocks/builder.tsx) · [TrendChart](ui/blocks/trend.tsx) · [UsageDashboard](ui/blocks/usage.tsx) |
 
-[验证范围和体积基线](docs/quality.md)记录各项检查覆盖的场景与限制。静态官网在打开代码时加载对应源码，部署请保留完整的 `assets/` 目录。
+### 4 个源码示例
 
-构建产物位于 `build/ui/`。双击 `index.html` 查看离线文档，或将 `site/` 的内容部署到静态站点根目录。下载文件清单与校验值位于 `manifest.json`。完整验证需要能访问 npm 或已缓存依赖。
+参考以下示例组合控件，复制到自己的项目时记得替换内部导入路径。
 
-静态托管到子目录时使用 `LIMI_BASE_PATH=/LimiUI npm run build`，运行 `npm start` 在本地预览该路径，部署时将 `site/` 内容挂载到 `/LimiUI/`。根域名部署时省略该变量。详见[发布检查](RELEASING.md)。
+[对话助手](ui/examples/chat.tsx) · [筛选表格](ui/examples/filters.tsx) · [表单校验](ui/examples/fields.tsx) · [偏好设置](ui/examples/toggles.tsx)
 
-## 项目结构
+## 设计与开发指南
 
-- [src/components/ui](src/components/ui) 包含公开组件、组合模块、图标、样式与设计变量。
-- [ui](ui) 包含文档站、案例、模板和组件包清单。
-- [scripts](scripts) 负责编译、打包、本地预览和消费端验证。
-- [tests/ui](tests/ui) 维护组件交互语义、导出与发布边界的回归测试。
+| 目标 | 参考资料 |
+| --- | --- |
+| 选择合适的组件 | [界面模式与无障碍](docs/patterns.md) · [首页预览](docs/assets/limiui-zh.png) |
+| 调整外观与语言 | [设计规范](ui/STYLE.md) · [动效规范](ui/MOTION.md) · [主题与中英文切换](docs/customization.md) |
+| 使用设计资源 | [图标库](src/components/ui/icons.tsx) · [场景插画](ui/ILLUSTRATIONS.md) · [设计变量](src/components/ui/theme.css) |
+| 接入模型服务 | [流式消息、停止与单次授权](docs/model.md) · [服务端示例](ui/apps/server.mjs) |
+| 升级已有项目 | [迁移指南](docs/upgrade.md) · [更新记录](CHANGELOG.md) |
 
-在提交 Issue 或 PR 前请阅读[行为准则](CODE_OF_CONDUCT.md)。请通过[安全报告流程](SECURITY.md)私下反馈安全问题。
+## 参与贡献
 
-## 许可与素材
+欢迎提交可复现的问题、使用场景和代码改进。提交前请阅读[贡献指南](CONTRIBUTING.md)与[行为准则](CODE_OF_CONDUCT.md)。涉及安全问题，请按[私密反馈流程](SECURITY.md)联系维护者。
 
-项目采用 [MIT 许可](LICENSE)。第三方依赖与地理数据来源见 [第三方声明](THIRD_PARTY_NOTICES.md)。示例头像为专门生成的虚构人物。
+在仓库根目录运行 `npm run check`，检查类型、示例、文档、工程构建和体积。[浏览器验证](docs/quality.md) · [发布检查](RELEASING.md) · [路线图](ROADMAP.md)
+
+LimiUI 采用 [MIT 许可](LICENSE)。地理数据和随附依赖的许可信息见[第三方声明](THIRD_PARTY_NOTICES.md)。

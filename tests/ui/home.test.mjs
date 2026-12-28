@@ -42,6 +42,7 @@ test('首页从 AI 产品开始轮换，标题、读屏名称和组件包保留�
   const description = '为现代数字产品打造的极简 React 组件库';
   const title = 'LimiUI — ' + description;
   assert.equal(destinations[0][2], description);
+  assert.ok(home.includes('href="#templates"><span>v' + version + '</span> 探索应用模板'));
   assert.ok(home.includes('<h1 aria-label="' + description + '">'));
   assert.match(home, /为<span class="hero-highlight squircle">.*?class="hero-current"><span>AI 产品<\/span>.*?<\/span>打造的/);
   assert.ok(home.includes('极简 <b>React</b> 组件库'));
@@ -66,7 +67,7 @@ test('首页使用目录中的统计数据，六个键帽和两行交互预览�
   assert.equal(new Set(samples).size, samples.length);
   assert.deepEqual(samples, [...home.matchAll(/data-sample="([^"]+)"/g)].map(([,id])=>id));
   for (const id of samples) assert.ok(entries.some(entry => entry.id === id), id);
-  assert.match(home, /class="sample-toggle squircle".*?暂停滚动/);
+  assert.doesNotMatch(home, /sample-toggle|暂停滚动|继续滚动/);
   for (const name of ['sparkline','sender','dot-globe','donut-chart','table','checkbox','slider','activity-calendar']) {
     assert.ok(samples.includes(name), name);
   }
@@ -154,6 +155,9 @@ test('工作区模板的折叠键只在对应侧栏内出现', () => {
 });
 
 test('首页工作台默认显示项目、开发对话及节点预览，工作台样式与组件包隔离', () => {
+  assert.equal(home.match(/class="limi-illustration studio-friend"/g)?.length, 1);
+  assert.match(home, /class="limi-illustration studio-friend" data-animated="loop"/);
+  assert.match(home, /class="limi-illustration foot-friend" data-animated="true"/);
   const studio = home.split('class="studio-shell')[1].split('class="store-section home-lab"')[0];
   for (const text of ['Limi Studio', 'Atlas Cloud', '搜索对话', '全球节点看板', 'Network.tsx',
     '输入开发任务', '会话权限', '推理强度', '添加文件', '查看生成结果', '全球节点分布', '下载 TSX 文件']) {

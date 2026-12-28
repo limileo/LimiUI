@@ -1,0 +1,33 @@
+:root {
+  --limi-brand-600: #2356b3;
+  --limi-radius-action: 10px;
+  --limi-font-sans: system-ui, "PingFang SC", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --limi-link: #a9c9ff;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--limi-page);
+  color: var(--limi-fg);
+  font: var(--limi-font-body);
+}
+
+.planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--limi-space-5);
+  max-width: 36rem;
+  margin: 8vh auto;
+  padding: var(--limi-space-5);
+  overflow-wrap: anywhere;
+}
+
+.planner h1 { font: var(--limi-font-heading); margin: 0; }
+.planner time { color: var(--limi-link); }
+.planner p { white-space: pre-wrap; margin: 0; }
+.planner > button { justify-self: start; }
+.preferences { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }

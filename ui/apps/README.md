@@ -35,3 +35,11 @@
 - `stream.ts` 负责事件消费和取消，`engine.ts` 提供无密钥运行的本地演示，`server.mjs` 是服务适配入口。默认端口只绑定回环地址。使用浏览器打开服务地址，避免直接打开 public/index.html。
 - 本地历史不跨设备同步。多人环境需接入业务账号、权限、速率及用量限制，替换本地存储和会话授权。示例不处理生产身份认证、支付或持久化检索。
 - 请保留组件包及随附第三方许可声明。预构建文件位于 public，源文件和模型凭据必须留在外部静态服务目录之外。
+
+## Chat and research starters
+
+From the extracted folder, use Node.js 22 and run `node --test service.test.mjs`, then `node server.mjs`. Open [the local app](http://127.0.0.1:3200/?lang=en). The included build works without installing dependencies. Chat keeps drafts per answer version. Research asks for approval before using sample interviews. Conversations and notes are saved in local browser storage.
+
+To use a streaming Chat Completions provider, supply `LIMI_CHAT_URL` (full HTTPS endpoint), `LIMI_CHAT_MODEL` and `LIMI_CHAT_KEY` to the server process only and restart. Leave all three unset for local examples. The server converts the stream to newline-delimited JSON events. Stopping a request cancels the upstream connection. Use fictional prompts during testing. A configured provider may charge for calls.
+
+Edit `stream.ts` for the client and `server.mjs` for the adapter. Run `npm install`, `npm run check` and `npm run build` after editing. The preview binds to loopback. Before handling real data, implement authentication, server-side access checks, quotas and storage policies. Keep secrets and server code outside the public directory.

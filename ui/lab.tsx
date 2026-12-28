@@ -131,7 +131,15 @@ export function Lab({ id }: { id: string }) {
 
 export function Changes() {
   return <div className="stack">
-    <article className="document lab squircle"><h2>v{version}　{siteText("按需加载与键盘操作", "On-demand loading and keyboard controls")}</h2>
+    <article className="document lab squircle"><h2>v{version}　{siteText("首个正式版", "First stable version")}</h2>
+      <p>{siteText("从首页直接进入应用模板库，预览工作台、数据看板和产品主页。从 0.21 升级时，组件导入路径和默认语言保持不变。", "Open the template gallery from the homepage to preview workspaces, dashboards and product sites. Imports and the default language are unchanged from 0.21.")}</p>
+      <a className="market-text" href="#templates">{siteText("探索应用模板", "Explore templates")} <Icon name="arrow" /></a>
+    </article>
+    <article className="document lab squircle"><h2>v0.21.0　{siteText("开发指南与示例工程", "Developer guides and sample apps")}</h2>
+      <p>{siteText("从 Vite 或 Next.js 示例开始，试用中英文切换、深色模式和本地预览。接入指南补充了组件选型、模型服务与升级说明。", "Try language switching, dark mode and a local preview in the Vite and Next.js examples. The guides cover component choices, model integration and upgrades.")}</p>
+      <a className="market-text" href="#guide">{siteText("查看接入步骤", "Start building")} <Icon name="arrow" /></a>
+    </article>
+    <article className="document lab squircle"><h2>v0.20.0　{siteText("按需加载与键盘操作", "On-demand loading and keyboard controls")}</h2>
       <p>{siteText("官网在打开代码时加载示例，离线版保留全部源码。选择框与日历支持用 Esc 退出，焦点回到触发按钮。", "The site loads examples when you open Code. Offline previews include all sources. Press Escape to close a picker and return focus to its trigger.")}</p>
       <a className="market-text" href="#date-picker">{siteText("试用日期选择器", "Try the date picker")} <Icon name="arrow" /></a>
     </article>

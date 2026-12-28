@@ -1,6 +1,6 @@
 import { avatarPhoto } from './avatar-photo';
 import { siteText } from './language';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import {
   Avatar, Bubble, Button, Drawer, Feedback, Illustration, MessageActions, MessageList, SearchField,
   SegmentedControl, SidebarLayout, Thinking, ThoughtChain, ToolApproval, buttonClassName,
@@ -9,6 +9,7 @@ import {
 import { AIComposer, useFileQueue } from '@/components/ui/blocks';
 import { Assistant, Scene, Signal, ceramic, type SceneProps } from '../src/components/ui/illustrations/parts';
 import { BrandLogo } from './apps/mark';
+import { useFloatingArt } from './art';
 import { Code, Icon } from './shared';
 import { HomeLab, sceneSource } from './home-lab';
 import Network from './playground/network';
@@ -29,19 +30,21 @@ const views = [
   { value: 'code', label: <><Icon name="code" size={15} />{siteText("代码", "Code")}</> },
 ] as const;
 
-export function Peeker({ smile, className = 'studio-friend' }: { smile?: boolean; className?: string }) {
-  function Drawing({ id }: SceneProps) {
-    return <>
-      <Assistant id={id} angle={smile ? 10 : -10} facing={smile ? 'left' : 'right'}
-        motion={smile ? 'tilt' : 'peek'} eyes={smile ? 'smile' : 'low'} y={89} />
-      {smile ? <Signal d="M153 40l4-11m7 20 11-7"/> : <Signal d="M59 50l-10-7m22-3-5-11"/>}
-      {[75, 149].map(x => <rect key={x} x={x-12} y={115} width={24} height={17} rx={8.5}
-        fill={ceramic(id)} stroke="#c3c4ca" strokeWidth={1.2}/>)}
-    </>;
-  }
-  return <svg className={'limi-illustration ' + className} data-animated="true" aria-hidden="true"
+function PeekerDrawing({ id }: SceneProps) {
+  return <>
+    <g className="peeker-head">
+      <Assistant id={id} angle={10} facing="left" motion="tilt" eyes="smile" y={89}/>
+      <Signal d="M153 40l4-11m7 20 11-7"/>
+    </g>
+    {[75, 149].map(x => <rect key={x} x={x-12} y={115} width={24} height={17} rx={8.5}
+      fill={ceramic(id)} stroke="#c3c4ca" strokeWidth={1.2}/>)}
+  </>;
+}
+
+export function Peeker({ className, loopRef }: { className: string; loopRef?: Ref<SVGSVGElement> }) {
+  return <svg ref={loopRef} className={'limi-illustration ' + className} data-animated={loopRef ? 'loop' : 'true'} aria-hidden="true"
     viewBox="0 0 224 160" fill="none" strokeLinecap="round">
-    <Scene name="studio" drawing={Drawing}/>
+    <Scene name="studio" drawing={PeekerDrawing}/>
   </svg>;
 }
 
@@ -378,6 +381,7 @@ function Workspace() {
 }
 
 export function HomeStudio() {
+  const friend = useFloatingArt();
   const [lab, openLab] = useState(false);
   return <section className="store-section home-studio" aria-label={siteText("AI 工作台", "AI workspace")}>
     <div className="studio-intro">
@@ -391,7 +395,7 @@ export function HomeStudio() {
       </div>
     </div>
     <div className="studio-frame squircle" hidden={lab}>
-      <Peeker/><Peeker smile/>
+      <Peeker className="studio-friend" loopRef={friend}/>
       <Workspace/>
     </div>
     <div hidden={!lab}><HomeLab/></div>

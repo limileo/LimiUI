@@ -116,7 +116,7 @@ export function SiteFooter({ theme, onThemeChange }: ThemeProps) {
         <SegmentedControl className="foot-theme" label={siteText("外观", "Appearance")} value={theme} options={themes} onChange={onThemeChange} />
       </div>
       <button className="foot-up squircle" type="button" aria-label={siteText("回到顶部", "Back to top")} onClick={backToTop}>
-        <Peeker smile className="foot-friend" />
+        <Peeker className="foot-friend" />
         <span>{siteText("回到顶部", "Back to top")}</span><Icon name="arrow" size={15} />
       </button>
       <div className="foot-legal">

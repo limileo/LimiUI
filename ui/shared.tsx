@@ -69,7 +69,7 @@ export function Code({ text, language = 'TSX' }: { text: string; language?: stri
           <span aria-live="polite">{status || siteText("复制代码", "Copy code")}</span>
         </Button>
       </div>
-      <pre><code ref={ref}>{language === 'Shell' ? text : <Highlight text={text} />}</code></pre>
+      <pre data-language={language}><code ref={ref}>{language === 'Shell' ? text : <Highlight text={text} />}</code></pre>
     </div>
   );
 }

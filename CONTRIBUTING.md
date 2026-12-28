@@ -1,27 +1,45 @@
-# 参与 LimiUI
+# 参与 LimiUI · Contributing
 
-## 提交问题
+[行为准则 · Code of conduct](CODE_OF_CONDUCT.md) · [安全反馈 · Security](SECURITY.md)
 
-请附最小复现、浏览器和 React 版本，说明实际结果和预期结果。视觉问题请注明窗口宽度、深浅主题和是否开启减少动态效果。请先移除真实用户数据、访问凭据与私有文件。
+## 反馈问题
 
-## 开发组件
+用[缺陷模板](.github/ISSUE_TEMPLATE/bug.yml)提交可复现的问题。记录组件、版本、系统、浏览器、视口、语言、主题与减少动态效果设置。说明实际结果和预期结果，用虚构数据复现。功能建议可用[需求模板](.github/ISSUE_TEMPLATE/feature.yml)描述使用场景。凭据、真实用户数据和未披露漏洞请勿写入公开记录。
 
-1. 使用 Node.js 22 或更高版本，在根目录执行 `npm ci` 和 `npm run dev`。
-2. 在 [组件目录](src/components/ui) 实现组件，使用现有设计变量。公开 API 从 `index.ts`、`blocks.tsx` 或 `icons.tsx` 导出。基础组件只依赖 React 与库内模块。
-3. 在 [示例目录](ui/examples) 添加可独立运行的示例，更新 [目录](ui/catalog.ts) 与 API 说明。新样式表需登记到 [构建脚本](scripts/build-ui.mjs)。
-4. 为交互补充回归测试。检查键盘操作、快速反向操作、深浅主题、窄屏和减少动态效果。详见 [设计规范](ui/STYLE.md) 和 [动效规范](ui/MOTION.md)。
-5. 执行 `npm run check`，在拉取请求中说明使用场景、变更、验证结果与兼容性。涉及视觉改动时请附前后截图。
+## 开发与预览
 
-首次运行浏览器测试时执行 `npx playwright install chromium firefox webkit`。在 `npm run check` 构建站点后执行 `npm run test:browsers`，覆盖中英文切换、示例缓存、键盘操作、窄屏排版和无障碍规则。详见[验证范围](docs/quality.md)。
+使用 Node.js 22 或更高版本和 npm。在根目录运行 `npm ci` 和 `npm run dev`。编辑后执行 `npm run build`，刷新[本地文档](http://127.0.0.1:3101/)查看变化。新建分支，每次拉取请求聚焦一个问题。
 
-请让示例只使用虚构数据。新增第三方素材时记录来源、版本和使用条件，同步更新 [第三方声明](THIRD_PARTY_NOTICES.md)。不要提交本地配置、构建产物或任何密钥。
+| 修改内容 | 文件和验收 |
+| --- | --- |
+| 组件行为 | 在 [组件目录](src/components/ui) 实现。分别从 `index.ts`、`blocks.tsx` 或 `icons.tsx` 暴露公共接口。基础组件仅依赖 React 与库内模块 |
+| 视觉与交互 | 使用[设计变量](src/components/ui/theme.css)，核对[设计规范](ui/STYLE.md)与[动效规范](ui/MOTION.md)。新样式登记到[构建脚本](scripts/build-ui.mjs) |
+| 语言 | 内置提示、按钮及读屏名称使用 `useLimiLocale` 与[文案表](src/components/ui/messages.ts)。保留占位参数和用户内容 |
+| 示例与 API | 在 [ui/examples](ui/examples) 添加可独立使用的示例。在 [catalog.ts](ui/catalog.ts) 注册稳定 ID，更新 [catalog-en.ts](ui/catalog-en.ts) 和对应 `*-docs.ts` 中的双语属性表 |
+| 安装与迁移 | 同步两份 README 与 [docs](docs) 下成对的指南。变更公共接口时说明旧写法、替代用法和升级步骤 |
+| 测试 | 在 [tests/ui](tests/ui) 添加回归用例。问题修复应覆盖原有复现步骤。新素材更新[第三方声明](THIRD_PARTY_NOTICES.md) |
 
-默认提示、按钮和读屏文案请使用 `useLimiLocale()` 与[内置文案表](src/components/ui/messages.ts)。保留调用方传入的文字和占位参数。同步中英文目录、两份 README 和测试，语言切换后确认深层链接与键盘焦点。
+例如修改日期选择器时，对照 [组件实现](src/components/ui/inputs/date-picker.tsx)、[使用示例](ui/examples/date-picker.tsx) 和 [属性说明](ui/core-docs.ts)。在两个语言下选择同一天，切换月份并用 Esc 退出。检查焦点、提交值、窄屏和禁用范围。
+
+## 交付前验证
+
+```sh
+npm run check
+npx playwright install chromium firefox webkit
+npm run test:browsers
+npm run release:check
+```
+
+首次运行或 Playwright 版本变更时安装浏览器。仅修改文档时，已有构建可先运行 `npm run test:guides`。涉及示例或组件包时重新执行完整检查。使用[拉取请求模板](.github/pull_request_template.md)写明改动、验证范围与未验证项。视觉变化附前后截图。勿提交构建产物、私有配置或密钥。
 
 ## Contributing in English
 
-Use Node.js 22 or newer. Run `npm ci` and `npm run dev` from the root. Keep components in `src/components/ui` independent of the documentation site. Include a standalone example and API notes. Localize built-in labels and accessible names, preserve caller content and update both catalogs.
+Use the bug or feature template above. Include a minimal example with fictional data, expected behavior, package and browser versions, language, viewport, theme and motion preferences. Keep security reports private.
 
-Run `npm run check` to build and verify the site. Install browsers once with `npx playwright install chromium firefox webkit`, then run `npm run test:browsers` to check translations, keyboard controls, layouts and accessibility. Describe the change, compatibility and test results in the pull request. For visual changes, attach screenshots and check keyboard use, light and dark themes, reduced motion, narrow screens and both languages. Use fictional data and document any new third-party material.
+Use Node.js 22 or newer. Run `npm ci` and `npm run dev` at the project root. Rebuild with `npm run build` and refresh after edits. Work on a branch and keep each pull request focused.
 
-[社区准则 · Code of conduct](CODE_OF_CONDUCT.md) · [安全报告 · Security](SECURITY.md)
+- Keep public components independent of the docs. Export from the appropriate entry point, use design tokens and register new CSS in the build script.
+- Add a standalone example and a stable catalog ID. Update `catalog-en.ts`, localized API rows, built-in messages and accessible names. Preserve placeholders, user data and focus when switching languages.
+- Update both READMEs and matching guides. Document migrations for changed APIs. Record third-party assets and their terms. Add regression tests that exercise the original failure.
+- Run the commands above. Install browsers on first use and after Playwright updates. With a current build, `npm run test:guides` checks written guides independently. Test keyboard use, rapid reversals, light and dark themes, narrow screens, both locales and reduced motion.
+- Describe the change, verification, remaining gaps and compatibility. Include before and after screenshots for UI changes. Keep generated output, private data and credentials out of commits.

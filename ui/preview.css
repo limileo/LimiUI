@@ -427,6 +427,7 @@ h1 { font-size: 36px; font-weight: 620; letter-spacing: -.04em; line-height: 1.2
 .snippet .keyword { color: light-dark(#8946a9, #d9a7fc); }
 .snippet .string { color: var(--limi-positive); }
 .snippet .name { color: var(--limi-link); }
+.snippet pre[data-language="Shell"] { white-space: pre-wrap; overflow-wrap: anywhere; }
 .snippet pre {
   max-height: 46dvh;
   overflow: auto;

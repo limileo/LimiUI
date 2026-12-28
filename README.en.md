@@ -1,80 +1,323 @@
-# LimiUI
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-dark-en.png">
+    <img src="docs/assets/cover-light-en.png" width="100%" alt="LimiUI — A minimal React component library for modern digital products">
+  </picture>
+</h1>
 
-[简体中文](README.md) · English · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+<p align="center">
+  <a href="README.md">简体中文</a> · <strong>English</strong>　<a href="#start">Quick&nbsp;start</a>　<a href="#templates">Templates</a>　<a href="#components">Components</a>　<a href="ui/README.en.md">Package&nbsp;guide</a>　<a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-![The LimiUI homepage and live component gallery](docs/assets/limiui-en.png)
+<p align="center">
+  <a href="CHANGELOG.md"><strong>v1.0.0</strong></a> &nbsp;·&nbsp; React 18.2–19 &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; <a href="LICENSE">MIT</a>
+</p>
 
-**A minimal React component library for modern digital products.**
+LimiUI includes **89 components**, **10 importable blocks**, **4 source examples**, and **12 application templates**. Start with a date picker or adapt a complete chat workspace, analytics dashboard or product site.
 
-Build AI workspaces, productivity tools, dashboards and creative apps with 89 components, 10 importable blocks, 4 source examples and 12 page templates. The package includes TypeScript declarations, light and dark themes, icons and SVG illustrations.
+## Components in action
 
-[ui.limi.art](https://ui.limi.art) is reserved for the upcoming documentation site. Until it launches, run the docs locally or open the offline build.
+These recordings show the React examples in this repository. Select a preview to open its source.
 
-## Preview
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="ui/examples/composer-attachments.tsx">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/previews/composer-attachments-en-still.webp">
+    <img src="docs/assets/previews/composer-attachments-en.webp" width="100%" alt="Composer attachments">
+  </picture>
+</a>
+<br>
+<a href="ui/examples/composer-attachments.tsx"><strong>Attachments</strong></a><br>
+Track each file as it uploads.
+</td>
+<td width="50%" valign="top">
+<a href="ui/examples/reasoning-picker.tsx">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/previews/reasoning-picker-en-still.webp">
+    <img src="docs/assets/previews/reasoning-picker-en.webp" width="100%" alt="Reasoning effort">
+  </picture>
+</a>
+<br>
+<a href="ui/examples/reasoning-picker.tsx"><strong>Reasoning effort</strong></a><br>
+Drag to change the effort level and color.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="ui/examples/line-chart.tsx">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/previews/line-chart-en-still.webp">
+    <img src="docs/assets/previews/line-chart-en.webp" width="100%" alt="Line chart">
+  </picture>
+</a>
+<br>
+<a href="ui/examples/line-chart.tsx"><strong>Line chart</strong></a><br>
+Compare signups and activations by day.
+</td>
+<td width="50%" valign="top">
+<a href="ui/examples/donut-chart.tsx">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/previews/donut-chart-en-still.webp">
+    <img src="docs/assets/previews/donut-chart-en.webp" width="100%" alt="Donut chart">
+  </picture>
+</a>
+<br>
+<a href="ui/examples/donut-chart.tsx"><strong>Donut chart</strong></a><br>
+Hover to see each category’s share.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="ui/examples/switch.tsx">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/previews/switch-en-still.webp">
+    <img src="docs/assets/previews/switch-en.webp" width="100%" alt="Preferences">
+  </picture>
+</a>
+<br>
+<a href="ui/examples/switch.tsx"><strong>Switches</strong></a><br>
+Set streaming, search and thinking options.
+</td>
+<td width="50%" valign="top">
+<a href="ui/examples/dot-globe.tsx">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/previews/dot-globe-still.webp">
+    <img src="docs/assets/previews/dot-globe.webp" width="100%" alt="Dot globe">
+  </picture>
+</a>
+<br>
+<a href="ui/examples/dot-globe.tsx"><strong>Dot globe</strong></a><br>
+Follow routes as the globe rotates.
+</td>
+</tr>
+</table>
 
-Use Node.js 22 or newer and npm. Run these commands from the repository root.
+## Inside Limi Studio
+
+In Limi Studio, open the global network dashboard, pick a city to locate its node, then switch to Code to inspect the TSX. The project list, chat and preview work together using local sample data.
+
+[![Limi Studio project list, chat and live network preview](docs/assets/studio-en.png)](ui/home-studio.tsx)
+
+[Workspace source](ui/home-studio.tsx) · [Composer](ui/blocks/composer.tsx) · [Tool approval](ui/examples/tool-approval.tsx) · [Network preview](ui/playground/network.tsx) · [Connect a model](docs/model.en.md)
+
+<a name="start"></a>
+
+## Quick start
+
+Use Node.js 22 or later and npm. If you already have the source, run the last two commands in the repository root. The demos require no account or model key.
 
 ```sh
+git clone https://github.com/limileo/LimiUI.git
+cd LimiUI
 npm ci
 npm run dev
 ```
 
-Open the [English preview](http://127.0.0.1:3101/?lang=en). The demos work with local sample data. You can explore them without a model key or account. Rebuild after editing source files. Choose English or Simplified Chinese from the language menu in the header or the homepage footer. Component previews, design and motion guides, blocks and templates follow the selected language.
+Open the [local docs](http://127.0.0.1:3101/?lang=en). Press ⌘ K or Ctrl K and search for `DatePicker`. Open Code to copy an example with package imports. After building, open `build/ui/index.html` for offline browsing.
 
-- `/components` lets you inspect previews, source and prop types.
-- `/blocks/composer` combines workspace selection, attachments, permissions, reasoning and voice input.
-- `/templates/research` demonstrates authorization, streaming, citations and export with eight fictional interviews.
-- `/templates` includes dashboards, product sites and AI workspaces.
+### Add LimiUI to a React app
 
-## Use in a React app
+This version installs from a local archive. The public npm package and the website at `https://ui.limi.art` are pending.
 
-Run `npm run build` and copy `build/ui/limiui-0.20.0.tgz` to the root of your app. Install the local archive with React 18.2 or 19. The package uses ESM and is currently distributed as a tarball.
+Run `npm run build` in the repository root, or use the build from `npm run dev`. Copy `build/ui/limiui-1.0.0.tgz` into your app root. Install from **your app directory**.
 
 ```sh
-npm install ./limiui-0.20.0.tgz
+npm install ./limiui-1.0.0.tgz
 ```
 
+In this example, choosing a publish date enables the clear button. Your bundler must support ESM and CSS imports.
+
 ```tsx
+'use client';
+
 import 'limiui/styles.css';
+import { useState } from 'react';
 import { Button, DatePicker, LimiProvider } from 'limiui';
 
-export function Schedule() {
+export default function Schedule() {
+  const [date, setDate] = useState('');
   return (
-    <LimiProvider locale="en-US" messages={{ '选择日期': 'Pick a date' }}>
-      <form lang="en-US">
-        <DatePicker name="date" />
-        <Button type="submit">Schedule</Button>
-      </form>
+    <LimiProvider locale="en-US">
+      <section lang="en-US" style={{ display: 'grid', gap: 12 }}>
+        <DatePicker aria-label="Publish date" value={date} onChange={setDate} />
+        <Button disabled={!date} onClick={() => setDate('')}>Clear date</Button>
+      </section>
     </LimiProvider>
   );
 }
 ```
 
-`LimiProvider` sets built-in text, accessible labels and date formatting for its subtree. The default locale is `zh-CN`. The optional `messages` dictionary takes precedence over locale defaults. Keep numbered placeholders such as `{0}` intact. The application owns the text and data passed as props. Set the same `lang` on the document or the surrounding element to apply the matching typography. Use `useLimiLocale()` to read `locale`, `t` and `localize`. For labels you supply, use `localize('联网搜索', 'Web search')`. Keep user text and file names unchanged.
+### Start a new app
 
-Import icons from `limiui/icons` and blocks from `limiui/blocks`. For blocks, load `limiui/blocks.css` after the base stylesheet.
+Choose one command in the built repository to create a standalone project with the local package, styles and a sample page.
 
-## Build and test
+```sh
+npm run example -- vite build/my-vite
+```
 
-| Command | Result |
+```sh
+npm run example -- next build/my-next
+```
+
+In the generated directory, run `npm install` and `npm run dev`. [Setup guide](docs/getting-started.en.md) · [Vite entry](docs/examples/vite/main.jsx) · [Next.js entry](docs/examples/next/app/layout.jsx) · [FAQ](docs/faq.en.md)
+
+<a name="templates"></a>
+
+## 12 application templates
+
+Select a screenshot to enlarge it or a title to open the source. The three dashboards share a layout and use [different metric definitions](ui/apps/dashboard/data.ts).
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/gateway-en.webp"><img src="docs/assets/templates/gateway-en.webp" width="100%" alt="AI gateway"></a>
+<br>
+<a href="ui/apps/sites/gateway.tsx"><strong>AI gateway</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/usage-en.webp"><img src="docs/assets/templates/usage-en.webp" width="100%" alt="Model usage"></a>
+<br>
+<a href="ui/apps/dashboard/dashboard.tsx"><strong>Model usage</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/vault-en.webp"><img src="docs/assets/templates/vault-en.webp" width="100%" alt="Private AI"></a>
+<br>
+<a href="ui/apps/sites/vault.tsx"><strong>Private AI</strong></a>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/chat-en.webp"><img src="docs/assets/templates/chat-en.webp" width="100%" alt="Chat assistant"></a>
+<br>
+<a href="ui/apps/chat.tsx"><strong>AI chat</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/writing-en.webp"><img src="docs/assets/templates/writing-en.webp" width="100%" alt="Writing studio"></a>
+<br>
+<a href="ui/apps/workflow/writing.tsx"><strong>Writing studio</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/research-en.webp"><img src="docs/assets/templates/research-en.webp" width="100%" alt="Interview research"></a>
+<br>
+<a href="ui/apps/interviews.tsx"><strong>User study</strong></a>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/agent-en.webp"><img src="docs/assets/templates/agent-en.webp" width="100%" alt="Agent workspace"></a>
+<br>
+<a href="ui/apps/workflow/agent.tsx"><strong>Agent studio</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/analytics-en.webp"><img src="docs/assets/templates/analytics-en.webp" width="100%" alt="AI analysis"></a>
+<br>
+<a href="ui/apps/workflow/analytics.tsx"><strong>AI analysis</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/notes-en.webp"><img src="docs/assets/templates/notes-en.webp" width="100%" alt="Meeting notes"></a>
+<br>
+<a href="ui/apps/sites/notes.tsx"><strong>Meeting notes</strong></a>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/growth-en.webp"><img src="docs/assets/templates/growth-en.webp" width="100%" alt="Growth funnel"></a>
+<br>
+<a href="ui/apps/dashboard/dashboard.tsx"><strong>Growth funnel</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/revenue-en.webp"><img src="docs/assets/templates/revenue-en.webp" width="100%" alt="Subscription revenue"></a>
+<br>
+<a href="ui/apps/dashboard/dashboard.tsx"><strong>Revenue</strong></a>
+</td>
+<td width="33%" valign="top">
+<a href="docs/assets/templates/build-en.webp"><img src="docs/assets/templates/build-en.webp" width="100%" alt="Developer day"></a>
+<br>
+<a href="ui/apps/sites/build-day.tsx"><strong>Dev day</strong></a>
+</td>
+</tr>
+</table>
+
+Once the local docs are running, try the [template gallery](http://127.0.0.1:3101/templates?lang=en). Five standalone projects in `build/ui/` cover all twelve templates.
+
+Project guides · [Chat and research](ui/apps/README.md) · [AI workflows](ui/apps/workflow/README.md) · [Dashboards](ui/apps/dashboard/README.md) · [Product and landing pages](ui/apps/sites/README.md)
+
+<a name="components"></a>
+
+## Component index
+
+Import components from `limiui` and icons from `limiui/icons`. These links open the repository demos. Replace the internal `@/components/ui` alias with the public imports in the [package guide](ui/README.en.md).
+
+<details>
+<summary><strong>Browse examples for all 89 components by category</strong></summary>
+
+### General (3)
+
+[Button](ui/examples/button.tsx) · [Toolbar](ui/examples/toolbar.tsx) · [Separator](ui/examples/separator.tsx)
+
+### Navigation (6)
+
+[SidebarLayout](ui/examples/sidebar-layout.tsx) · [Breadcrumb](ui/examples/breadcrumb.tsx) · [Tabs](ui/examples/tabs.tsx) · [SegmentedControl](ui/examples/segmented-control.tsx) · [Steps](ui/examples/steps.tsx) · [Pagination](ui/examples/pagination.tsx)
+
+### Forms (12)
+
+[Input](ui/examples/input.tsx) · [InputGroup](ui/examples/input-group.tsx) · [Textarea](ui/examples/textarea.tsx) · [SearchField](ui/examples/search-field.tsx) · [PasswordInput](ui/examples/password-input.tsx) · [TagInput](ui/examples/tag-input.tsx) · [Select](ui/examples/select.tsx) · [DatePicker](ui/examples/date-picker.tsx) · [Checkbox](ui/examples/checkbox.tsx) · [RadioGroup](ui/examples/radio-group.tsx) · [Switch](ui/examples/switch.tsx) · [Slider](ui/examples/slider.tsx)
+
+### Data display (9)
+
+[Avatar](ui/examples/avatar.tsx) · [Badge](ui/examples/badge.tsx) · [Card](ui/examples/card.tsx) · [Metric](ui/examples/metric.tsx) · [Table](ui/examples/table.tsx) · [Accordion](ui/examples/accordion.tsx) · [Tooltip](ui/examples/tooltip.tsx) · [Empty](ui/examples/empty.tsx) · [Illustration](ui/examples/illustration.tsx)
+
+### Feedback (7)
+
+[Alert](ui/examples/alert.tsx) · [Dialog](ui/examples/dialog.tsx) · [Drawer](ui/examples/drawer.tsx) · [Progress](ui/examples/progress.tsx) · [Skeleton](ui/examples/skeleton.tsx) · [Spinner](ui/examples/spinner.tsx) · [Toast](ui/examples/toast.tsx)
+
+### AI chat (37)
+
+[Thinking](ui/examples/thinking.tsx) · [ThoughtChain](ui/examples/thought-chain.tsx) · [ToolCall](ui/examples/tool-call.tsx) · [ToolApproval](ui/examples/tool-approval.tsx) · [StreamingText](ui/examples/streaming-text.tsx) · [Markdown](ui/examples/markdown.tsx) · [CodeBlock](ui/examples/code-block.tsx) · [Sources](ui/examples/sources.tsx) · [Citation](ui/examples/citation.tsx) · [Artifact](ui/examples/artifact.tsx) · [Welcome](ui/examples/welcome.tsx) · [AgentPlan](ui/examples/agent-plan.tsx) · [InlineEdit](ui/examples/inline-edit.tsx) · [DiffView](ui/examples/diff-view.tsx) · [VoiceInput](ui/examples/voice-input.tsx) · [InsightCard](ui/examples/insight-card.tsx) · [MemoryChips](ui/examples/memory-chips.tsx) · [QuotaBanner](ui/examples/quota-banner.tsx) · [SuggestionBanner](ui/examples/suggestion-banner.tsx) · [Prompts](ui/examples/prompts.tsx) · [Conversations](ui/examples/conversations.tsx) · [MessageList](ui/examples/message-list.tsx) · [Bubble](ui/examples/bubble.tsx) · [MessageQuote](ui/examples/message-quote.tsx) · [MessageActions](ui/examples/message-actions.tsx) · [Feedback](ui/examples/feedback.tsx) · [MessageBranch](ui/examples/message-branch.tsx) · [Suggestion](ui/examples/suggestion.tsx) · [Sender](ui/examples/sender.tsx) · [ComposerWorkspace](ui/examples/composer-workspace.tsx) · [ComposerAttachments](ui/examples/composer-attachments.tsx) · [ModelPicker](ui/examples/model-picker.tsx) · [PermissionPicker](ui/examples/permission-picker.tsx) · [ReasoningPicker](ui/examples/reasoning-picker.tsx) · [ContextUsage](ui/examples/context-usage.tsx) · [Attachments](ui/examples/attachments.tsx) · [FileCard](ui/examples/file-card.tsx)
+
+### Charts (11)
+
+[LineChart](ui/examples/line-chart.tsx) · [AreaChart](ui/examples/area-chart.tsx) · [BarChart](ui/examples/bar-chart.tsx) · [DonutChart](ui/examples/donut-chart.tsx) · [RankChart](ui/examples/rank-chart.tsx) · [FunnelChart](ui/examples/funnel-chart.tsx) · [Heatmap](ui/examples/heatmap.tsx) · [ActivityCalendar](ui/examples/activity-calendar.tsx) · [RadarChart](ui/examples/radar-chart.tsx) · [ScatterChart](ui/examples/scatter-chart.tsx) · [Sparkline](ui/examples/sparkline.tsx)
+
+### Visual effects (4)
+
+[DotGlobe](ui/examples/dot-globe.tsx) · [ParticleWave](ui/examples/particle-wave.tsx) · [OrbitCore](ui/examples/orbit-core.tsx) · [BeamFlow](ui/examples/beam-flow.tsx)
+
+</details>
+
+### 10 importable blocks
+
+Import blocks from `limiui/blocks` and load `limiui/blocks.css` after `limiui/styles.css`.
+
+| Use case | Examples |
 | --- | --- |
-| `npm run build` | Generates the package, site, offline docs, artwork and five starter projects |
-| `npm start` | Serves the built site locally on port 3101 or `PORT` |
-| `npm test` | Rebuilds and tests the components, examples and archives |
-| `npm run check` | Adds type checking, isolated installs, React 18 and 19, Vite and Next.js |
-| `npm run test:size` | Measures gzipped site assets and individual component imports. Included in `npm run check`. |
-| `npm run test:browsers` | Runs browser, API table, starter and accessibility checks after the build. Install browsers with `npx playwright install chromium firefox webkit` first. |
-| `npm run test:locales -- webkit` | Tests localization, keyboard controls and seven widths on WebKit. Substitute chromium or firefox to switch engines. |
-| `npm run release:check` | Checks the local source inventory, versions, archives and checksums |
+| Input and uploads | [AIComposer](ui/blocks/composer.tsx) · [FileQueue](ui/blocks/queue.tsx) |
+| Progress and search | [AgentProgress](ui/blocks/progress.tsx) · [WebSearch](ui/blocks/search.tsx) · [SourceViewer](ui/blocks/references.tsx) |
+| Editing and comparison | [ArtifactWorkspace](ui/blocks/versions.tsx) · [ModelCompare](ui/blocks/compare.tsx) |
+| Configuration and usage | [AgentBuilder](ui/blocks/builder.tsx) · [TrendChart](ui/blocks/trend.tsx) · [UsageDashboard](ui/blocks/usage.tsx) |
 
-See the [test coverage and bundle sizes](docs/quality.md). Keep the entire `assets/` directory when deploying. The site requests source files when visitors open Code.
+### 4 source examples
 
-The full checks need registry access or a populated npm cache. Open `build/ui/index.html` directly to view the offline docs. Serve the contents of `build/ui/site/` at the domain root. For a project subdirectory, build with `LIMI_BASE_PATH=/LimiUI npm run build` and mount the resulting site at `/LimiUI/`. The local `npm start` command detects the built path.
+Replace the internal import paths when you copy these examples into an app.
 
-## Project
+[Chat assistant](ui/examples/chat.tsx) · [Table filters](ui/examples/filters.tsx) · [Form validation](ui/examples/fields.tsx) · [Preferences](ui/examples/toggles.tsx)
 
-Components and tokens live in [src/components/ui](src/components/ui). See [ui](ui) for documentation, examples and starter projects, [scripts](scripts) for tooling and [tests/ui](tests/ui) for regression tests.
+## Design and development
 
-[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Release checklist](RELEASING.md)
+| Goal | Resources |
+| --- | --- |
+| Pick a component | [Patterns and accessibility](docs/patterns.en.md) · [Homepage preview](docs/assets/limiui-en.png) |
+| Customize the interface | [Design](ui/STYLE.md) · [Motion](ui/MOTION.md) · [Themes and localization](docs/customization.en.md) |
+| Find assets | [Icons](src/components/ui/icons.tsx) · [Illustrations](ui/ILLUSTRATIONS.md) · [Design tokens](src/components/ui/theme.css) |
+| Connect a model | [Streaming, cancellation and approvals](docs/model.en.md) · [Sample server](ui/apps/server.mjs) |
+| Upgrade an app | [Migration guide](docs/upgrade.en.md) · [Changelog](CHANGELOG.md) |
 
-Released under [MIT](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies and map data. The sample avatar depicts a fictional person.
+## Contributing
+
+We welcome reproducible bugs, use cases and code improvements. Read the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) first. Use the [private reporting process](SECURITY.md) for security issues.
+
+Run `npm run check` in the repository root to verify types, examples, docs, builds and bundle sizes. [Browser tests](docs/quality.md) · [Release checklist](RELEASING.md) · [Roadmap](ROADMAP.md)
+
+LimiUI uses the [MIT license](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution and licensing details.

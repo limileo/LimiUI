@@ -7,3 +7,9 @@
 - analytics.tsx 用 data.ts 的模拟请求计算环比。周期按天对齐，按请求总数加权计算延迟。每个日期可展开及导出。实际使用时用相同字段的业务记录替换 records，第三个数值是总时长，第四个是成功数。
 
 组件包随工程提供，相关许可与依赖声明见同目录文件。
+
+## Workflow starter
+
+Open `index.html` for writing, agent tasks and analytics with offline sample data. In `writing.tsx`, export Markdown before closing the tab. The editor stores up to 20 snapshots in session storage. Pass the abort signal to your rewrite handler, wait for confirmation before applying edits and provide a transcription handler to process audio.
+
+In `agent.tsx`, the sample simulates progress. Validate step dependencies and access on the server and deduplicate tasks by ID. In `analytics.tsx`, swap the sample records for daily totals and weight latency by request volume. Use Node.js 22 and run `npm install`, `npm run check` and `npm run build` to regenerate the self-contained page.

@@ -298,6 +298,7 @@ export function Tokens() {
 
 export function Guide() {
   const [locale, setLocale] = useState<LimiLocale>(siteLocale);
+  const [framework, setFramework] = useState<'vite' | 'next'>('vite');
   return (
     <div className="stack">
       <Section title={siteText('安装到你的 React 项目', 'Install in a React project')}>
@@ -310,6 +311,21 @@ import { Button } from '${packageName}';
 export function Start() {
   return <Button size="hero">${siteText('立即开始', 'Get started')}</Button>;
 }`} />
+      </Section>
+      <Section title={siteText('从空目录启动示例', 'Start a sample project')}>
+        <p>{siteText('在 LimiUI 源码根目录使用 Node.js 22 和 npm。以下命令生成独立的发布计划页面。已有构建产物时可跳过前两行。', 'Use Node.js 22 and npm in the LimiUI source root. Generate a standalone release planner. Skip the first two lines if you already built the package.')}</p>
+        <SegmentedControl label={siteText('示例框架', 'Example framework')} value={framework} onChange={setFramework}
+          options={[{ label: 'Vite', value: 'vite' }, { label: 'Next.js', value: 'next' }]} />
+        <Code key={framework} language="Shell" text={`npm ci
+npm run build
+npm run example -- ${framework} build/my-${framework}
+cd build/my-${framework}
+npm install
+npm run dev`} />
+        <p>{framework === 'vite'
+          ? siteText('main.jsx 负责挂载应用和加载样式。', 'The main.jsx entry mounts your app and loads the styles.')
+          : siteText('app/layout.jsx 加载全局样式，Demo.jsx 在客户端处理交互。', 'The root layout loads the styles in app/layout.jsx. Demo.jsx handles interactions on the client.')}</p>
+        <p>{siteText('打开终端显示的地址，选择日期，输入内容并提交。切换语言和主题后，预览应保留原文。', 'Open the URL printed in the terminal, pick a date and submit a note. Switching language or theme should preserve your text.')}</p>
       </Section>
       <Section title={siteText('语言与内置文案', 'Language and built-in labels')}>
         <p>{siteText('切换下方示例的语言，查看日期、月份和读屏提示的变化。LimiProvider 默认使用简体中文，支持局部覆盖。业务数据和自定义文案由应用管理。', 'Switch the example to compare dates, months and accessible labels. LimiProvider defaults to Simplified Chinese. It applies only to its subtree. Your app supplies its own content.')}</p>
@@ -349,6 +365,12 @@ import { AIComposer } from 'limiui/blocks';
 export default function App() {
   return <AIComposer onSubmit={text => console.log(text)} />;
 }`} />
+        <p>{siteText('对话助手、筛选表格、表单校验和偏好设置提供完整源码。打开组合模块的代码页签，复制到项目后按需修改。', 'Chat, table filtering, validation and preferences are source examples. Copy them from the Code tab in Blocks and adapt them in your app.')}</p>
+      </Section>
+      <Section title={siteText('接入模型服务', 'Connect a model service')}>
+        <p>{siteText('下载对话助手工程，解压后在 server.mjs 所在目录运行以下命令。默认使用本地示例数据。', 'Download and unpack the chat starter. Run these commands alongside server.mjs to start with local sample data.')}</p>
+        <Code language="Shell" text={'node --test service.test.mjs\nnode server.mjs'} />
+        <p>{siteText('访问终端显示的地址，发送消息并尝试停止。连接模型时，按工程 README 在服务端配置接口地址、模型名和凭据，再重启服务。', 'Open the URL in the terminal, send a message and try stopping it. Follow the starter README to set the endpoint, model ID and credentials on the server only, then restart it.')}</p>
         <a href="#templates" className="market-text">{siteText('下载带流式服务的对话起步项目', 'Explore starter projects')} <Icon name="arrow" /></a>
       </Section>
       <Section title={siteText('组件索引与设计变量', 'Component catalog and tokens')}>
@@ -359,6 +381,8 @@ export default function App() {
       <Section title={siteText('切换主题', 'Change theme')}>
         <p>{siteText('在页面根元素设置 data-theme。只需颜色、尺寸与连续圆角时，可以单独引用 limiui/tokens.css。', 'Set data-theme on the document root. Import limiui/tokens.css on its own for colors, sizes and continuous corners.')}</p>
         <Code language="JS" text={`document.documentElement.dataset.theme = 'dark';`} />
+        <p>{siteText('在组件样式后覆盖 --limi-link、--limi-radius-action 和 --limi-font-sans，分别调整链接、按钮圆角和字体。深色主题可在 [data-theme="dark"] 下单独设色。', 'Override --limi-link, --limi-radius-action and --limi-font-sans after the base styles to customize links, button corners and typography. Use [data-theme="dark"] for dark theme colors.')}</p>
+        <a href="#tokens" className="market-text">{siteText('查看设计变量', 'Explore design tokens')} <Icon name="arrow" /></a>
       </Section>
     </div>
   );

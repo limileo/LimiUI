@@ -12,3 +12,9 @@
 使用 Node.js 22 或更高版本，执行 `npm install`、`npm run check` 和 `npm run build` 重新生成单文件页面。项目依赖同目录的 LimiUI 安装包。仅保留一页时可在 main.tsx 中直接渲染对应组件，并在 shared.tsx 中移除模板切换入口。页面视觉与布局在 sites.css，矢量主视觉在 art.tsx。应用运行时不收集表单、不发起交易。切换页面会重置演示状态，需要的文件请先导出。
 
 生产接入请将 API 密钥留在服务端，按实际接口替换演示请求。日程文件由访客自行导入，不会向讲者发通知。保留包内的许可和依赖声明。
+
+## Product and landing pages
+
+Open `index.html` offline and select a page with the grid button. The fragments `#gateway`, `#notes`, `#vault` and `#build` open the API gateway, meeting notes, private deployment and event pages. Examples, pricing, checklists and calendar data are fictional. Export work before switching pages.
+
+Edit `gateway.tsx`, `notes.tsx`, `vault.tsx` or `build-day.tsx`. Keep event dates in sync with UTC calendar exports. Shared styles and illustrations live in `sites.css` and `art.tsx`. Use Node.js 22 and run `npm install`, `npm run check` and `npm run build` to regenerate the page.

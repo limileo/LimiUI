@@ -25,6 +25,21 @@ async function verifyExamples(cwd) {
     await writeFile(path, demo.example);
     files.push(path);
   }
+  // Compile the Markdown users copy against each consumer's installed tarball.
+  let snippets = 0;
+  for (const doc of ['README', 'ui/README', 'docs/patterns', 'docs/customization']) {
+    for (const suffix of ['.md', '.en.md']) {
+      const source = await readFile(doc + suffix, 'utf8');
+      const blocks = [...source.matchAll(/^```tsx\r?\n([\s\S]*?)^```/gm)];
+      assert.ok(blocks.length, 'Missing TSX in ' + doc + suffix);
+      for (const [index, [, code]] of blocks.entries()) {
+        const path = join(folder, doc.replace('/', '-') + suffix + '-' + index + '.tsx');
+        await writeFile(path, code);
+        files.push(path);
+        snippets++;
+      }
+    }
+  }
   const icons = join(folder, 'icons.tsx');
   await writeFile(icons, `
     import 'limiui/tokens.css';
@@ -48,7 +63,7 @@ async function verifyExamples(cwd) {
   const result = await import(pathToFileURL(join(folder,'render.mjs')).href);
   assert.equal(result.results.length,demos.length);
   assert.ok(result.results.every(html => html.length > 0));
-  console.log('React ' + result.version + ' · ' + result.results.length + ' examples passed');
+  console.log('React ' + result.version + ' · ' + result.results.length + ' examples and ' + snippets + ' Markdown snippets passed');
 }
 
 try {

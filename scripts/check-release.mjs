@@ -19,7 +19,7 @@ for (const pkg of [root, json('ui/package.json'), json(out + 'package/package.js
   assert.equal(pkg.homepage, homepage);
 }
 for (const item of [lock, lock.packages[''], manifest]) assert.equal(item.version, version);
-for (const file of ['README.md', 'README.en.md', 'ui/README.md']) {
+for (const file of ['README.md', 'README.en.md', 'ui/README.md', 'ui/README.en.md']) {
   const text = readFileSync(file, 'utf8');
   assert.ok(text.includes('npm install ./limiui-' + version + '.tgz'), file);
   assert.ok(text.includes(homepage), file);
@@ -46,7 +46,7 @@ const forbidden = /(^|\/)(?:\.env(?:\..*)?|\.npmrc|node_modules|\.git|\.DS_Store
 const secrets = /-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|npm_|sk-(?:proj-)?)[a-zA-Z0-9_-]{30,}|\/(?:Users|home)\/[^/\s]+\/(?:Desktop|Documents|\.ssh)\//;
 function inspect(path, bytes) {
   assert.ok(!forbidden.test(path) && !path.startsWith('/') && !path.split('/').includes('..'), 'Unexpected path ' + path);
-  if (/\.(?:tsx?|js|mjs|html|md|json|css|ya?ml|svg|txt)$/i.test(path)) {
+  if (/\.(?:tsx?|js|mjs|html|md|json|css|ya?ml|jsx|svg|txt)$/i.test(path)) {
     assert.ok(!secrets.test(bytes.toString()), 'Review sensitive content in ' + path);
   }
 }
@@ -77,6 +77,17 @@ for (const item of manifest.artifacts) {
   } else inspect(item.path, data);
 }
 const site = out + 'site/';
+for (const file of ['README.md', 'README.en.md']) {
+  const source = readFileSync('ui/' + file, 'utf8');
+  assert.equal(readFileSync(out + 'package/' + file, 'utf8'), source);
+  const served = readFileSync(site + file, 'utf8');
+  assert.doesNotMatch(served, /127\.0\.0\.1:3101/);
+  for (const [, link] of served.matchAll(/\]\((\/[^)?]+)/g)) {
+    assert.ok(link.startsWith(route('/')), link);
+    const target = site + link.slice(base.length + 1);
+    assert.ok(existsSync(target + '/index.html') || (link.startsWith(route('/downloads/')) && existsSync(target)), link);
+  }
+}
 for (const page of inventory(site).filter(file => file.endsWith('/index.html'))) {
   const html = readFileSync(page, 'utf8');
   assert.ok(html.includes('data-base="' + base + '"'), page);

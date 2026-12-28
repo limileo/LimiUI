@@ -1,11 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { durationMs } from './shared';
 
-type RowProps = { label: string; speed: number; anchor: string; paused: boolean; children: ReactNode };
+type RowProps = { label: string; speed: number; anchor: string; children: ReactNode };
 
-export function ShowcaseRow({ label, speed, anchor, paused, children }: RowProps) {
+export function ShowcaseRow({ label, speed, anchor, children }: RowProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const pause = useRef<(value: boolean) => void>(() => {});
 
   useEffect(() => {
     const row = ref.current!;
@@ -14,7 +13,7 @@ export function ShowcaseRow({ label, speed, anchor, paused, children }: RowProps
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const events = new AbortController();
     const { signal } = events;
-    let visible = false, stopped = false, hovering = false, focused = false;
+    let visible = false, hovering = false, focused = false;
     let position = 0, span = 0, last = 0, frame = 0, resume = 0, elapsed = 0;
     const ramp = durationMs(getComputedStyle(row).getPropertyValue('--limi-time-move')) || 280;
     let drag: { x: number; start: number; id: number } | undefined;
@@ -57,7 +56,7 @@ export function ShowcaseRow({ label, speed, anchor, paused, children }: RowProps
     }
 
     function sync() {
-      const running = visible && !document.hidden && !stopped && !hovering && !focused && !drag &&
+      const running = visible && !document.hidden && !hovering && !focused && !drag &&
         !resume && !motion.matches && !row.closest('[data-motion="reduced"]');
       if (running && !frame) frame = requestAnimationFrame(tick);
       if (!running && frame) {
@@ -65,7 +64,6 @@ export function ShowcaseRow({ label, speed, anchor, paused, children }: RowProps
         frame = last = elapsed = 0;
       }
     }
-    pause.current = value => { stopped = value; sync(); };
     function rest() {
       window.clearTimeout(resume);
       resume = window.setTimeout(() => { resume = 0; sync(); }, 2600);
@@ -150,7 +148,6 @@ export function ShowcaseRow({ label, speed, anchor, paused, children }: RowProps
     };
   }, [speed, anchor]);
 
-  useEffect(() => pause.current(paused), [paused]);
   return <div className="sample-row" ref={ref} tabIndex={0} role="group" aria-label={label} aria-keyshortcuts="ArrowLeft ArrowRight">
     <div className="sample-strip">{children}</div>
   </div>;

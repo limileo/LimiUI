@@ -174,12 +174,8 @@ function Channels() {
 }
 
 export function HomeShowcase({ onSearch }: { onSearch: (term: string) => void }) {
-  const [paused, setPaused] = useState(false);
   return <section className="home-samples" aria-label={siteText("组件体验", "Explore components")}>
-    <button className="sample-toggle squircle" type="button" onClick={() => setPaused(!paused)}>
-      <Icon name={paused ? 'play' : 'pause'} size={14} animated/>{paused ? siteText("继续滚动", "Resume scrolling") : siteText("暂停滚动", "Pause scrolling")}
-    </button>
-    <ShowcaseRow label={siteText("智能输入、数据与设置", "Input, data and settings")} anchor="sender" speed={-25} paused={paused}>
+    <ShowcaseRow label={siteText("智能输入、数据与设置", "Input, data and settings")} anchor="sender" speed={-25}>
       <UsageDemo/>
       <Finder onSearch={onSearch}/>
       <WorldDemo/>
@@ -196,7 +192,7 @@ export function HomeShowcase({ onSearch }: { onSearch: (term: string) => void })
       </Panel>
       <FileDemo/>
     </ShowcaseRow>
-    <ShowcaseRow label={siteText("团队协作、图表与工具", "Collaboration, charts and tools")} anchor="activity-calendar" speed={21} paused={paused}>
+    <ShowcaseRow label={siteText("团队协作、图表与工具", "Collaboration, charts and tools")} anchor="activity-calendar" speed={21}>
       <Panel name="BarChart" title={siteText("每周访问量", "Weekly visits")} to="bar-chart" action={<span>{siteText("人次", "visits")}</span>}>
         <BarChart label={siteText("每日访问量，单位人次", "Visits per day")} height={100} labels={[siteText("周一", "Mon"),siteText("周二", "Tue"),siteText("周三", "Wed"),siteText("周四", "Thu"),siteText("周五", "Fri"),siteText("周六", "Sat"),siteText("周日", "Sun")]}
           series={[{name:siteText("访问量", "Visits"), color:'var(--limi-chart-jade)', values:[155,92,185,134,218,280,207]}]}/>

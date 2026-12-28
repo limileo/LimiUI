@@ -32,6 +32,7 @@ for (const file of await readdir(target, { recursive: true })) {
 await cp('ui/package.json', target + '/package.json');
 await cp('ui/css.d.ts', target + '/css.d.ts');
 await cp('ui/README.md', target + '/README.md');
+await cp('ui/README.en.md', target + '/README.en.md');
 await cp('ui/STYLE.md', target + '/STYLE.md');
 await cp('ui/MOTION.md', target + '/MOTION.md');
 await cp('ui/ILLUSTRATIONS.md', target + '/ILLUSTRATIONS.md');
@@ -188,7 +189,12 @@ await writeFile(site + '/catalog.json', JSON.stringify({
   version, package: name, license, peerDependencies, tasks,
   demos: demos.map(demo => ({ ...demo, path: publicPath(demo.path) })),
 }, null, 2));
-for (const file of ['MOTION.md','ILLUSTRATIONS.md','README.md','STYLE.md']) await cp('ui/' + file, site + '/' + file);
+for (const file of ['MOTION.md','ILLUSTRATIONS.md','STYLE.md']) await cp('ui/' + file, site + '/' + file);
+for (const file of ['README.md', 'README.en.md']) {
+  // The repository points to the local preview. A served copy stays on its own host and base path.
+  const manual = await read('ui/' + file);
+  await writeFile(site + '/' + file, manual.replaceAll('](http://127.0.0.1:3101/', '](' + publicPath('/')));
+}
 const routes = [
   ...destinations,
   ...tasks.map(t => ['tasks/' + t.target.split('/')[1], t.title, t.description]),

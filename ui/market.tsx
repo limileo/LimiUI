@@ -93,8 +93,8 @@ function Home({ onSearch }: { onSearch: (query: string) => void }) {
   return <>
     <section className="store-hero">
       <div className="hero-copy">
-        <a className="store-kicker squircle" href="#blocks/composer">
-          <span>v{version}</span>{siteText("体验智能输入栏", "Try the AI composer")} <Icon name="right" size={13}/>
+        <a className="store-kicker squircle" href="#templates">
+          <span>v{version}</span> {siteText("探索应用模板", "Explore templates")} <Icon name="right" size={13}/>
         </a>
         <HomeHeadline/>
         <div className="hero-signals">

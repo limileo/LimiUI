@@ -71,7 +71,7 @@ export function Assistant({
           <path d="M-38-5Q-37-24-15-24H9" stroke={`url(#${id}-glint)`} strokeWidth="1.7" />
           <g transform={eyes === 'low' ? 'translate(7 5)' : 'translate(7 1)'}>
             {eyes === 'rest' ? <path d="M-19 2h11M8 2h11" stroke="#fff" strokeWidth="5.5" /> :
-              eyes === 'smile' ? <path d="M-20 3q6-13 12 0M8 3q6-13 12 0" stroke="#fff" strokeWidth="5.5" /> :
+              eyes === 'smile' ? <path data-eyes="smile" d="M-20 3q6-13 12 0M8 3q6-13 12 0" stroke="#fff" strokeWidth="5.5" /> :
                 <g data-part="look">
                   <g data-part="blink" fill="#fff">
                     <rect x="-17" y="-10" width="8" height="20" rx="4" />

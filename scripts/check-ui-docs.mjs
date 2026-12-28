@@ -38,6 +38,22 @@ try {
   await page.evaluate(() => { location.hash = 'button'; });
   await page.locator('.detail .play-tools button').nth(1).click();
   assert.match(await page.locator('.source pre code').textContent(), /from 'limiui'/);
+  for (const lang of ['zh', 'en']) {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto(new URL('../build/ui/index.html?lang=' + lang + '#guide', import.meta.url).href);
+    const group = page.getByRole('group', { name: lang === 'en' ? 'Example framework' : '示例框架' });
+    const panel = group.locator('..');
+    await group.waitFor();
+    for (const [framework, name] of [['vite', 'Vite'], ['next', 'Next.js'], ['vite', 'Vite']]) {
+      await group.getByRole('button', { name, exact: true }).click();
+      const code = panel.locator('pre');
+      assert.ok(await code.evaluate(el => el.scrollWidth <= el.clientWidth));
+      const text = await code.textContent();
+      assert.ok(text.includes('npm run example -- ' + framework + ' build/my-' + framework), text);
+      assert.ok(text.includes('cd build/my-' + framework));
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  }
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();
