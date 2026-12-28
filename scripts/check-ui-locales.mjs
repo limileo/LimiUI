@@ -63,6 +63,18 @@ try {
   for (const sample of samples) assert.doesNotMatch(sample, /\p{Script=Han}/u);
   assert.match(await preview('Switch').innerText(), /Stream responses[\s\S]*Web search[\s\S]*Deep thinking/);
 
+  const pagination = preview('Pagination').locator('.limi-pagination');
+  async function verifyIndicator() {
+    const aligned = await pagination.evaluate(async nav => {
+      // Wait for both the resize notification and the scheduled alignment.
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const selected = nav.querySelector('[aria-current="page"]');
+      return nav.style.getPropertyValue('--limi-indicator-position') ===
+        `translate(${selected.offsetLeft}px, ${selected.offsetTop}px)` &&
+        nav.style.getPropertyValue('--limi-indicator-width') === selected.offsetWidth + 'px';
+    });
+    assert.ok(aligned, 'Pagination indicator out of sync at ' + page.viewportSize().width + 'px');
+  }
   const button = preview('Button').getByRole('button', { name: 'Secondary' });
   for (const width of [1680, 1440, 1280, 1120, 810, 390, 320]) {
     await page.setViewportSize({ width, height: 960 });
@@ -73,6 +85,7 @@ try {
         animation instanceof CSSTransition && animation.effect.target.contains(el));
       await Promise.allSettled(transitions.map(animation => animation.finished));
     });
+    await verifyIndicator();
     const tool = preview('ToolCall').getByText('search_notes', { exact: true });
     const lines = await tool.evaluate(el => {
       const range = document.createRange();
@@ -109,6 +122,13 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('.gallery .limi-button[aria-busy="true"]').first().waitFor({ state: 'detached' });
   }
+
+  // Rapid selection after wrapping must not be overwritten by an old resize callback.
+  await pagination.getByRole('button', { name: '5', exact: true }).click();
+  assert.equal(await pagination.locator('[aria-current="page"]').innerText(), '5');
+  await pagination.getByRole('button', { name: '1', exact: true }).click();
+  assert.equal(await pagination.locator('[aria-current="page"]').innerText(), '1');
+  await verifyIndicator();
 
   // The changing timer stays outside the accessible name but inside the click target.
   const thinking = preview('Thinking');

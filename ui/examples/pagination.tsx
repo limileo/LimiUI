@@ -8,7 +8,7 @@ export default function PaginationDemo() {
   const size = 10;
   const range = `${(page - 1) * size + 1}–${Math.min(page * size, total)}`;
   return (
-    <div style={{ display: 'grid', gap: 12, textAlign: 'center' }}>
+    <div style={{ display: 'grid', width: '100%', gridTemplateColumns: 'minmax(0, 1fr)', gap: 12, textAlign: 'center' }}>
       <Pagination count={Math.ceil(total / size)} page={page} onChange={setPage} />
       <span role="status" style={{ fontSize: 12, color: 'var(--limi-fg-muted)' }}>
         {localize(`第 ${range} 条，共 ${total} 条`, `${range} of ${total} items`)}

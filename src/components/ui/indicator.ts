@@ -38,10 +38,22 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLDivElement>() {
 
     align(selected !== from && root.contains(from));
     if (!selected || typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(() => align(false));
+    // WebKit 换行时，更新指示器的样式可能再次改变被观察的容器宽度。
+    // 仅合并布局校准，点击选中仍在上面的布局阶段立即响应。
+    let frame: number | undefined;
+    const observer = new ResizeObserver(() => {
+      if (frame !== undefined) return;
+      frame = requestAnimationFrame(() => {
+        frame = undefined;
+        align(false);
+      });
+    });
     observer.observe(root);
     for (const child of root.children) observer.observe(child);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (frame !== undefined) cancelAnimationFrame(frame);
+    };
   });
 
   return group;
