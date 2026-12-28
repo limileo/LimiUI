@@ -30,8 +30,7 @@ for (const [file, text] of markdown) {
   for (const link of links(text)) {
     const label = file + ' → ' + link;
     const url = new URL(link, pathToFileURL(file));
-    assert.notEqual(url.origin, homepage, 'Site is pending: ' + label);
-    if (url.origin === origin) {
+    if (url.origin === origin || url.origin === homepage) {
       const target = join('build/ui/site', decodeURIComponent(url.pathname));
       assert.ok(existsSync(target + '/index.html') || (url.pathname.startsWith('/downloads/') && existsSync(target)), label);
     } else if (url.protocol === 'file:') {

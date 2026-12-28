@@ -1,5 +1,6 @@
 import { siteText, tagline } from './language';
 import { LanguagePicker } from './language-picker';
+import { ProjectLinks } from './project-links';
 import { useId, useState } from 'react';
 import { SegmentedControl, buttonClassName } from '@/components/ui';
 import { BrandLogo } from './apps/mark';
@@ -105,7 +106,10 @@ export function SiteFooter({ theme, onThemeChange }: ThemeProps) {
         </div>
         <p>{tagline}{siteText('。', '.')}</p>
       </div>
-      <InstallCommand />
+      <div className="foot-actions">
+        <ProjectLinks />
+        <InstallCommand />
+      </div>
     </div>
     <nav className="foot-directory" aria-label={siteText("网站地图", "Site map")}>
       {columns.map(column => <FooterColumn key={column.title} column={column} />)}

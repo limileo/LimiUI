@@ -1,5 +1,6 @@
 import { isEnglish, siteLocale, siteText } from './language';
 import { LanguagePicker } from './language-picker';
+import { ProjectLinks, useGitHubStars } from './project-links';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { LimiProvider, Button, Dialog, Drawer, Empty, SearchField, Select, SidebarLayout, Table } from '@/components/ui';
@@ -117,6 +118,7 @@ type HeaderProps = {
 
 function Header({ dark, onToggleTheme, active, store, query, onSearch }: HeaderProps) {
   const [menu, setMenu] = useState(false);
+  const stars = useGitHubStars(online && !!store);
   const links = [['components', siteText("组件", "Components")],['blocks',siteText("组合模块", "Blocks")],['tokens',siteText("设计规范", "Design")],['guide',siteText("文档", "Docs")],['templates',siteText("模板", "Templates")],['plans',siteText("版本与授权", "Licensing")]];
   const items = links.map(([id,title]) => <a key={id} className="squircle" href={'#'+id} aria-current={active === id ? 'page' : undefined} onClick={() => setMenu(false)}>{title}</a>);
   const shortcut = navigator.platform.includes('Mac') ? '⌘ K' : 'Ctrl K';
@@ -149,9 +151,12 @@ function Header({ dark, onToggleTheme, active, store, query, onSearch }: HeaderP
       <button className="theme icon-btn squircle" aria-label={themeLabel} title={themeLabel} onClick={onToggleTheme}>
         <Icon key={themeLabel} name={dark ? 'sun' : 'moon'} size={19} />
       </button>
-      <Download />
+      {store ? <ProjectLinks compact stars={stars} /> : <Download />}
       {store && <button className="store-menu icon-btn squircle" aria-label={siteText("打开导航", "Open navigation")} onClick={() => setMenu(true)}><Icon name="list" /></button>}
-      {store && <Drawer title={siteText("导航", "Navigation")} open={menu} onClose={() => setMenu(false)}><nav className="phone-links">{items}</nav></Drawer>}
+      {store && <Drawer title={siteText("导航", "Navigation")} open={menu} onClose={() => setMenu(false)}>
+        <nav className="phone-links">{items}</nav>
+        <ProjectLinks stars={stars} />
+      </Drawer>}
       <Search open={query !== null} initialTerm={query ?? ''} onClose={() => onSearch(null)} />
     </header>
   );

@@ -10,6 +10,12 @@
 .phone-links { display: grid; gap: 3px; }
 .phone-links a { padding: 12px; font: var(--limi-font-label); }
 .phone-links a:hover { background-color: var(--limi-soft); }
+.project-links { display: flex; align-items: center; gap: 8px; flex: none; }
+.project-links .limi-button { font-size: 13px; gap: 8px; white-space: nowrap; }
+.store-header > .project-links { gap: inherit; }
+.store-header > .project-links .limi-button-ghost { width: var(--limi-height-md); padding: 0; }
+.project-stars { font-variant-numeric: tabular-nums; }
+.phone-links + .project-links { margin-top: 20px; flex-wrap: wrap; }
 .store, .store-foot > * { width: min(90%, 1224px); margin-inline: auto; }
 .store { padding-block-end: clamp(20px, 3vw, 44px); }
 .store h1, .store h2 { color: var(--limi-highlight); }
@@ -108,6 +114,8 @@
   .topbar .version { display: none; }
 }
 @media (min-width: 1001px) and (max-width: 1100px) {
+  .site-mast .topbar { padding-inline: 20px; }
+  .store-header .store-nav { gap: 14px; margin-left: 6px; }
   .topbar .lookup { flex: none; padding: 0; justify-content: center; }
   .topbar:has(.store-nav) .lookup { width: 36px; }
   .topbar .lookup span, .topbar .lookup kbd { display: none; }
@@ -127,7 +135,7 @@
   .topbar .language-toggle .limi-select-chevron { display: none; }
 }
 @media(max-width:1000px) {
-  .store-nav { display: none; }
+  .store-nav, .store-header > .project-links { display: none; }
   .store-menu { display: grid; }
   .topbar:has(.store-nav) .lookup { width: min(26vw,220px); }
   .topbar:not(.store-header) .store-menu { display: none; }
@@ -169,6 +177,7 @@
 .foot-signature { gap: 12px; }
 .foot-signature .brand { color: var(--limi-highlight); }
 .foot-intro p { margin-top: 12px; text-wrap: pretty; }
+.foot-actions { display: flex; align-items: center; flex: none; max-width: 100%; flex-wrap: wrap; gap: 16px; }
 .foot-install { gap: 10px; }
 .foot-install .limi-button { width: var(--limi-height-md); flex: none; padding: 0; }
 .foot-command {
@@ -243,6 +252,7 @@
 @media (max-width: 640px) {
   .store-foot { padding-block: 40px 22px; }
   .foot-intro { gap: 20px; }
+  .foot-actions { width: 100%; }
   .foot-install { width: 100%; gap: 8px; }
   .foot-command { flex: 1; min-width: 0; padding-left: 10px; gap: 3px; font-size: clamp(10px,3.2vw,13px); justify-content: space-between; }
   .foot-command code { overflow: auto; scrollbar-width: none; }

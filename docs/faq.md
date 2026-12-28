@@ -2,9 +2,9 @@
 
 [返回首页](../README.md) · [English](faq.en.md)
 
-## 官网暂未上线，如何查看示例和 API？
+## 如何查看示例和 API？
 
-在 LimiUI 根目录执行 `npm ci` 和 `npm run dev`。打开[组件目录](http://127.0.0.1:3101/components?lang=zh)，点击组件名查看 API，切换「代码」复制示例。构建后也可以直接打开 `build/ui/index.html`。`build/ui/site/` 需要通过 HTTP 访问。
+打开[组件目录](https://ui.limi.art/components/?lang=zh)，点击组件名查看 API，切换「代码」复制示例。要在本地预览，请在 LimiUI 根目录执行 `npm ci` 和 `npm run dev`。构建后也可以直接打开 `build/ui/index.html`。`build/ui/site/` 需要通过 HTTP 访问。
 
 ## 安装时提示找不到压缩包怎么办？
 

@@ -1,5 +1,12 @@
 # Third-party notices
 
+## Project links
+
+The website uses the [GitHub](https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/github.svg)
+and [X](https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/x.svg) SVG paths from
+[Simple Icons 16.0.0](https://github.com/simple-icons/simple-icons/blob/16.0.0/LICENSE.md)
+to identify the linked repository and profile.
+
 ## Geographic data
 
 Made with Natural Earth. The globe uses a raster mask generated from the

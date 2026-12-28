@@ -6,11 +6,11 @@ LimiUI 提供 89 个 React 组件、14 个组合模块（10 个可直接引入�
 
 [English](README.en.md) · [设计规范](STYLE.md) · [动效规范](MOTION.md) · [插画库](ILLUSTRATIONS.md)
 
-预定官网 `https://ui.limi.art` 尚未部署。下文的预览链接使用本机 3101 端口。请先在 LimiUI 源码根目录执行 `npm ci` 和 `npm run dev`。离线时打开 `build/ui/index.html`，按组件名搜索。
+在 [LimiUI 官网](https://ui.limi.art/?lang=zh) 浏览[组件示例](https://ui.limi.art/components/?lang=zh)和 API。要在本地预览，请在源码根目录执行 `npm ci` 和 `npm run dev`。离线时可打开 `build/ui/index.html`，按组件名搜索。
 
 ## 独立安装
 
-在源码根目录执行 `npm ci` 和 `npm run build`，从 `build/ui/` 复制组件压缩包到目标项目根目录。当前版本通过压缩包分发，未发布到公共注册表。
+[下载组件包](https://ui.limi.art/downloads/limiui-1.0.0.tgz)到目标项目根目录。也可在源码根目录执行 `npm ci` 和 `npm run build`，从 `build/ui/` 复制组件包。当前版本通过压缩包分发，未发布到公共注册表。
 
 ```sh
 npm install ./limiui-1.0.0.tgz

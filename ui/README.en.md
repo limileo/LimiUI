@@ -2,11 +2,11 @@
 
 [简体中文](README.md) · [Local guide](http://127.0.0.1:3101/guide?lang=en) · [Components](http://127.0.0.1:3101/components?lang=en) · [Blocks](http://127.0.0.1:3101/blocks?lang=en)
 
-The documentation site at `https://ui.limi.art` is pending. Start local links with `npm ci` followed by `npm run dev` from the LimiUI source root. For offline examples, open `build/ui/index.html` and select English.
+Browse [examples and API references](https://ui.limi.art/components/?lang=en) on the [LimiUI website](https://ui.limi.art/?lang=en). To preview locally, run `npm ci` followed by `npm run dev` from the LimiUI source root. For offline examples, open `build/ui/index.html` and select English.
 
 ## Install in an application
 
-Use React 18.2 through 19 and an ESM bundler with CSS support. Build with `npm run build` in the source root after installing dependencies. Copy the archive from `build/ui/` into your application, then run the install command.
+Use React 18.2 through 19 and an ESM bundler with CSS support. [Download the package](https://ui.limi.art/downloads/limiui-1.0.0.tgz) into your app root. Alternatively, run `npm run build` in the source root after installing dependencies and copy the archive from `build/ui/`. Run the install command in your app root.
 
 ```sh
 npm install ./limiui-1.0.0.tgz

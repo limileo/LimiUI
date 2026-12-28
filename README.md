@@ -119,9 +119,9 @@ npm run dev
 
 ### 在已有 React 应用里使用
 
-当前版本使用本地安装包，尚未发布到公共 npm。官网 `https://ui.limi.art` 尚未上线。
+可从 [LimiUI 官网](https://ui.limi.art/?lang=zh) [下载组件包](https://ui.limi.art/downloads/limiui-1.0.0.tgz)，保存到应用根目录。当前版本尚未发布到公共 npm。
 
-在仓库根目录运行 `npm run build`（上一步 `npm run dev` 已包含构建）。把 `build/ui/limiui-1.0.0.tgz` 复制到应用根目录，在**应用目录**执行安装。
+也可以在仓库根目录运行 `npm run build`（上一步 `npm run dev` 已包含构建），把 `build/ui/limiui-1.0.0.tgz` 复制到应用根目录。然后在**应用目录**执行安装。
 
 ```sh
 npm install ./limiui-1.0.0.tgz

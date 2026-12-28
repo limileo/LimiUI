@@ -24,6 +24,8 @@ try {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const url = 'http://127.0.0.1:' + server.address().port + base + '/';
+  const githubApi = 'https://api.github.com/repos/limileo/LimiUI';
+  let starCount = 99;
   async function open(page, path, lang = 'en') {
     const response = await page.goto(url + path + '?lang=' + lang);
     assert.ok(response.ok(), path);
@@ -35,10 +37,27 @@ try {
     const page = await browser.newPage({ reducedMotion: 'reduce', ...options });
     page.on('pageerror', error => errors.push(error.message));
     page.on('request', request => requests.push(request.url()));
+    await page.route(githubApi, route => route.fulfill({
+      status: starCount === null ? 404 : 200,
+      json: { stargazers_count: starCount },
+    }));
     page.setDefaultTimeout(10000);
     return page;
   }
   const page = await context({ viewport: { width: 1440, height: 900 } });
+  async function checkProjectLinks(group, lang) {
+    await group.waitFor({ state: 'visible' });
+    const links = group.getByRole('link');
+    assert.equal(await links.count(), 2);
+    const urls = ['https://github.com/limileo/LimiUI', 'https://x.com/limi_lab'];
+    for (const [index, href] of urls.entries()) {
+      const link = links.nth(index);
+      assert.equal(await link.getAttribute('href'), href);
+      assert.equal(await link.getAttribute('target'), '_blank');
+      assert.match(await link.getAttribute('rel'), /\bnoopener\b/);
+      assert.match(await link.getAttribute('aria-label'), lang === 'zh' ? /新标签页/ : /new tab/);
+    }
+  }
   async function audit(page, label) {
     await page.addScriptTag({ path: axe });
     const findings = await page.evaluate(async () => {
@@ -56,13 +75,24 @@ try {
     }
   }
 
-  for (const [lang, colorScheme] of [['en', 'light'], ['zh', 'dark'], ['zh', 'light'], ['en', 'dark']]) {
+  for (const [lang, colorScheme, stars, expected] of [
+    ['en', 'light', 99, ''], ['zh', 'dark', 100, '100'], ['zh', 'light', null, ''], ['en', 'dark', 1234, '1,234'],
+  ]) {
+    starCount = stars;
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
     for (const path of routes) {
       await open(page, path, lang);
       assert.equal(await page.locator('html').getAttribute('data-theme'), colorScheme);
       await audit(page, lang + ' ' + (path || 'home'));
       if (!path) {
+        const header = page.locator('.store-header');
+        const links = header.locator(':scope > .project-links');
+        await checkProjectLinks(links, lang);
+        assert.equal(await header.locator('a[download]').count(), 0);
+        assert.ok(await page.locator('.store-foot .foot-install a[download]').isVisible());
+        assert.equal(await links.getByRole('link').first().textContent(), expected);
+        assert.equal(await links.locator('.project-stars').count(), expected ? 1 : 0);
+        await checkProjectLinks(page.locator('.store-foot .project-links'), lang);
         const first = page.locator('.kit-screen').first();
         await first.scrollIntoViewIfNeeded();
         await first.locator(':scope > *').first().waitFor({ state: 'attached' });
@@ -116,6 +146,13 @@ try {
   }
 
   const touch = await context({ viewport: { width: 390, height: 840 }, hasTouch: true, isMobile: true });
+  starCount = 100;
+  await open(touch, '', 'zh');
+  assert.ok(await touch.locator('.store-header > .project-links').isHidden());
+  await checkProjectLinks(touch.locator('.store-foot .project-links'), 'zh');
+  await touch.locator('.store-menu').tap();
+  await checkProjectLinks(touch.locator('.phone-links + .project-links'), 'zh');
+  assert.equal(await touch.locator('.phone-links + .project-links .project-stars').innerText(), '100');
   await open(touch, 'components');
   await audit(touch, 'mobile components');
   const remove = touch.locator('.limi-tile-remove');

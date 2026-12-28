@@ -2,9 +2,9 @@
 
 [Home](../README.en.md) · [简体中文](faq.md)
 
-## How do I read the API docs before the website launches?
+## Where can I find examples and API references?
 
-Run `npm ci` and `npm run dev` at the LimiUI root. Open the [component gallery](http://127.0.0.1:3101/components?lang=en), select a component for its API table, then open Code. You can also open `build/ui/index.html` directly after a build. Serve `build/ui/site/` over HTTP.
+Open the [component gallery](https://ui.limi.art/components/?lang=en), select a component for its API table, then open Code. To preview locally, run `npm ci` and `npm run dev` at the LimiUI root. You can also open `build/ui/index.html` directly after a build. Serve `build/ui/site/` over HTTP.
 
 ## Why can’t npm find the archive?
 

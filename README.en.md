@@ -119,9 +119,9 @@ Open the [local docs](http://127.0.0.1:3101/?lang=en). Press ⌘ K or Ctrl K and
 
 ### Add LimiUI to a React app
 
-This version installs from a local archive. The public npm package and the website at `https://ui.limi.art` are pending.
+[LimiUI](https://ui.limi.art/?lang=en) is available as a [package archive](https://ui.limi.art/downloads/limiui-1.0.0.tgz). Save it to your app root. This version is not on the public npm registry.
 
-Run `npm run build` in the repository root, or use the build from `npm run dev`. Copy `build/ui/limiui-1.0.0.tgz` into your app root. Install from **your app directory**.
+Alternatively, run `npm run build` in the repository root or use the build from `npm run dev`. Copy `build/ui/limiui-1.0.0.tgz` into your app root. Install from **your app directory**.
 
 ```sh
 npm install ./limiui-1.0.0.tgz
