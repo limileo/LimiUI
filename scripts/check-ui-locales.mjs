@@ -95,12 +95,16 @@ try {
     assert.equal(lines, 1, 'Tool name split at ' + width + 'px');
     const initial = await button.boundingBox();
     // The demo resets after 1.1 s. Observe before clicking and measure in the
-    // first fully visible frame, without waiting for another driver round trip.
+    // first settled frame, without waiting for another driver round trip.
     const target = await button.elementHandle();
     const [snapshot] = await Promise.all([
       page.waitForFunction(el => {
         const loader = el.querySelector('.limi-button-loader');
         if (el.getAttribute('aria-busy') !== 'true' || !loader || getComputedStyle(loader).opacity !== '1') return;
+        // The button springs back more slowly than the loader fades in.
+        // Ignore the spinner's continuous animation, but wait for the two transitions.
+        if (el.getAnimations().some(a => a instanceof CSSTransition && a.transitionProperty === 'scale') ||
+            loader.getAnimations().some(a => a instanceof CSSTransition)) return;
         const rect = el.getBoundingClientRect();
         const icon = loader.querySelector('.limi-spinner').getBoundingClientRect();
         const range = document.createRange();
@@ -111,15 +115,16 @@ try {
           gap: text.left - icon.right, lines: range.getClientRects().length,
         };
       }, target),
-      button.click(),
+      // Exercise a full press as well as taps that interrupt the press animation.
+      button.click({ delay: width === 1440 ? 100 : 0 }),
     ]).catch(error => { throw new Error(`Loading state at ${width}px`, { cause: error }); });
     const measured = await snapshot.jsonValue();
     await snapshot.dispose();
     await target.dispose();
     assert.equal(measured.lines, 1);
     // Firefox can round the same fractional position differently after scrolling.
-    assert.ok(Math.abs(measured.width - initial.width) < .01, 'Loading changed the button width');
-    assert.ok(Math.abs(measured.height - initial.height) < .01, 'Loading changed the button height');
+    assert.ok(Math.abs(measured.width - initial.width) < .01, `Loading changed width at ${width}px: ${initial.width} to ${measured.width}`);
+    assert.ok(Math.abs(measured.height - initial.height) < .01, `Loading changed height at ${width}px: ${initial.height} to ${measured.height}`);
     assert.ok(measured.inset >= 4 && measured.gap >= 3, width + 'px ' + JSON.stringify(measured));
     const overflow = await gallery.locator('.sample').evaluateAll(nodes => nodes
       .filter(el => el.scrollWidth > el.clientWidth + 1)
