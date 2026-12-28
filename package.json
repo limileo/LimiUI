@@ -29,7 +29,7 @@
     "verify:ui": "npm run test:ui && node scripts/verify-ui.mjs && node scripts/check-ui-hosts.mjs"
   },
   "devDependencies": {
-    "@types/node": "20.17.32",
+    "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "axe-core": "4.14.1",
