@@ -1,6 +1,6 @@
 # Use LimiUI in a React app
 
-[Home](../README.en.md) · [简体中文](getting-started.md)
+[Home](../README.md) · [简体中文](getting-started.md)
 
 ## Install from npm
 
@@ -10,7 +10,7 @@ Run this command in your React app directory.
 npm install limiui
 ```
 
-Import `limiui/styles.css` once in your entry point. Try the [date picker example](../README.en.md#start) or browse the [component docs](https://ui.limi.art/components/?lang=en). Use matching React and React DOM versions from 18.2 through 19 and a bundler with ESM and CSS support.
+Import `limiui/styles.css` once in your entry point. Try the [date picker example](../README.md#start) or browse the [component docs](https://ui.limi.art/components/?lang=en). Use matching React and React DOM versions from 18.2 through 19 and a bundler with ESM and CSS support.
 
 ## Build from source (optional)
 

@@ -1,5 +1,7 @@
 # Use LimiUI with a coding assistant
 
+[Home](../README.md) · [简体中文](coding-assistants.md)
+
 Have your assistant inspect the installed catalog before it generates UI. This example uses LimiUI 1.0.0 with React 18.2 through 19 and an ESM bundler with CSS support. For a new app, follow the [quick start](getting-started.en.md) first.
 
 ## Share project instructions

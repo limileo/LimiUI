@@ -1,6 +1,6 @@
 # 连接对话界面与模型服务
 
-[返回首页](../README.md) · [English](model.en.md)
+[返回首页](../README.zh-CN.md) · [English](model.en.md)
 
 ## 先跑通本地对话
 

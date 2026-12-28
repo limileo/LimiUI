@@ -1,6 +1,6 @@
 # Upgrade to 1.0.0
 
-[Home](../README.en.md) · [简体中文](upgrade.md) · [Changelog](../CHANGELOG.md)
+[Home](../README.md) · [简体中文](upgrade.md) · [Changelog](../CHANGELOG.md)
 
 ## From 0.20 or 0.21
 

@@ -1,6 +1,6 @@
 # 在 React 项目里用上 LimiUI
 
-[返回首页](../README.md) · [English](getting-started.en.md)
+[返回首页](../README.zh-CN.md) · [English](getting-started.en.md)
 
 ## 从 npm 安装
 
@@ -10,7 +10,7 @@
 npm install limiui
 ```
 
-在应用入口引入一次 `limiui/styles.css`，然后试用[日期选择器示例](../README.md#start)或浏览[组件文档](https://ui.limi.art/components/?lang=zh)。使用版本匹配的 React 和 React DOM（18.2 至 19），构建工具需支持 ESM 和 CSS 导入。
+在应用入口引入一次 `limiui/styles.css`，然后试用[日期选择器示例](../README.zh-CN.md#start)或浏览[组件文档](https://ui.limi.art/components/?lang=zh)。使用版本匹配的 React 和 React DOM（18.2 至 19），构建工具需支持 ESM 和 CSS 导入。
 
 ## 从源码构建（可选）
 

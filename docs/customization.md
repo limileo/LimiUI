@@ -1,6 +1,6 @@
 # 主题与国际化
 
-[返回首页](../README.md) · [English](customization.en.md)
+[返回首页](../README.zh-CN.md) · [English](customization.en.md)
 
 ## 从一套可运行的主题开始
 

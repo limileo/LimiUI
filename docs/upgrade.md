@@ -1,6 +1,6 @@
 # 升级到 1.0.0
 
-[返回首页](../README.md) · [English](upgrade.en.md) · [更新记录](../CHANGELOG.md)
+[返回首页](../README.zh-CN.md) · [English](upgrade.en.md) · [更新记录](../CHANGELOG.md)
 
 ## 从 0.20 或 0.21 升级
 

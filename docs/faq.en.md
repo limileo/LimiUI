@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-[Home](../README.en.md) · [简体中文](faq.md)
+[Home](../README.md) · [简体中文](faq.md)
 
 ## Where can I find examples and API references?
 

@@ -1,6 +1,6 @@
 # Connect a chat interface to a model
 
-[Home](../README.en.md) · [简体中文](model.md)
+[Home](../README.md) · [简体中文](model.md)
 
 ## Run a local conversation
 

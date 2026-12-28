@@ -1,6 +1,6 @@
 # Choosing components and testing interactions
 
-[Home](../README.en.md) · [简体中文](patterns.md)
+[Home](../README.md) · [简体中文](patterns.md)
 
 ## Find the right entry point
 

@@ -1,6 +1,6 @@
 # Themes and localization
 
-[Home](../README.en.md) · [简体中文](customization.md)
+[Home](../README.md) · [简体中文](customization.md)
 
 ## Start with a working theme
 

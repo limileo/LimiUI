@@ -19,7 +19,7 @@ for (const pkg of [root, json('ui/package.json'), json(out + 'package/package.js
   assert.equal(pkg.homepage, homepage);
 }
 for (const item of [lock, lock.packages[''], manifest]) assert.equal(item.version, version);
-for (const file of ['README.md', 'README.en.md', 'ui/README.md', 'ui/README.en.md']) {
+for (const file of ['README.md', 'README.zh-CN.md', 'ui/README.md', 'ui/README.en.md']) {
   const text = readFileSync(file, 'utf8');
   assert.ok(text.includes('npm install limiui\n'), file);
   assert.ok(text.includes('npm install ./limiui-' + version + '.tgz'), file);
@@ -38,7 +38,7 @@ function inventory(dir = '') {
 const files = existsSync('.git')
   ? execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).split('\0').filter(Boolean)
   : inventory();
-const required = ['README.md', 'README.en.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'SECURITY.md',
+const required = ['README.md', 'README.zh-CN.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'SECURITY.md',
   'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'docs/assets/limiui-zh.png', 'docs/assets/limiui-en.png',
   '.github/workflows/ci.yml', 'package-lock.json', 'src/components/ui/index.ts'];
 for (const file of required) assert.ok(files.includes(file), 'Missing source file ' + file);

@@ -1,6 +1,6 @@
 # 组件选择与交互验收
 
-[返回首页](../README.md) · [English](patterns.en.md)
+[返回首页](../README.zh-CN.md) · [English](patterns.en.md)
 
 ## 找到正确的入口
 

@@ -1,6 +1,6 @@
 # 常见问题
 
-[返回首页](../README.md) · [English](faq.en.md)
+[返回首页](../README.zh-CN.md) · [English](faq.en.md)
 
 ## 如何查看示例和 API？
 

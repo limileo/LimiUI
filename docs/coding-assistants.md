@@ -1,5 +1,7 @@
 # 用 AI 编程工具接入 LimiUI
 
+[返回首页](../README.zh-CN.md) · [English](coding-assistants.en.md)
+
 在已有的 React 项目中，让编程工具先读本地组件目录，再生成界面。以下示例使用 LimiUI 1.0.0，支持 React 18.2 到 19 和能处理 CSS 的 ESM 构建工具。新项目可先按[快速开始](getting-started.md)配置。
 
 ## 让工具读到项目规则

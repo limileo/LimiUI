@@ -64,7 +64,7 @@ function structure(text, path) {
   const samples = [...text.matchAll(/^```tsx\n([\s\S]*?)^```/gm)].map(m => m[1]);
   return {
     headings: [...text.matchAll(/^(#+) /gm)].map(m => m[1]),
-    links: links(text).map(link => link.replace(/\.en\.md(?=#|$)/, '.md')
+    links: links(text).map(link => link.replace(/\.(?:en|zh-CN)\.md(?=#|$)/, '.md')
       .replace(/-(?:zh|en)(?=(?:-still)?\.(?:png|webp)$)/, '').replace(/\?lang=(?:en|zh)$/, '')),
     commands: [...text.matchAll(/^```(sh|dotenv)\n([\s\S]*?)^```/gm)].map(m => m[2]),
     // The two README examples have localized labels. Both compile in verify-ui.
@@ -73,8 +73,15 @@ function structure(text, path) {
 }
 const guides = ['getting-started', 'patterns', 'customization', 'coding-assistants', 'model', 'faq', 'upgrade'];
 for (const path of ['README', ...guides.map(name => 'docs/' + name)]) {
-  const zh = structure(markdown.get(path + '.md'), path);
-  const en = structure(markdown.get(path + '.en.md'), path);
+  const [zhFile, enFile] = path === 'README'
+    ? ['README.zh-CN.md', 'README.md']
+    : [path + '.md', path + '.en.md'];
+  const zh = structure(markdown.get(zhFile), path);
+  const en = structure(markdown.get(enFile), path);
+  const zhLinks = links(markdown.get(zhFile));
+  const enLinks = links(markdown.get(enFile));
+  assert.ok(zhLinks.includes(path === 'README' ? enFile : '../README.zh-CN.md'), zhFile + ' → language navigation');
+  assert.ok(enLinks.includes(path === 'README' ? zhFile : '../README.md'), enFile + ' → language navigation');
   assert.deepEqual(en, zh, path + ' language editions differ');
   for (const code of zh.commands) {
     for (const [, name] of code.matchAll(/^npm run ([\w:-]+)/gm)) {
@@ -86,9 +93,9 @@ for (const path of ['README', ...guides.map(name => 'docs/' + name)]) {
 const count = kind => demos.filter(demo => demo.kind === kind).length;
 const templates = readdirSync('build/ui/site/templates', { withFileTypes: true })
   .filter(entry => entry.isDirectory()).map(entry => entry.name);
-for (const [file, nouns] of [
-  ['README.md', ['个组件', '个可导入模块', '个源码示例', '套应用模板']],
-  ['README.en.md', ['components', 'importable blocks', 'source examples', 'application templates']],
+for (const [file, language, nouns] of [
+  ['README.md', 'en', ['components', 'importable blocks', 'source examples', 'application templates']],
+  ['README.zh-CN.md', 'zh', ['个组件', '个可导入模块', '个源码示例', '套应用模板']],
 ]) {
   const text = markdown.get(file);
   const destinations = new Set(links(text));
@@ -96,7 +103,6 @@ for (const [file, nouns] of [
     const path = kind === 'block' ? id : 'examples/' + id.split('/').pop();
     assert.ok(destinations.has('ui/' + path + '.tsx'), file + ' → missing example ' + id);
   }
-  const language = file === 'README.md' ? 'zh' : 'en';
   for (const name of templates) {
     const image = 'docs/assets/templates/' + name + '-' + language + '.webp';
     assert.ok(destinations.has(image), file + ' → ' + image);

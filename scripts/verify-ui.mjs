@@ -31,7 +31,8 @@ async function verifyExamples(cwd) {
   await copyFile('docs/examples/Dashboard.tsx', dashboard);
   files.push(dashboard);
   for (const doc of ['README', 'ui/README', 'docs/patterns', 'docs/customization', 'docs/coding-assistants']) {
-    for (const suffix of ['.md', '.en.md']) {
+    const suffixes = doc === 'README' ? ['.md', '.zh-CN.md'] : ['.md', '.en.md'];
+    for (const suffix of suffixes) {
       const source = await readFile(doc + suffix, 'utf8');
       const blocks = [...source.matchAll(/^```tsx\r?\n([\s\S]*?)^```/gm)];
       assert.ok(blocks.length, 'Missing TSX in ' + doc + suffix);
