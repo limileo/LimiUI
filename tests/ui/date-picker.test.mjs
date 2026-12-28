@@ -17,7 +17,12 @@ test('日期选择器只展示自绘触发器，表单值保留日期格式和�
   const id = html.match(/aria-controls="([^"]+)"/)[1];
   assert.ok(html.includes('id="' + id + '" role="dialog"'));
   assert.match(html, /aria-haspopup="dialog".*aria-expanded="false"/);
-  assert.match(html, /2028 年 2 月 9 日/);
+  assert.match(html, /aria-label="上线日期 2028 年 2 月 9 日"/);
+  assert.match(render({ 'aria-label': '发布日期', placeholder: '选择发布日期' }), /aria-label="选择发布日期"/);
+  const labelled = render({ 'aria-labelledby': 'date-title', 'aria-describedby': 'date-help' });
+  const valueId = labelled.match(/aria-controls="([^"]+)"/)[1] + '-value';
+  assert.ok(labelled.includes('aria-labelledby="date-title ' + valueId + '"'));
+  assert.ok(labelled.includes('aria-describedby="date-help"'));
   const field = html.match(/<input[^>]*>/)[0];
   assert.match(field, /name="date"/);
   assert.match(field, /required=""/);

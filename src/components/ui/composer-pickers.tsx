@@ -152,7 +152,7 @@ export function ReasoningPicker({
       }
     }}>
     <button type="button" ref={trigger} className="limi-chat-control" aria-haspopup="dialog"
-      aria-label={[label, selected, model?.name].filter(Boolean).join(' ')} title={label + ' · ' + selected}
+      aria-label={[label, model?.name, selected].filter(Boolean).join(' ')} title={label + ' · ' + selected}
       aria-controls={id} aria-expanded={open} disabled={locked}
       onClick={() => setExpanded(!open)}
       onKeyDown={event => {
@@ -162,7 +162,7 @@ export function ReasoningPicker({
           if (open) slider.current?.focus();
         }
       }}>
-      <Bolt/>{model && <span>{model.name}</span>}<b key={selected}>{selected}</b>
+      <Bolt/>{model && <span>{model.name}</span>} <b key={selected}>{selected}</b>
     </button>
     <div id={id} ref={panel} className="limi-listbox limi-effort-panel" role="dialog"
       aria-label={label} aria-hidden={!open}>

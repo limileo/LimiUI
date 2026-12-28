@@ -115,7 +115,11 @@
   [data-status="running"] > .limi-ai-head > :is(.limi-ai-mark, .limi-ai-title) {
     color: var(--limi-ai-running);
   }
-  .limi-thinking > button.limi-ai-head:is(:hover, :focus-visible) > .limi-ai-chevron {
+  .limi-ai-live { position: relative; isolation: isolate; }
+  .limi-ai-live > button.limi-ai-head { position: absolute; inset: 0; height: 100%; z-index: -1; }
+  .limi-ai-live > :not(button) { pointer-events: none; }
+  .limi-ai-live > [aria-expanded="true"] ~ .limi-ai-chevron { transform: rotate(90deg); }
+  .limi-ai-live > button:is(:hover, :focus-visible) ~ .limi-ai-chevron {
     color: var(--limi-ai-running);
   }
   [data-status="error"] > .limi-ai-head > :is(.limi-ai-mark, .limi-ai-note),

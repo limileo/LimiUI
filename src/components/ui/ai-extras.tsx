@@ -252,7 +252,7 @@ export function FileCard({
     <>
       <FileIcon fileName={name} mimeType={mimeType} size={24} animated={status === 'ready' && !!onOpen} />
       <span className="limi-file-info">
-        <span title={name}>{name}</span>
+        <span title={name}>{name}</span>{' '}
         {details && <small>{details}</small>}
       </span>
     </>
@@ -261,7 +261,7 @@ export function FileCard({
   return (
     <div role="group" aria-label={name} data-status={status} className={`limi-file-card ${className}`}>
       {status === 'ready' && onOpen ? (
-        <button type="button" className="limi-file-main" aria-label={t('打开 {0}', name)} onClick={onOpen}>
+        <button type="button" className="limi-file-main" aria-label={[t('打开 {0}', name), details].filter(Boolean).join(' ')} onClick={onOpen}>
           {file}
         </button>
       ) : <div className="limi-file-main">{file}</div>}

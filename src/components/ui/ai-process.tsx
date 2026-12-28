@@ -153,6 +153,7 @@ export function Thinking({
     <div className={`limi-ai limi-thinking ${className}`} data-status={status}>
       <Disclosure
         {...props}
+        liveHeading
         buttonLabel={elapsed ? t('{0} {1} 秒', title, elapsed) : title}
         heading={
           <>

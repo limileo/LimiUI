@@ -59,7 +59,7 @@ test('智能输入栏可组合权限、模型、推理、用量和语音，阻�
   };
   const html = render(h(AIComposer, props));
   assert.equal(html.match(/role="combobox"/g).length, 2);
-  assert.match(html, /aria-label="推理强度 高 Pro".*role="dialog".*aria-label="选择模型 Pro".*role="slider"/);
+  assert.match(html, /aria-label="推理强度 Pro 高".*role="dialog".*aria-label="选择模型 Pro".*role="slider"/);
   assert.match(html, /role="meter"/);
   assert.match(html, /limi-dictation/);
   assert.doesNotMatch(button(html), /disabled/);

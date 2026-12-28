@@ -72,7 +72,7 @@ function Curve({ curve, time }: { curve: typeof curves[number]; time: number }) 
         </svg>
       </div>
       <p>{description}</p>
-      <button className="copy-curve squircle" title={siteText("复制 ", "Copy ") + css} aria-label={siteText(`复制${title}曲线`, `Copy ${title} curve`)}
+      <button className="copy-curve squircle" title={siteText("复制 ", "Copy ") + css} aria-label={[siteText(`复制${title}曲线`, `Copy ${title} curve`), css, message].filter(Boolean).join(' ')}
         onClick={async () => {
           try { await navigator.clipboard.writeText(css); setMessage(siteText("已复制", "Copied")); }
           catch { if (output.current) window.getSelection()?.selectAllChildren(output.current); setMessage(siteText("请手动复制", "Copy manually")); }

@@ -56,6 +56,8 @@ export function Workspace({ mode, home, showcase, records, active, select, creat
   const research = mode === 'research';
   const subject = research ? siteText('研究', 'study') : siteText('对话', 'chat');
   const subjects = research ? siteText('研究', 'studies') : siteText('对话', 'chats');
+  const workspaceName = siteText("个人工作区", "My workspace");
+  const storage = saved ? siteText("保存在本机", "Saved locally") : siteText("本机存储不可用", "Storage unavailable");
   const current = records.find(row => row.id === active)!;
   const [collapsed, fold] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -125,9 +127,9 @@ export function Workspace({ mode, home, showcase, records, active, select, creat
         <Button size="sm" variant="ghost" onClick={resetList}>{siteText("查看全部", "View all")}</Button></div>}
     </div>
     <div className="lx-identity">
-      <button className="lx-plain squircle" type="button" aria-label={siteText("工作区设置", "Settings")} onClick={() => { setMenu(false); setModal('settings'); }}>
+      <button className="lx-plain squircle" type="button" aria-label={[siteText("工作区设置", "Settings"), workspaceName, storage].join(' ')} onClick={() => { setMenu(false); setModal('settings'); }}>
         <span className="lx-avatar squircle"><Icon name="bot" size={20} /></span>
-        <span>{siteText("个人工作区", "My workspace")}<small>{saved ? siteText("保存在本机", "Saved locally") : siteText("本机存储不可用", "Storage unavailable")}</small></span><Icon name="sliders" size={17} animated />
+        <span>{workspaceName} <small>{storage}</small></span><Icon name="sliders" size={17} animated />
       </button>
     </div>
     {home && <a href={home} className="lx-home lx-plain squircle"><Icon name="grid" size={15} />{siteText("返回应用模板", "Back to templates")}</a>}

@@ -60,7 +60,7 @@ test('图表使用六种独立的深浅主题色，所有组件可服务端渲�
     assert.match(html, /样本/, type);
   }
   assert.match(plot('FunnelChart', { data }), /12\.5%/);
-  assert.match(plot('DonutChart', { data, innerRadius: 0 }), /占比 61\.5%/);
+  assert.match(plot('DonutChart', { data, innerRadius: 0 }), /<button[^>]*aria-pressed="false"><i[^>]*><\/i><span>访问<\/span> <b>80<\/b> <small>61\.5%<\/small><\/button>/);
   assert.equal(plot('BarChart', charts.BarChart).match(/<rect /g).length, 4);
   assert.match(plot('BarChart', charts.BarChart), /可见合计 12/);
   assert.match(plot('Heatmap', charts.Heatmap), /aria-valuemax="2"/);

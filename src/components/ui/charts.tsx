@@ -636,7 +636,6 @@ export function DonutChart({
             key={i}
             className="squircle"
             aria-pressed={selected === i}
-            aria-label={d.label + t('，') + formatValue(d.value) + t('，占比 ') + percent(d.value / total)}
             onPointerEnter={() => setHover(i)}
             onPointerLeave={() => setHover(undefined)}
             onFocus={() => setHover(i)}
@@ -644,8 +643,8 @@ export function DonutChart({
             onClick={() => select(i)}
           >
             <i style={{ background: ink(d, i) }} />
-            <span>{d.label}</span>
-            <b>{formatValue(d.value)}</b>
+            <span>{d.label}</span>{' '}
+            <b>{formatValue(d.value)}</b>{' '}
             <small>{percent(d.value / total)}</small>
           </button>
         ))}

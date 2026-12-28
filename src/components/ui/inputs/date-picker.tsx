@@ -185,6 +185,9 @@ export const DatePicker = /* @__PURE__ */ forwardRef<HTMLButtonElement, DatePick
     </>;
   }
 
+  const text = selected ? dayLabel(selected, english) : placeholder;
+  const label = triggerProps['aria-label'];
+  const labelledBy = triggerProps['aria-labelledby'];
   return <div className={`limi-select-root ${className}`} style={style} onKeyDown={event => {
     if (open && event.key === 'Escape') {
       event.preventDefault();
@@ -195,7 +198,8 @@ export const DatePicker = /* @__PURE__ */ forwardRef<HTMLButtonElement, DatePick
     <button {...triggerProps} ref={trigger} form={form} type="button" className="filter-control limi-select-trigger limi-date-trigger"
       aria-haspopup="dialog" aria-controls={id} aria-expanded={open} disabled={inactive}
       aria-invalid={invalid || triggerProps['aria-invalid']}
-      aria-describedby={[triggerProps['aria-describedby'], id + '-value'].filter(Boolean).join(' ')}
+      aria-label={label && !labelledBy ? (text.toLowerCase().includes(label.toLowerCase()) ? text : label + ' ' + text) : undefined}
+      aria-labelledby={labelledBy ? labelledBy + ' ' + id + '-value' : undefined}
       onClick={open ? dismiss : show}
       onKeyDown={event => {
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -204,7 +208,7 @@ export const DatePicker = /* @__PURE__ */ forwardRef<HTMLButtonElement, DatePick
         }
       }}>
       <Icon name="calendar" size={17} animated />
-      <span id={id + '-value'} data-empty={!selected}>{selected ? dayLabel(selected, english) : placeholder}</span>
+      <span id={id + '-value'} data-empty={!selected}>{text}</span>
       <Icon name="down" size={16} className="limi-select-chevron" />
     </button>
     <div className="limi-listbox limi-date-panel" ref={popup} id={id} role="dialog" aria-label={t('选择日期')} aria-hidden={!open}>

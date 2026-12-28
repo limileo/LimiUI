@@ -15,6 +15,9 @@ type MemoryRowProps = {
 
 export function MemoryRow({ item, hint, open, busy, onEdit, onReveal, onDelete }: MemoryRowProps) {
   const { t } = useLimiLocale();
+  const scope = item.scope === 'session' ? t('本次对话') : t('长期记忆');
+  const details = item.source ? scope + ' · ' + item.source : scope;
+  const actionLabel = open ? t('收起删除操作，') + item.text : t('编辑{0}', item.text);
   const row = useRef<HTMLDivElement>(null);
   const edit = useRef<HTMLButtonElement>(null);
   const action = useRef<HTMLButtonElement>(null);
@@ -109,16 +112,13 @@ export function MemoryRow({ item, hint, open, busy, onEdit, onReveal, onDelete }
         type="button"
         className="limi-memory-edit"
         disabled={busy}
-        aria-label={open ? t('收起删除操作，') + item.text : t('编辑{0}', item.text)}
+        aria-label={actionLabel + ' ' + details}
         aria-describedby={open ? undefined : hint}
         aria-keyshortcuts="ArrowLeft Delete"
         onClick={open ? dismiss : onEdit}
       >
-        <span>{item.text}</span>
-        <small>
-          {item.scope === 'session' ? t('本次对话') : t('长期记忆')}
-          {item.source ? ' · ' + item.source : ''}
-        </small>
+        <span>{item.text}</span>{' '}
+        <small>{details}</small>
       </button>
       <button
         ref={action}

@@ -23,7 +23,10 @@ try {
   console.log('Testing', browserType.name(), browser.version());
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
   page.setDefaultTimeout(12000);
-  page.on('pageerror', error => errors.push(error.message));
+  page.on('pageerror', error => {
+    const route = new URL(page.url()).hash;
+    errors.push(`${route} at ${page.viewportSize().width}px: ${error.message}`);
+  });
   const gallery = page.locator('.gallery');
   const language = page.locator('.topbar .language-picker');
   const toggle = language.getByRole('combobox');
@@ -106,6 +109,20 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('.gallery .limi-button[aria-busy="true"]').first().waitFor({ state: 'detached' });
   }
+
+  // The changing timer stays outside the accessible name but inside the click target.
+  const thinking = preview('Thinking');
+  const disclosure = thinking.getByRole('button', { name: 'Thinking', exact: true });
+  await disclosure.scrollIntoViewIfNeeded();
+  assert.equal(await disclosure.getAttribute('aria-expanded'), 'true');
+  assert.ok(await thinking.getByRole('timer').evaluate(timer => {
+    const { x, y, width, height } = timer.getBoundingClientRect();
+    return document.elementFromPoint(x + width / 2, y + height / 2) === timer.parentElement.querySelector('button');
+  }));
+  await disclosure.click();
+  assert.equal(await disclosure.getAttribute('aria-expanded'), 'false');
+  await disclosure.press('Space');
+  assert.equal(await disclosure.getAttribute('aria-expanded'), 'true');
 
   const select = preview('Select').getByRole('combobox', { name: 'Model type' });
   await select.click();

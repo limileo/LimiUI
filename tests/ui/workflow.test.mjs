@@ -134,7 +134,7 @@ test('记忆行默认只有编辑入口，确认删除在展开前不可聚焦�
       compact,
     });
     assert.match(html, /limi-memory-row squircle" data-open="false"/);
-    assert.match(html, /aria-label="编辑用中文回答"[^>]*aria-keyshortcuts="ArrowLeft Delete"/);
+    assert.match(html, /aria-label="编辑用中文回答 长期记忆 · 用户设置"[^>]*aria-keyshortcuts="ArrowLeft Delete"/);
     assert.match(html, /长期记忆 · 用户设置/);
     assert.match(
       html,

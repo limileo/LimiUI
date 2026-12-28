@@ -27,7 +27,7 @@ test('思考中只在运行时显示动态标记，无摘要时不生成多余�
 
 test('思考计时从 0.0 秒开始，读数变化不改变按钮名称或进入状态播报', () => {
   const html = render(h(Thinking, null, '摘要'));
-  assert.match(html, /aria-label="思考中"/);
+  assert.match(html, /<button[^>]*aria-label="思考中"[^>]*><\/button>.*role="timer"/);
   assert.match(html, /role="status"[^>]*>思考中<\/span>.*role="timer" aria-live="off" aria-label="0\.0 秒".*limi-ai-chevron/);
   checkReadout(html, '0.0');
   assert.doesNotMatch(html, /data-from=/);

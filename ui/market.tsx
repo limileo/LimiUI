@@ -129,7 +129,7 @@ function Home({ onSearch }: { onSearch: (query: string) => void }) {
         <p>{siteText("一个悬浮助手，", "One assistant, ")}{artCount} {siteText("种小场面。", " scenes.")}<br />{siteText("用一次眨眼，接住用户扑空的瞬间。", "A friendly face for every empty state.")}</p>
         <Link to="illustrations" label={siteText("浏览插画库", "Browse illustrations")} />
       </div>
-      <button type="button" className="mood-stage squircle" onClick={() => changeMood((mood + 1) % moods.length)} aria-label={siteText("换一个助手场景", "Change scene")}>
+      <button type="button" className="mood-stage squircle" onClick={() => changeMood((mood + 1) % moods.length)} aria-label={[siteText("换一个助手场景", "Change scene"), item.title, item.detail].join(' ')}>
         <Illustration key={item.name} name={item.name} size={210} />
         <strong aria-live="polite">{item.title}</strong><small>{item.detail}</small><Icon name="reset" />
       </button>

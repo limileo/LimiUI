@@ -119,6 +119,8 @@ function Header({ dark, onToggleTheme, active, store, query, onSearch }: HeaderP
   const [menu, setMenu] = useState(false);
   const links = [['components', siteText("组件", "Components")],['blocks',siteText("组合模块", "Blocks")],['tokens',siteText("设计规范", "Design")],['guide',siteText("文档", "Docs")],['templates',siteText("模板", "Templates")],['plans',siteText("版本与授权", "Licensing")]];
   const items = links.map(([id,title]) => <a key={id} className="squircle" href={'#'+id} aria-current={active === id ? 'page' : undefined} onClick={() => setMenu(false)}>{title}</a>);
+  const shortcut = navigator.platform.includes('Mac') ? '⌘ K' : 'Ctrl K';
+  const searchLabel = siteText("搜索组件、任务…", "Search components…");
   const themeLabel = dark ? siteText("切换至浅色", "Switch to light mode") : siteText("切换至深色", "Switch to dark mode");
   useEffect(() => {
     function shortcut(e: KeyboardEvent) {
@@ -138,10 +140,10 @@ function Header({ dark, onToggleTheme, active, store, query, onSearch }: HeaderP
       </a>
       {!store && <span className="version squircle">v{version}</span>}
       <nav className="store-nav" aria-label={siteText("主导航", "Main navigation")}>{items}</nav>
-      <button className="lookup squircle" aria-label={siteText("搜索组件", "Search components")} aria-haspopup="dialog" onClick={() => onSearch('')}>
+      <button className="lookup squircle" aria-label={searchLabel + ' ' + shortcut} aria-haspopup="dialog" onClick={() => onSearch('')}>
         <Icon name="search" size={17} animated />
-        <span>{siteText("搜索组件、任务…", "Search components…")}</span>
-        <kbd aria-hidden>{navigator.platform.includes('Mac') ? '⌘ K' : 'Ctrl K'}</kbd>
+        <span>{searchLabel}</span>{' '}
+        <kbd>{shortcut}</kbd>
       </button>
       <LanguagePicker />
       <button className="theme icon-btn squircle" aria-label={themeLabel} title={themeLabel} onClick={onToggleTheme}>

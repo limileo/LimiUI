@@ -59,11 +59,12 @@ export function BuildDay(props: SiteProps) {
             options={[siteText("全部", "All"),siteText("主题演讲", "Keynote"),siteText("动手实践", "Workshop")].map(label=>({label,value:label}))}/></div>
         <div className="ls-talks">{talks.filter(t=>filter===siteText("全部", "All")||t.type===filter).map(t=>{
           const added = selected.includes(t.time);
+          const action = added ? siteText("已加入", "Added") : siteText("加入日程", "Add session");
           return <article key={t.time}><time>{t.time}<small> — {t.end}</small></time>
             <div><small>{t.type}　/　{t.speaker}</small><h3>{t.name}</h3><p>{t.abstract}</p></div>
-            <Button variant={added?'soft':'secondary'} aria-label={(added?siteText("移除", "Remove"):siteText("加入", "Add"))+t.name} aria-pressed={added}
+            <Button variant={added?'soft':'secondary'} aria-label={action + ' ' + t.name} aria-pressed={added}
               onClick={()=>set(added?selected.filter(s=>s!==t.time):[...selected,t.time])}>
-              <Icon name={added?'check':'plus'} animated size={16}/><span>{added?siteText("已加入", "Added"):siteText("加入日程", "Add session")}</span>
+              <Icon name={added?'check':'plus'} animated size={16}/><span>{action}</span>
             </Button>
           </article>;
         })}</div>
@@ -82,7 +83,7 @@ export function BuildDay(props: SiteProps) {
         <Title kicker="My schedule">{siteText("我的日程", "My schedule")}</Title>
         <div>{picked.length ? <>
           {picked.map(t => <div className="ls-between" key={t.time}><time>{t.time}</time><strong>{t.name}</strong>
-            <button type="button" aria-label={siteText("取消", "Cancel")+t.name} className="ls-icon squircle" onClick={()=>set(selected.filter(s=>s!==t.time))}><Icon name="close" animated/></button>
+            <button type="button" aria-label={siteText("取消", "Cancel") + ' ' + t.name} className="ls-icon squircle" onClick={()=>set(selected.filter(s=>s!==t.time))}><Icon name="close" animated/></button>
           </div>)}
           <Button size="lg" onClick={()=>download('Limi-Build-01.ics',calendar(selected),'text/calendar')}><Icon name="calendar" size={16}/>{siteText("导出日历 ·", "Export calendar ·")} {picked.length} {siteText("场", "sessions")}</Button>
         </> : <Button variant="secondary" onClick={plan}>{siteText("选择感兴趣的场次", "Choose sessions")}<Icon name="arrow" size={16}/></Button>}</div>
