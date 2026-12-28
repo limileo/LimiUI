@@ -23,8 +23,8 @@ await build({
   external: ['react'], bundle: true, format: 'esm', jsx: 'automatic',
   define: {
     ...brandDefines,
-    UI_ARCHIVE: JSON.stringify(archive), UI_DOWNLOAD: JSON.stringify('/downloads/' + archive),
-    UI_LICENSE: '"/LICENSE.txt"', UI_NOTICES: '"/THIRD_PARTY_NOTICES.md"',
+    UI_ARCHIVE: JSON.stringify(archive), UI_DOWNLOAD: '"data:application/gzip;base64,AA=="',
+    UI_LICENSE: '"data:text/plain,LICENSE"', UI_NOTICES: '"data:text/plain,NOTICES"',
     UI_AVATAR_PHOTO: '""',
   },
   alias: {
@@ -80,7 +80,7 @@ test('首页使用目录中的统计数据，六个键帽和两行交互预览�
   }
 });
 
-test('官网页脚目录包含有效名称、实时统计、安装命令和下载入口', () => {
+test('离线版页脚保留目录、实时统计和本地安装入口', () => {
   assert.match(home, /<\/main>\s*<footer class="store-foot"/);
   const footer = home.match(/<footer class="store-foot"[^>]*>(.*?)<\/footer>/s)?.[1];
   assert.ok(footer);

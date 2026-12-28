@@ -18,12 +18,13 @@ const server = createApp({ dir, staticBase: base });
 const errors = [];
 const violations = [];
 const requests = [];
-const routes = ['', 'components', 'blocks', 'guide', 'tokens', 'motion', 'templates', 'icons', 'illustrations',
+const routes = ['', 'components', 'blocks', 'guide', 'tokens', 'motion', 'templates', 'plans', 'icons', 'illustrations',
   ...destinations.map(([id]) => id).filter(id => id.startsWith('templates/'))];
 try {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const url = 'http://127.0.0.1:' + server.address().port + base + '/';
+  const githubUrl = 'https://github.com/limileo/LimiUI';
   const githubApi = 'https://api.github.com/repos/limileo/LimiUI';
   let starCount = 99;
   async function open(page, path, lang = 'en') {
@@ -50,7 +51,7 @@ try {
     const link = header.getByRole('link', { name: /GitHub/ });
     assert.ok(await link.isVisible());
     assert.equal(await header.locator('a[download]').count(), 0);
-    assert.equal(await link.getAttribute('href'), 'https://github.com/limileo/LimiUI');
+    assert.equal(await link.getAttribute('href'), githubUrl);
     assert.equal(await link.getAttribute('target'), '_blank');
     assert.match(await link.getAttribute('rel'), /\bnoopener\b/);
     assert.match(await link.getAttribute('aria-label'), lang === 'zh' ? /新标签页/ : /new tab/);
@@ -61,7 +62,7 @@ try {
     await group.waitFor({ state: 'visible' });
     const links = group.getByRole('link');
     assert.equal(await links.count(), 2);
-    const urls = ['https://github.com/limileo/LimiUI', 'https://x.com/limi_lab'];
+    const urls = [githubUrl, 'https://x.com/limi_lab'];
     for (const [index, href] of urls.entries()) {
       const link = links.nth(index);
       assert.equal(await link.getAttribute('href'), href);
@@ -99,12 +100,31 @@ try {
       if (['components', 'blocks', 'guide', 'tokens', 'motion', 'icons', 'illustrations'].includes(path)) {
         await checkDocsHeader(page, lang);
       }
+      assert.equal(await page.locator('a[download$=".tgz"]').count(), 0, path);
+      if (path === 'guide') {
+        assert.equal(await page.locator('.document pre').first().textContent(), 'npm install limiui');
+        assert.doesNotMatch(await page.locator('body').innerText(), /npm install \.\/limiui-/);
+      }
+      if (!path || path === 'plans') {
+        const actions = page.locator(path ? '.kit-grid .market-actions' : '.store-end .market-actions');
+        const github = actions.getByRole('link', { name: /GitHub/ });
+        assert.ok(await github.isVisible());
+        assert.equal(await github.getAttribute('href'), githubUrl);
+        assert.equal(await github.getAttribute('target'), '_blank');
+        assert.match(await github.getAttribute('rel'), /\bnoopener\b/);
+        const docs = actions.getByRole('link', { name: lang === 'zh' ? '查看文档' : 'Read docs' });
+        assert.equal((await github.boundingBox()).height, (await docs.boundingBox()).height);
+        assert.equal(await page.locator('.foot-install code').textContent(), 'npm install limiui');
+        assert.equal(await page.locator('.store-foot a[download], .store .kit-grid a[download]').count(), 0);
+        for (const file of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
+          assert.equal(await page.locator('a[href="' + githubUrl + '/blob/main/' + file + '"]').count(), path ? 2 : 1);
+        }
+      }
       if (!path) {
         const header = page.locator('.store-header');
         const links = header.locator(':scope > .project-links');
         await checkProjectLinks(links, lang);
         assert.equal(await header.locator('a[download]').count(), 0);
-        assert.ok(await page.locator('.store-foot .foot-install a[download]').isVisible());
         assert.equal(await links.getByRole('link').first().textContent(), expected);
         assert.equal(await links.locator('.project-stars').count(), expected ? 1 : 0);
         await checkProjectLinks(page.locator('.store-foot .project-links'), lang);
@@ -182,6 +202,18 @@ try {
   await touch.getByRole('option', { name: '简体中文' }).tap();
   await touch.locator('html[lang="zh-CN"] .gallery').waitFor();
   await checkDocsHeader(touch, 'zh', true);
+
+  await touch.setViewportSize({ width: 320, height: 720 });
+  for (const lang of ['en', 'zh']) {
+    await open(touch, 'plans', lang);
+    const buttons = touch.locator('.kit-grid .market-actions a');
+    const [github, docs] = await buttons.evaluateAll(items => items.map(item => item.getBoundingClientRect().toJSON()));
+    assert.equal(github.y, docs.y, lang + ' licensing actions wrap at 320px');
+    assert.ok(github.right < docs.left && docs.right <= 320);
+    await buttons.last().tap();
+    await touch.locator('.document pre').first().waitFor();
+    assert.equal(await touch.locator('.document pre').first().textContent(), 'npm install limiui');
+  }
 
   assert.deepEqual(errors, []);
   assert.equal(violations.length, 0, 'See axe findings above');

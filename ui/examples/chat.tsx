@@ -36,12 +36,12 @@ function scenario(question: string, localize: ReturnType<typeof useLimiLocale>['
   if (/安装|接入|install|setup/i.test(question)) return {
     topic: localize("安装指南", "Installation"), tool: 'search_docs',
     source: { id: 'install', title: localize("LimiUI · 快速接入", "LimiUI · Quick start"), description: localize("组件包支持 React 18.2 和 19，包含类型声明和独立样式。", "The package supports React 18.2 and 19 and includes types and styles.") },
-    answers: [localize("在右上角下载组件包，用 npm install 安装本地压缩包。再引入 limiui/styles.css，就可以使用组件了。", "Download the package at the top right, install the archive with npm install and import limiui/styles.css."),
-      localize("把组件压缩包放到项目目录，运行 npm install 加上本地文件名，然后从 limiui 导入组件。", "Save the archive in your project. Run npm install with its path, then import components from limiui.")],
+    answers: [localize("在项目根目录运行 npm install limiui，然后在应用入口引入 limiui/styles.css，就可以从 limiui 导入组件了。", "Run npm install limiui in your project root. Import limiui/styles.css in the app entry and import components from limiui."),
+      localize("运行 npm install limiui，在应用入口引入 limiui/styles.css。试试用 import { Button } from 'limiui' 添加第一个按钮。", "Run npm install limiui and load limiui/styles.css in your app entry. Try import { Button } from 'limiui' for your first button.")],
   };
   return {
     topic: localize("组件库指南", "Library guide"), tool: 'search_docs',
-    source: { id: 'guide', title: localize("LimiUI · 快速接入", "LimiUI · Quick start"), description: localize("下载组件包，安装后导入 limiui/styles.css 和所需组件。", "Install the download, then import limiui/styles.css and the components you need.") },
+    source: { id: 'guide', title: localize("LimiUI · 快速接入", "LimiUI · Quick start"), description: localize("通过 npm 安装 LimiUI，导入 limiui/styles.css 和所需组件。", "Install LimiUI with npm and import limiui/styles.css and the components you need.") },
     answers: [localize("这是本地示例，只提供预设回答。可以试试输入框描边、动效或访谈记录，也可以在「快速接入」查看安装方式。", "This local demo has preset replies. Ask about input borders, motion or interviews, or see Quick start for installation."),
       localize("选择「整理访谈记录」体验工具授权，选择描边或动效问题查看设计规范。也可以试试问「如何安装组件」。", "Choose “Summarize interviews” to try tool approval. Ask about borders, motion or installation to explore the docs.")],
   };

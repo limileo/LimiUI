@@ -262,7 +262,6 @@ export function Changes() {
     </article>
     <article className="document lab squircle"><h2>{siteText("v0.9.16　应用模板工作区", "v0.9.16 · Workspaces")}</h2>
       <p>{siteText("对话助手支持多会话、提示词和文稿编辑。资料研究工作台增加报告库、访谈图表、来源筛选和研究笔记。", "The chat template supports multiple conversations, prompts and drafts, with an expanded research desk.")}</p>
-      <Code language="Shell" text="npm install ./limiui-0.9.16.tgz" />
       <a className="market-text" href="#templates">{siteText("打开应用模板", "Open templates")} <Icon name="arrow" /></a>
     </article>
     <article className="document lab squircle"><h2>{siteText("v0.9.15　对话滚动区", "v0.9.15 · Chat scroll area")}</h2>

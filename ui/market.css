@@ -124,6 +124,7 @@
   .topbar .lookup { padding-inline: 8px 4px; gap: 6px; }
 }
 @media (max-width: 420px) {
+  .kit-grid .market-actions .limi-button { padding-inline: var(--limi-space-3); }
   .topbar .language-toggle { padding-inline: 5px; gap: 3px; }
   .topbar { gap: 3px; }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { buttonClassName } from '@/components/ui';
+import { Icon } from '@/components/ui/icons';
 import { siteLocale, siteText } from './language';
 
 const repo = 'limileo/LimiUI';
@@ -68,21 +69,39 @@ const projects = {
   },
 };
 
-export function ProjectLink({ name, variant, stars }: {
+export function ProjectLink({ name, variant, stars, size = 'md' }: {
   name: keyof typeof projects;
   variant: 'primary' | 'secondary' | 'ghost';
   stars?: number | null;
+  size?: 'md' | 'lg';
 }) {
-  const { href, label, title, size, path } = projects[name];
+  const { href, label, title, size: iconSize, path } = projects[name];
   const count = name === 'github' ? stars?.toLocaleString(siteLocale) : undefined;
   const description = count ? title + ' · ' + count + siteText(' 个 Star', ' stars') : title;
-  return <a className={buttonClassName({ variant, size: 'md' })} href={href} target="_blank" rel="noopener noreferrer"
+  return <a className={buttonClassName({ variant, size })} href={href} target="_blank" rel="noopener noreferrer"
     title={description} aria-label={description + siteText('（在新标签页打开）', ' (opens in a new tab)')}>
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg width={iconSize} height={iconSize} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d={path} />
     </svg>
     {count ? <span className="project-stars">{count}</span> : variant !== 'ghost' && <span>{label}</span>}
   </a>;
+}
+
+declare const UI_LICENSE: string;
+declare const UI_NOTICES: string;
+
+export function LicenseLinks({ icons = false }: { icons?: boolean }) {
+  const files = [
+    { path: 'LICENSE', offline: UI_LICENSE, filename: 'LICENSE.txt', label: siteText('MIT 许可', 'MIT license') },
+    { path: 'THIRD_PARTY_NOTICES.md', offline: UI_NOTICES, filename: 'THIRD_PARTY_NOTICES.md', label: siteText('第三方声明', 'Notices') },
+  ];
+  return <>{files.map(file => (
+    <a key={file.path} className={icons ? 'market-text' : undefined}
+      href={file.offline || github + '/blob/main/' + file.path}
+      {...(file.offline ? { download: file.filename } : { target: '_blank', rel: 'noopener noreferrer' })}>
+      {file.label}{icons && <Icon name={file.offline ? 'download' : 'arrow'} />}
+    </a>
+  ))}</>;
 }
 
 export function ProjectLinks({ compact = false, stars }: { compact?: boolean; stars?: number | null }) {

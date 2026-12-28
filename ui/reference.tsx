@@ -311,11 +311,11 @@ export function Start() {
   return <Button size="hero">${siteText('立即开始', 'Get started')}</Button>;
 }`} />
       </Section>
-      <Section title={siteText('从压缩包安装', 'Install from an archive')}>
+      {UI_ARCHIVE && <Section title={siteText('从压缩包安装', 'Install from an archive')}>
         <p>{siteText('如果使用下载的组件包，将它放在项目根目录，改用以下命令安装。样式和组件的引入方式相同。', 'To install from a download instead, place the archive in your project root and run the command below. Use the same style and component imports.')}</p>
         <Download />
         <Code language="Shell" text={`npm install ./${UI_ARCHIVE}`} />
-      </Section>
+      </Section>}
       <Section title={siteText('从空目录启动示例', 'Start a sample project')}>
         <p>{siteText('在 LimiUI 源码根目录使用 Node.js 22 和 npm。以下命令生成独立的发布计划页面。已有构建产物时可跳过前两行。', 'Use Node.js 22 and npm in the LimiUI source root. Generate a standalone release planner. Skip the first two lines if you already built the package.')}</p>
         <SegmentedControl label={siteText('示例框架', 'Example framework')} value={framework} onChange={setFramework}

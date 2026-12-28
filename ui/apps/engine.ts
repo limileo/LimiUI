@@ -47,7 +47,7 @@ export function answer({ question, mode, docs, style, revision }: RequestData, l
       if (lines.length) return '## ' + (question.startsWith(localize("总结", "Summarize")) ? localize("本周进展", "Weekly update") : localize("行动清单", "Checklist")) + '\n\n' +
         lines.map((s, i) => (style === 'brief' ? '- ' : (i+1) + '. ') + s).join('\n');
     }
-    if (/安装|接入|下载|install|download/i.test(question)) return localize("下载 LimiUI 组件包，在 React 项目中安装本地压缩包，然后引入 limiui/styles.css。组合模块还需要引入 limiui/blocks.css。", "Install the downloaded LimiUI archive in your React project. Import limiui/styles.css and add limiui/blocks.css for blocks.");
+    if (/安装|接入|下载|install|download/i.test(question)) return localize("在 React 项目根目录运行 npm install limiui，然后在应用入口引入 limiui/styles.css。使用组合模块时再引入 limiui/blocks.css。", "Run npm install limiui in your React project root. Import limiui/styles.css in the app entry and add limiui/blocks.css for blocks.");
     if (/笑|有趣|段子|冷知识|joke/i.test(question)) return revision % 2
       ? localize("产品经理说要一个没有边界的设计。于是我把所有边框都删了。", "The product manager asked for a design without boundaries. I removed every border.")
       : localize("为什么设计师很少迷路？因为他走两步就会对齐。", "Why do designers rarely get lost? They always snap to the grid.");

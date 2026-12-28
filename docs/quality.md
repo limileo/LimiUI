@@ -19,7 +19,7 @@ npm run release:check
 | `npm run test:locales -- webkit` | 可将引擎替换为 chromium 或 firefox。验证 89 个预览、中英文切换、下拉与日历焦点、弹窗、用户输入、按钮加载和 320 至 1680px 的七个宽度 |
 | `npm run test:docs` | Chromium 检查 89 个详情页的 480 行 API、属性顺序、空值、英文残留中文与横向溢出。英文 320px，中文 390px。断网读取示例源码，验证双语接入指南在 320px 下的框架切换及命令显示 |
 | `npm run test:starters` | Chromium 打开 12 个独立模板，沿用同一浏览器存储往返切换语言。另验证对话、访谈、写作的用户编辑保留 |
-| `npm run test:accessibility` | Chromium 使用 axe-core 检查 21 个页面的中英文和深浅主题组合，另查移动组件页。包含触控移除附件、语言按钮悬停反向、减少动态效果、代码加载重试和 SVG 下载 |
+| `npm run test:accessibility` | Chromium 使用 axe-core 检查 22 个页面的中英文和深浅主题组合，另查移动组件页。包含 GitHub 与 npm 入口、触控移除附件、语言按钮悬停反向、减少动态效果、代码加载重试和 SVG 下载 |
 | `npm run release:check` | 核对版本、清单、资源路径、示例源码、插画和下载校验值。追加 `-- --archive` 可生成独立源码包 |
 
 ## 体积基线 · Bundle sizes

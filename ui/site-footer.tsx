@@ -1,6 +1,6 @@
 import { siteText, tagline } from './language';
 import { LanguagePicker } from './language-picker';
-import { ProjectLinks } from './project-links';
+import { LicenseLinks, ProjectLinks } from './project-links';
 import { useId, useState } from 'react';
 import { SegmentedControl, buttonClassName } from '@/components/ui';
 import { BrandLogo } from './apps/mark';
@@ -12,8 +12,6 @@ import { Icon, useCopyText } from './shared';
 
 declare const UI_ARCHIVE: string;
 declare const UI_DOWNLOAD: string;
-declare const UI_LICENSE: string;
-declare const UI_NOTICES: string;
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type ThemeProps = { theme: ThemeMode; onThemeChange: (value: ThemeMode) => void };
@@ -63,8 +61,7 @@ function FooterColumn({ column }: { column: typeof columns[number] }) {
 }
 
 function InstallCommand() {
-  const online = typeof document !== 'undefined' && document.documentElement.hasAttribute('data-site');
-  const command = online ? `npm install ${packageName}` : `npm install ./${UI_ARCHIVE}`;
+  const command = UI_ARCHIVE ? `npm install ./${UI_ARCHIVE}` : `npm install ${packageName}`;
   const { status, ref, copy } = useCopyText(command);
   return <div className="foot-install">
     <div className="foot-command squircle">
@@ -74,10 +71,10 @@ function InstallCommand() {
       </button>
       <span role="status">{status}</span>
     </div>
-    <a className={buttonClassName({ variant: 'secondary' })} href={UI_DOWNLOAD} download={UI_ARCHIVE}
+    {UI_ARCHIVE && <a className={buttonClassName({ variant: 'secondary' })} href={UI_DOWNLOAD} download={UI_ARCHIVE}
       aria-label={siteText("下载 LimiUI 组件包", "Download LimiUI")} title={siteText("下载组件包", "Download")}>
       <Icon name="download" size={17} animated />
-    </a>
+    </a>}
   </div>;
 }
 
@@ -127,8 +124,7 @@ export function SiteFooter({ theme, onThemeChange }: ThemeProps) {
       <div className="foot-legal">
         <span>© 2026 {displayName}</span>
         <a href="#plans">{siteText("版本与授权", "Licensing")}</a>
-        <a href={UI_LICENSE} download="LICENSE.txt">{siteText("MIT 许可", "MIT license")}</a>
-        <a href={UI_NOTICES} download="THIRD_PARTY_NOTICES.md">{siteText("第三方声明", "Notices")}</a>
+        <LicenseLinks />
       </div>
     </div>
   </footer>;

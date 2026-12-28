@@ -208,7 +208,7 @@ const guide = [
   '# LimiUI ' + version, '', '> ' + displayName + ' — ' + destinations[0][2] + '。', '',
   '- [组件索引与独立示例](/catalog.json)', '- [设计变量](/tokens.json)', '- [使用说明](/README.md)', '- [设计和交互规则](/STYLE.md)',
   '- [MIT 许可](/LICENSE.txt)', '- [第三方声明](/THIRD_PARTY_NOTICES.md)',
-  '- [动效](/MOTION.md)', '- [插画](/ILLUSTRATIONS.md)', '- [离线安装包](/downloads/' + pkg.filename + ')', '',
+  '- [动效](/MOTION.md)', '- [插画](/ILLUSTRATIONS.md)', '- [npm](https://www.npmjs.com/package/' + name + ') · `npm install ' + name + '`', '',
   ...routes.map(([id,title,desc]) => '- [' + title + '](' + pathFor(id, entries) + ') ' + desc),
 ];
 await writeFile(site + '/llms.txt', guide.join('\n').replaceAll('](/', '](' + publicPath('/')) + '\n');
@@ -229,12 +229,13 @@ async function buildClient(online) {
       UI_ART_ARCHIVE: JSON.stringify(artArchive), UI_ART_DOWNLOAD: JSON.stringify(await link(artArchive)),
       UI_SOURCE_BASE: JSON.stringify(online ? publicPath('/assets/examples/') : ''),
       UI_SOURCES: JSON.stringify(online ? playgroundSources : sources),
-      UI_ARCHIVE: JSON.stringify(pkg.filename), UI_DOWNLOAD: JSON.stringify(await link(pkg.filename)),
+      // Only the standalone HTML embeds an installable package and downloadable notices.
+      UI_ARCHIVE: JSON.stringify(online ? '' : pkg.filename), UI_DOWNLOAD: JSON.stringify(online ? '' : await link(pkg.filename)),
       UI_SITES_NAME: JSON.stringify(kits.sites), UI_SITES: JSON.stringify(await link(kits.sites)),
       UI_WORKFLOW_NAME: JSON.stringify(kits.workflow), UI_WORKFLOW: JSON.stringify(await link(kits.workflow)),
       UI_DASHBOARD_NAME: JSON.stringify(kits.dashboard), UI_DASHBOARD: JSON.stringify(await link(kits.dashboard)),
-      UI_LICENSE: JSON.stringify(online ? publicPath('/LICENSE.txt') : 'data:text/plain;charset=utf-8,' + encodeURIComponent(await read('LICENSE'))),
-      UI_NOTICES: JSON.stringify(online ? publicPath('/THIRD_PARTY_NOTICES.md') : 'data:text/plain;charset=utf-8,' + encodeURIComponent(await read('THIRD_PARTY_NOTICES.md'))),
+      UI_LICENSE: JSON.stringify(online ? '' : 'data:text/plain;charset=utf-8,' + encodeURIComponent(await read('LICENSE'))),
+      UI_NOTICES: JSON.stringify(online ? '' : 'data:text/plain;charset=utf-8,' + encodeURIComponent(await read('THIRD_PARTY_NOTICES.md'))),
       UI_INTERVIEWS_NAME: JSON.stringify(kits.research), UI_INTERVIEWS: JSON.stringify(await link(kits.research)),
       UI_STARTER_NAME: JSON.stringify(kits.chat), UI_STARTER: JSON.stringify(await link(kits.chat)),
     },

@@ -10,7 +10,8 @@ import { Dashboard } from './apps/dashboard/dashboard';
 import { isPage, type PageId } from './apps/dashboard/data';
 import { InterviewDesk } from './apps/interviews';
 import { Illustration, SegmentedControl, buttonClassName, type IllustrationName } from '@/components/ui';
-import { Download, Icon } from './shared';
+import { Icon } from './shared';
+import { LicenseLinks, ProjectLink } from './project-links';
 import { entries } from './catalog';
 import { blockCatalog } from './products';
 import { artCount } from './illustrations';
@@ -26,8 +27,6 @@ import Trend from './blocks/trend';
 
 declare const UI_SITES: string;
 declare const UI_SITES_NAME: string;
-declare const UI_LICENSE: string;
-declare const UI_NOTICES: string;
 declare const UI_INTERVIEWS: string;
 declare const UI_INTERVIEWS_NAME: string;
 declare const UI_STARTER: string;
@@ -41,6 +40,13 @@ function Link({ to, label, primary = false }: { to: string; label: string; prima
   return <a className={buttonClassName({ variant: primary ? 'primary' : 'secondary', size: 'lg' })} href={'#' + to}>
     {label}<Icon name="arrow" size={16} />
   </a>;
+}
+
+function LibraryActions() {
+  return <div className="market-actions">
+    <ProjectLink name="github" variant="primary" size="lg" />
+    <Link to="guide" label={siteText("查看文档", "Read docs")} />
+  </div>;
 }
 
 const picks = [
@@ -136,7 +142,7 @@ function Home({ onSearch }: { onSearch: (query: string) => void }) {
     </section>
     <section className="store-end"><h2>{siteText("把 LimiUI 用到你的项目里。", "Build with LimiUI")}</h2>
       <p>{siteText("支持 React 18 和 19，提供 TypeScript 类型声明与深浅两套主题。", "React 18 and 19, TypeScript declarations, light and dark themes.")}</p>
-      <div className="market-actions"><Download/><Link to="guide" label={siteText("查看接入文档", "Read the docs")} /></div>
+      <LibraryActions />
     </section>
   </>;
 }
@@ -253,7 +259,7 @@ function Plans() {
       <article className="kit-info squircle"><div className="kit-copy">
         <small>Core</small><h2>{siteText("LimiUI 组件库", "LimiUI library")}</h2>
         <p>{siteText("组件、组合模块、设计变量、动效规范、插画、四套产品与活动网页、三套 AI 工作流、三套数据看板与聊天起步项目。使用和分发时请保留随包提供的许可及相关声明。", "Components, blocks, tokens, motion guidelines, illustrations, four sites, three workflows and three dashboards.")}</p>
-        <div className="market-actions"><Download /><Link to="guide" label={siteText("查看文档", "Read docs")} /></div>
+        <LibraryActions />
       </div></article>
       <article className="kit-info squircle"><div className="kit-copy">
         <small>Interview Desk</small><h2>{siteText("资料研究工作台", "Research workspace")}</h2><p>{siteText("使用 8 份模拟访谈，体验单次授权、流式分析、原文核对和报告导出。模板页提供完整源码和运行说明。", "Try access approval, live analysis, source checking and export with eight sample interviews.")}</p>
@@ -262,13 +268,12 @@ function Plans() {
     </div>
     <section className="store-note"><strong>{siteText("独立工程里有什么？", "What’s included?")}</strong>
       <div className="kit-specs">
-        <div><h3>{siteText("运行环境", "Environment")}</h3><p>{siteText("Node.js 22，React 19，TypeScript。附预构建页面和本地组件包，可直接启动。", "Node.js 22, React 19 and TypeScript. Includes prebuilt pages and a local package.")}</p></div>
+        <div><h3>{siteText("运行环境", "Environment")}</h3><p>{siteText("示例工程使用 Node.js 22、React 19 和 TypeScript，附带可直接预览的页面。", "The examples use Node.js 22, React 19 and TypeScript and include prebuilt pages for preview.")}</p></div>
         <div><h3>{siteText("业务接入", "Integration")}</h3><p>{siteText("包含 TSX、样式、演示数据、服务适配器和本地测试。替换模型与存储时可沿用事件格式。", "Source, styles, sample data, service adapters and tests. Keep the event format when connecting your model or storage.")}</p></div>
         <div><h3>{siteText("使用范围", "License")}</h3><p>{siteText("再分发时请保留随包提供的版权与许可声明。第三方依赖和数据的来源见 THIRD_PARTY_NOTICES.md。", "Keep the included copyright and license notices. See THIRD_PARTY_NOTICES.md for dependencies and data sources.")}</p></div>
       </div>
       <div className="market-actions">
-        <a className="market-text" href={UI_LICENSE} download="LICENSE.txt">{siteText("MIT 许可", "MIT license")} <Icon name="download" /></a>
-        <a className="market-text" href={UI_NOTICES} download="THIRD_PARTY_NOTICES.md">{siteText("第三方声明", "Notices")} <Icon name="download" /></a>
+        <LicenseLinks icons />
         <a className="market-text" href="#changelog">{siteText("版本记录", "Releases")} <Icon name="arrow" /></a>
         <a className="market-text" href="#templates">{siteText("查看模板", "Templates")} <Icon name="arrow" /></a></div>
     </section>
