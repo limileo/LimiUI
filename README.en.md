@@ -10,7 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><strong>v1.0.0</strong></a> &nbsp;·&nbsp; React 18.2–19 &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; <a href="LICENSE">MIT</a>
+  <a href="CHANGELOG.md"><img alt="LimiUI v1.0.0 · Changelog" src="https://img.shields.io/badge/LimiUI-v1.0.0-18181b"></a>
+  <a href="ui/package.json"><img alt="React 18.2–19" src="https://img.shields.io/badge/React-18.2%E2%80%9319-087EA4?logo=react&amp;logoColor=61DAFB"></a>
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-469527"></a>
+  <a href="https://ui.limi.art/?lang=en"><img alt="Documentation · ui.limi.art" src="https://img.shields.io/badge/docs-ui.limi.art-7050d4"></a>
+  <a href="https://x.com/limi_lab"><img alt="X @limi_lab" src="https://img.shields.io/badge/X-limi__lab-121212?logo=x&amp;logoColor=white"></a>
 </p>
 
 LimiUI includes **89 components**, **10 importable blocks**, **4 source examples**, and **12 application templates**. Start with a date picker or adapt a complete chat workspace, analytics dashboard or product site.

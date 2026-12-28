@@ -10,7 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><strong>v1.0.0</strong></a> &nbsp;·&nbsp; React 18.2–19 &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; <a href="LICENSE">MIT</a>
+  <a href="CHANGELOG.md"><img alt="LimiUI v1.0.0 · 更新记录" src="https://img.shields.io/badge/LimiUI-v1.0.0-18181b"></a>
+  <a href="ui/package.json"><img alt="React 18.2–19" src="https://img.shields.io/badge/React-18.2%E2%80%9319-087EA4?logo=react&amp;logoColor=61DAFB"></a>
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-469527"></a>
+  <a href="https://ui.limi.art/?lang=zh"><img alt="官网文档 · ui.limi.art" src="https://img.shields.io/badge/docs-ui.limi.art-7050d4"></a>
+  <a href="https://x.com/limi_lab"><img alt="X @limi_lab" src="https://img.shields.io/badge/X-limi__lab-121212?logo=x&amp;logoColor=white"></a>
 </p>
 
 LimiUI 提供 **89 个组件**、**10 个可导入模块**、**4 个源码示例**和 **12 套应用模板**。你可以只引入一个日期选择器，也可以直接改造完整的对话工作台、数据看板或产品主页。
