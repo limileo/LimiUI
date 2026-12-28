@@ -191,9 +191,9 @@ await writeFile(site + '/catalog.json', JSON.stringify({
 }, null, 2));
 for (const file of ['MOTION.md','ILLUSTRATIONS.md','STYLE.md']) await cp('ui/' + file, site + '/' + file);
 for (const file of ['README.md', 'README.en.md']) {
-  // The repository points to the local preview. A served copy stays on its own host and base path.
+  // Package manuals link to the public site. Hosted copies follow their own base path.
   const manual = await read('ui/' + file);
-  await writeFile(site + '/' + file, manual.replaceAll('](http://127.0.0.1:3101/', '](' + publicPath('/')));
+  await writeFile(site + '/' + file, manual.replaceAll('](' + homepage + '/', '](' + publicPath('/')));
 }
 const routes = [
   ...destinations,

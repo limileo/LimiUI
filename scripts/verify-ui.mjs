@@ -1,6 +1,6 @@
 // Simulate a consumer outside the LimiUI repository. Only release artifacts are copied.
 import { execFileSync } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
 import { unzipSync } from 'fflate';
@@ -75,6 +75,10 @@ try {
       assert.ok(path.startsWith(dir + sep));
       await mkdir(resolve(path, '..'),{recursive:true});
       await writeFile(path,data);
+    }
+    if (process.argv.includes('--npm')) {
+      const filename = 'limiui-' + version + '.tgz';
+      await copyFile(join('build/npm', filename), join(dir, filename));
     }
     if (i >= 2) {
       const check = async () => assert.match(await readFile(join(dir,'index.html'),'utf8'),i===2?/模型用量/:i===3?/写作工作台/:/产品主页与着陆页/);

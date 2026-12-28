@@ -44,6 +44,9 @@ try {
     const group = page.getByRole('group', { name: lang === 'en' ? 'Example framework' : '示例框架' });
     const panel = group.locator('..');
     await group.waitFor();
+    const commands = await page.locator('.document pre').allTextContents();
+    assert.ok(commands.some(command => command.trim() === 'npm install limiui'));
+    assert.ok(commands.some(command => command.startsWith('npm install ./limiui-')));
     for (const [framework, name] of [['vite', 'Vite'], ['next', 'Next.js'], ['vite', 'Vite']]) {
       await group.getByRole('button', { name, exact: true }).click();
       const code = panel.locator('pre');

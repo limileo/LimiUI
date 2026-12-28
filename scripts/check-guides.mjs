@@ -60,7 +60,7 @@ function structure(text, path) {
   const samples = [...text.matchAll(/^```tsx\n([\s\S]*?)^```/gm)].map(m => m[1]);
   return {
     headings: [...text.matchAll(/^(#+) /gm)].map(m => m[1]),
-    links: links(text).map(link => link.replace(/\.en\.md$/, '.md')
+    links: links(text).map(link => link.replace(/\.en\.md(?=#|$)/, '.md')
       .replace(/-(?:zh|en)(?=(?:-still)?\.(?:png|webp)$)/, '').replace(/\?lang=(?:en|zh)$/, '')),
     commands: [...text.matchAll(/^```(sh|dotenv)\n([\s\S]*?)^```/gm)].map(m => m[2]),
     // The two README examples have localized labels. Both compile in verify-ui.

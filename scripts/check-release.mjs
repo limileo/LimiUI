@@ -21,6 +21,7 @@ for (const pkg of [root, json('ui/package.json'), json(out + 'package/package.js
 for (const item of [lock, lock.packages[''], manifest]) assert.equal(item.version, version);
 for (const file of ['README.md', 'README.en.md', 'ui/README.md', 'ui/README.en.md']) {
   const text = readFileSync(file, 'utf8');
+  assert.ok(text.includes('npm install limiui\n'), file);
   assert.ok(text.includes('npm install ./limiui-' + version + '.tgz'), file);
   assert.ok(text.includes(homepage), file);
 }
@@ -80,6 +81,7 @@ const site = out + 'site/';
 for (const file of ['README.md', 'README.en.md']) {
   const source = readFileSync('ui/' + file, 'utf8');
   assert.equal(readFileSync(out + 'package/' + file, 'utf8'), source);
+  assert.doesNotMatch(source, /https?:\/\/(?:127\.0\.0\.1|localhost)\b/);
   const served = readFileSync(site + file, 'utf8');
   assert.doesNotMatch(served, /127\.0\.0\.1:3101/);
   for (const [, link] of served.matchAll(/\]\((\/[^)?]+)/g)) {

@@ -4,7 +4,14 @@
 
 ## From 0.20 or 0.21
 
-This version updates documentation, examples and verification. Public component entry points and the Chinese default remain unchanged. Keep the previous archive, application manifest and lockfile. Run `npm ci` and `npm run build` in the new LimiUI source root. Copy the archive to the application root and run these commands there.
+This version updates documentation, examples and verification. Public component entry points and the Chinese default remain unchanged. Keep the previous archive, application manifest and lockfile. Install from npm in your application root.
+
+```sh
+npm install limiui@1.0.0
+npm ls limiui react react-dom
+```
+
+To keep using a local archive, run `npm ci` and `npm run build` in the new LimiUI source root. Copy `build/ui/limiui-1.0.0.tgz` to the application root and run these commands there instead.
 
 ```sh
 npm install ./limiui-1.0.0.tgz

@@ -110,25 +110,12 @@ In Limi Studio, open the global network dashboard, pick a city to locate its nod
 
 ## Quick start
 
-Use Node.js 22 or later and npm. If you already have the source, run the last two commands in the repository root. The demos require no account or model key.
-
-```sh
-git clone https://github.com/limileo/LimiUI.git
-cd LimiUI
-npm ci
-npm run dev
-```
-
-Open the [local docs](http://127.0.0.1:3101/?lang=en). Press ⌘ K or Ctrl K and search for `DatePicker`. Open Code to copy an example with package imports. After building, open `build/ui/index.html` for offline browsing.
-
 ### Add LimiUI to a React app
 
-[LimiUI](https://ui.limi.art/?lang=en) is available as a [package archive](https://ui.limi.art/downloads/limiui-1.0.0.tgz). Save it to your app root. This version is not on the public npm registry.
-
-Alternatively, run `npm run build` in the repository root or use the build from `npm run dev`. Copy `build/ui/limiui-1.0.0.tgz` into your app root. Install from **your app directory**.
+Install [LimiUI from npm](https://www.npmjs.com/package/limiui) in an app running React 18.2 through 19. Import `limiui/styles.css` once in your app entry point.
 
 ```sh
-npm install ./limiui-1.0.0.tgz
+npm install limiui
 ```
 
 In this example, choosing a publish date enables the clear button. Your bundler must support ESM and CSS imports.
@@ -152,6 +139,27 @@ export default function Schedule() {
   );
 }
 ```
+
+### Install from an archive
+
+Visit the [LimiUI website](https://ui.limi.art/?lang=en) to [download the package](https://ui.limi.art/downloads/limiui-1.0.0.tgz) or run `npm run build` in the LimiUI repository and use `build/ui/limiui-1.0.0.tgz`. Copy the archive to your app root and run the following command there.
+
+```sh
+npm install ./limiui-1.0.0.tgz
+```
+
+### Preview the docs locally
+
+Use Node.js 22 or later and npm. If you already have the source, run the last two commands in the repository root. The demos require no account or model key.
+
+```sh
+git clone https://github.com/limileo/LimiUI.git
+cd LimiUI
+npm ci
+npm run dev
+```
+
+Open the [local docs](http://127.0.0.1:3101/?lang=en). Press ⌘ K or Ctrl K and search for `DatePicker`. Open Code to copy an example with package imports. After building, open `build/ui/index.html` for offline browsing.
 
 ### Start a new app
 

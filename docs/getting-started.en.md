@@ -2,7 +2,17 @@
 
 [Home](../README.en.md) · [简体中文](getting-started.md)
 
-## Build the package
+## Install from npm
+
+Run this command in your React app directory.
+
+```sh
+npm install limiui
+```
+
+Import `limiui/styles.css` once in your entry point. Try the [date picker example](../README.en.md#start) or browse the [component docs](https://ui.limi.art/components/?lang=en). Use matching React and React DOM versions from 18.2 through 19 and a bundler with ESM and CSS support.
+
+## Build from source (optional)
 
 Start in the LimiUI source root with Node.js 22 and npm. Dependency installation requires registry access or a populated cache.
 
@@ -45,7 +55,7 @@ The [root layout](examples/next/app/layout.jsx) sets the initial language and lo
 
 Open the URL printed by the development server. Pick a release date, enter a note and submit. The preview shows both the date and the original text. Switch to English and dark mode. Your date and text should persist. This example keeps state in memory until refresh. Stop the dev server and run `npm run build` in the generated directory for a production build.
 
-## Add to an existing app
+## Install from an archive
 
 Copy the archive next to the application’s `package.json` and run these commands there.
 
@@ -54,7 +64,9 @@ npm install ./limiui-1.0.0.tgz
 npm ls limiui react react-dom
 ```
 
-Use matching React and React DOM versions in the 18.2 to 19 range and an ESM build tool. Keep the archive and lockfile together so other machines can resolve the `file:` path. Try the [README date picker](../README.en.md) in a page.
+Keep the archive and lockfile together so other machines can resolve the `file:` path.
+
+## Choose imports
 
 | Need | Import |
 | --- | --- |

@@ -1,12 +1,20 @@
 # LimiUI for React
 
-[简体中文](README.md) · [Local guide](http://127.0.0.1:3101/guide?lang=en) · [Components](http://127.0.0.1:3101/components?lang=en) · [Blocks](http://127.0.0.1:3101/blocks?lang=en)
+[简体中文](README.md) · [Quick start](https://ui.limi.art/guide/?lang=en) · [Components](https://ui.limi.art/components/?lang=en) · [Blocks](https://ui.limi.art/blocks/?lang=en)
 
 Browse [examples and API references](https://ui.limi.art/components/?lang=en) on the [LimiUI website](https://ui.limi.art/?lang=en). To preview locally, run `npm ci` followed by `npm run dev` from the LimiUI source root. For offline examples, open `build/ui/index.html` and select English.
 
 ## Install in an application
 
-Use React 18.2 through 19 and an ESM bundler with CSS support. [Download the package](https://ui.limi.art/downloads/limiui-1.0.0.tgz) into your app root. Alternatively, run `npm run build` in the source root after installing dependencies and copy the archive from `build/ui/`. Run the install command in your app root.
+Use React 18.2 through 19 and an ESM bundler with CSS support.
+
+```sh
+npm install limiui
+```
+
+### Install from an archive
+
+[Download the package](https://ui.limi.art/downloads/limiui-1.0.0.tgz) or copy it from a local build in `build/ui/`. Place the archive in your app root and run the following command there.
 
 ```sh
 npm install ./limiui-1.0.0.tgz
@@ -47,7 +55,7 @@ export default function Schedule() {
 | `limiui/catalog.json` | 103 examples with public imports, descriptions and API data |
 | `limiui/tokens.json` | Theme, typography, motion and semantic variables |
 
-The four remaining [block examples](http://127.0.0.1:3101/blocks/chat?lang=en) cover chat, table filtering, validation and preferences. Copy the standalone code into your application. Open any component's Code tab to copy its imports and usage.
+The four remaining [block examples](https://ui.limi.art/blocks/chat/?lang=en) cover chat, table filtering, validation and preferences. Copy the standalone code into your application. Open any component's Code tab to copy its imports and usage.
 
 ## Theme and language
 
@@ -57,7 +65,7 @@ Match `lang` to the closest provider. Use `zh-CN` (default) or `en-US`. The prov
 
 ## Model integration
 
-Start with [the chat workspace](http://127.0.0.1:3101/templates/chat?lang=en). The input component calls your submit handler. Your server handles authorization, file transfer, quotas and model requests. Run the standalone chat starter to test streaming and cancellation without credentials. See its README before connecting a provider.
+Start with [the chat workspace](https://ui.limi.art/templates/chat/?lang=en). The input component calls your submit handler. Your server handles authorization, file transfer, quotas and model requests. Run the standalone chat starter to test streaming and cancellation without credentials. See its README before connecting a provider.
 
 ## License
 

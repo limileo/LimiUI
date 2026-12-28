@@ -2,6 +2,10 @@
 
 ## 1.0.0 · 首个正式版 / First stable version
 
+已在 [npm](https://www.npmjs.com/package/limiui/v/1.0.0) 发布。运行 `npm install limiui@1.0.0` 安装此版本，压缩包仍可用于离线安装。
+
+Install this release from [npm](https://www.npmjs.com/package/limiui/v/1.0.0) with `npm install limiui@1.0.0`. The downloadable archive remains available for offline installation.
+
 中英文 README 增加了组件交互动图、模板图库和按分类展开的源码索引。首页可直接进入应用模板库。从 0.21 升级时，组件导入路径和默认语言保持不变。详见[迁移指南](docs/upgrade.md)。
 
 Both READMEs now include recorded demos, a template gallery and a component index with links to source. The homepage links directly to the template gallery. Component imports and the default language are unchanged from 0.21. See the [migration guide](docs/upgrade.en.md).

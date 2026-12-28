@@ -6,7 +6,7 @@ import { SegmentedControl, buttonClassName } from '@/components/ui';
 import { BrandLogo } from './apps/mark';
 import { entries, groups } from './catalog';
 import { Peeker } from './home-studio';
-import { displayName, version } from './package.json';
+import { displayName, name as packageName, version } from './package.json';
 import { blockCatalog, destinations } from './products';
 import { Icon, useCopyText } from './shared';
 
@@ -63,7 +63,8 @@ function FooterColumn({ column }: { column: typeof columns[number] }) {
 }
 
 function InstallCommand() {
-  const command = 'npm install ./' + UI_ARCHIVE;
+  const online = typeof document !== 'undefined' && document.documentElement.hasAttribute('data-site');
+  const command = online ? `npm install ${packageName}` : `npm install ./${UI_ARCHIVE}`;
   const { status, ref, copy } = useCopyText(command);
   return <div className="foot-install">
     <div className="foot-command squircle">

@@ -10,7 +10,15 @@ LimiUI 提供 89 个 React 组件、14 个组合模块（10 个可直接引入�
 
 ## 独立安装
 
-[下载组件包](https://ui.limi.art/downloads/limiui-1.0.0.tgz)到目标项目根目录。也可在源码根目录执行 `npm ci` 和 `npm run build`，从 `build/ui/` 复制组件包。当前版本通过压缩包分发，未发布到公共注册表。
+使用 React 18.2 至 19 和支持 CSS 导入的 ESM 构建工具。
+
+```sh
+npm install limiui
+```
+
+### 从压缩包安装
+
+从[官网下载安装包](https://ui.limi.art/downloads/limiui-1.0.0.tgz)到项目根目录，或从本地构建的 `build/ui/` 复制安装包，然后在项目根目录运行以下命令。
 
 ```sh
 npm install ./limiui-1.0.0.tgz
@@ -61,17 +69,17 @@ export function Actions() {
 
 ## 智能输入栏
 
-[AIComposer 智能输入面板](http://127.0.0.1:3101/blocks/composer) 支持两层布局。传入 `workspace={{ device, project, options }}` 后，设备、项目目录、更多选项和上下文用量移到上方，左下角保留附件和权限，右下角选择模型、调节推理强度、录音和发送。省略 workspace 则保持原布局。
+[AIComposer 智能输入面板](https://ui.limi.art/blocks/composer/?lang=zh) 支持两层布局。传入 `workspace={{ device, project, options }}` 后，设备、项目目录、更多选项和上下文用量移到上方，左下角保留附件和权限，右下角选择模型、调节推理强度、录音和发送。省略 workspace 则保持原布局。
 
-- [工作区栏](http://127.0.0.1:3101/components/composer-workspace) 可单独用 `ComposerWorkspace` 包裹 `Sender`。device 和 project 各接收 items、value 和 onChange。options 中每个开关由 id、label、checked、onChange 控制。传给 AIComposer 的 context 用于展示用量和拦截超限提交。
+- [工作区栏](https://ui.limi.art/components/composer-workspace/?lang=zh) 可单独用 `ComposerWorkspace` 包裹 `Sender`。device 和 project 各接收 items、value 和 onChange。options 中每个开关由 id、label、checked、onChange 控制。传给 AIComposer 的 context 用于展示用量和拦截超限提交。
 - 演示在切换设备时更新目录，切换设备或目录后恢复只读，草稿和附件保留。示例不连接设备或读取项目。接入时由宿主检查目标和权限，提交时从受控状态读取位置、附带资料、权限、模型、推理强度和附件 ID。
-- [会话权限](http://127.0.0.1:3101/components/permission-picker) 使用 `PermissionPicker`。传入 `permission={{ value: mode, onChange: setMode }}` 可切换只读与工作区。完全访问默认隐藏，仅在宿主支持时显式传入 `allowFullAccess: true`，二次确认才返回新值。权限偏好由宿主校验，单次工具授权仍使用 `ToolApproval`。
-- [推理强度](http://127.0.0.1:3101/components/reasoning-picker) 使用 `ReasoningPicker`。点击输入栏的闪电按钮打开分档滑块，已选轨道和粒子随推理强度从青绿过渡到紫罗兰、琥珀橙。点击模型名切换模型，右上角重置到 `defaultEffort`（默认中）。传入 `variant="inline"` 可直接展示面板。通过 `reasoning={{ value: effort, onChange: setEffort, efforts: ['low', 'medium'] }}` 限制可选档位。切换模型时同步更新可用强度和当前值，避免请求携带模型不支持的参数。
-- [语音输入](http://127.0.0.1:3101/components/voice-input) 使用 `VoiceInput` 的 `variant="icon"`。在 `Sender` 或 `AIComposer` 上设置 `voice` 开启麦克风。点击才请求授权，停止时释放麦克风，试听后可校对并追加至草稿。配置 `voice={{ transcribe }}` 传入转写服务，取消时中止请求。没有配置服务时可手动输入文字。
+- [会话权限](https://ui.limi.art/components/permission-picker/?lang=zh) 使用 `PermissionPicker`。传入 `permission={{ value: mode, onChange: setMode }}` 可切换只读与工作区。完全访问默认隐藏，仅在宿主支持时显式传入 `allowFullAccess: true`，二次确认才返回新值。权限偏好由宿主校验，单次工具授权仍使用 `ToolApproval`。
+- [推理强度](https://ui.limi.art/components/reasoning-picker/?lang=zh) 使用 `ReasoningPicker`。点击输入栏的闪电按钮打开分档滑块，已选轨道和粒子随推理强度从青绿过渡到紫罗兰、琥珀橙。点击模型名切换模型，右上角重置到 `defaultEffort`（默认中）。传入 `variant="inline"` 可直接展示面板。通过 `reasoning={{ value: effort, onChange: setEffort, efforts: ['low', 'medium'] }}` 限制可选档位。切换模型时同步更新可用强度和当前值，避免请求携带模型不支持的参数。
+- [语音输入](https://ui.limi.art/components/voice-input/?lang=zh) 使用 `VoiceInput` 的 `variant="icon"`。在 `Sender` 或 `AIComposer` 上设置 `voice` 开启麦克风。点击才请求授权，停止时释放麦克风，试听后可校对并追加至草稿。配置 `voice={{ transcribe }}` 传入转写服务，取消时中止请求。没有配置服务时可手动输入文字。
 
 ## 输入框附件
 
-[ComposerAttachments 输入框附件](http://127.0.0.1:3101/components/composer-attachments) 把图片和文档放进消息正文上方的单行附件条。原来的 `Attachments` 仍用于独立文件列表。
+[ComposerAttachments 输入框附件](https://ui.limi.art/components/composer-attachments/?lang=zh) 把图片和文档放进消息正文上方的单行附件条。原来的 `Attachments` 仍用于独立文件列表。
 
 - 单独使用 `ComposerAttachments` 时写作 `<ComposerAttachments items={files} onRemove={remove} onRetry={retry} />`，或将同一组参数作为 `Sender` 的 `attachments` 属性传入。通过 `onFiles` 接收选择、拖放、粘贴的文件。文件类型、数量、大小与实际内容需由接入方校验。
 - `AIComposer` 默认使用图块，设置 `attachmentLayout="list"` 保留旧版列表。复用 `useFileQueue` 时将 `items`、`remove` 和 `retry` 分别接到 `queue.items`、`queue.onRemove` 和 `queue.onRetry`。传输函数接收文件、AbortSignal 和百分比回调，成功时返回业务附件标识。
@@ -118,9 +126,9 @@ export function ChatInput({ upload, send }: {
 
 ## 组合模块
 
-[组合模块](http://127.0.0.1:3101/blocks) 收录 14 项。前 10 项通过 `limiui/blocks` 按需导入，基础样式之后再引入 `limiui/blocks.css`。独立入口与基础包共享 React。
+[组合模块](https://ui.limi.art/blocks/?lang=zh) 收录 14 项。前 10 项通过 `limiui/blocks` 按需导入，基础样式之后再引入 `limiui/blocks.css`。独立入口与基础包共享 React。
 
-[对话助手](http://127.0.0.1:3101/blocks/chat)、[筛选表格](http://127.0.0.1:3101/blocks/filters)、[表单校验](http://127.0.0.1:3101/blocks/fields)和[偏好设置](http://127.0.0.1:3101/blocks/toggles) 只依赖基础组件和 `limiui/styles.css`。打开对应的「代码」页签即可复制完整示例。
+[对话助手](https://ui.limi.art/blocks/chat/?lang=zh)、[筛选表格](https://ui.limi.art/blocks/filters/?lang=zh)、[表单校验](https://ui.limi.art/blocks/fields/?lang=zh)和[偏好设置](https://ui.limi.art/blocks/toggles/?lang=zh) 只依赖基础组件和 `limiui/styles.css`。打开对应的「代码」页签即可复制完整示例。
 
 ```tsx
 'use client';
@@ -144,31 +152,31 @@ export default function Example() {
 
 ## 浏览目录
 
-- [AI 网关主页](http://127.0.0.1:3101/templates/gateway) 和 [会议纪要主页](http://127.0.0.1:3101/templates/notes) 演示模型切换、用量估算、文字回放和纪要导出。
-- [企业私有部署着陆页](http://127.0.0.1:3101/templates/vault) 和 [开发者日着陆页](http://127.0.0.1:3101/templates/build) 可生成评估清单、筛选场次与导出日历。四套网页同在 `limiui-sites-1.0.0.zip`，解压后双击 `index.html`，右上角网格按钮切换模板。价格、活动和模型为演示数据。
+- [AI 网关主页](https://ui.limi.art/templates/gateway/?lang=zh) 和 [会议纪要主页](https://ui.limi.art/templates/notes/?lang=zh) 演示模型切换、用量估算、文字回放和纪要导出。
+- [企业私有部署着陆页](https://ui.limi.art/templates/vault/?lang=zh) 和 [开发者日着陆页](https://ui.limi.art/templates/build/?lang=zh) 可生成评估清单、筛选场次与导出日历。四套网页同在 `limiui-sites-1.0.0.zip`，解压后双击 `index.html`，右上角网格按钮切换模板。价格、活动和模型为演示数据。
 
-在仓库根目录运行 `npm run preview:ui` 后打开 [本地文档](http://127.0.0.1:3101/)，也可以双击构建生成的 `build/ui/index.html` 离线使用。
+在[官网](https://ui.limi.art/?lang=zh)浏览示例，或在仓库根目录运行 `npm run preview:ui` 启动本地预览。双击构建生成的 `build/ui/index.html` 即可离线使用。
 
-- [按任务查找](http://127.0.0.1:3101/tasks) 包含停止生成、单次授权、失败恢复和版本导出等场景。[应用模板](http://127.0.0.1:3101/templates) 含 2 个 AI 工作区、3 套 AI 工作流、3 套数据看板和 4 个产品主页与着陆页。
-- [写作工作台](http://127.0.0.1:3101/templates/writing) 通过 `InlineEdit` 和 `DiffView` 审阅选区，`VoiceInput` 仅在点击后请求录音。语音转写由接入方提供。[按钮式语音输入](http://127.0.0.1:3101/components/voice-input) 可用 `<VoiceInput variant="button" buttonLabel="Tap to speak" onConfirm={setDraft} />`。
-- [智能体工作台](http://127.0.0.1:3101/templates/agent) 以 `AgentPlan` 校验依赖，再单独授权。用 `MemoryChips` 管理偏好，用 `QuotaBanner` 表达可用额度。演示不写入长期存储。
-- [智能分析](http://127.0.0.1:3101/templates/analytics) 通过 `InsightCard` 核对数据、用 `SuggestionBanner` 应用或撤销建议。三页合并为 `limiui-workflow-1.0.0.zip`，本地数据演示，无需密钥。
-- [数据可视化](http://127.0.0.1:3101/components/charts) 提供 11 个可单独使用的图表组件。查看 [模型用量](http://127.0.0.1:3101/templates/usage)、[增长转化](http://127.0.0.1:3101/templates/growth) 和 [订阅收入](http://127.0.0.1:3101/templates/revenue)，或 [下载 React 看板工程](http://127.0.0.1:3101/downloads/limiui-dashboard-1.0.0.zip)。解压直接打开 index.html，可离线筛选、查看单日明细并导出 CSV。项目中的 data.ts 用固定的 60 天示例数据演示计算口径，真实项目需替换日汇总和分时统计。
-- [活动日历](http://127.0.0.1:3101/components/activity-calendar) 按自然年展示每日用量。传入 `<ActivityCalendar label="Token 活动" year={2024} data={[{ date: '2024-02-29', value: 3600 }]} />`。同日记录相加，缺失日期按零处理。切换到每周查看周一至周日的合计，切换到累计总量查看从年初至当天的总和。悬停、触摸或按方向键可读数，点击或回车通过 `onSelect` 取得日期范围与原始数值。
-- [对话助手](http://127.0.0.1:3101/templates/chat) 支持多会话、收藏、提示词库、文稿编辑和分版本导出。[资料研究](http://127.0.0.1:3101/templates/research) 使用 8 份模拟访谈演示单次授权、原文核对、笔记与报告导出。工程运行与服务接入方式见各自压缩包内的 README。
+- [按任务查找](https://ui.limi.art/tasks/?lang=zh) 包含停止生成、单次授权、失败恢复和版本导出等场景。[应用模板](https://ui.limi.art/templates/?lang=zh) 含 2 个 AI 工作区、3 套 AI 工作流、3 套数据看板和 4 个产品主页与着陆页。
+- [写作工作台](https://ui.limi.art/templates/writing/?lang=zh) 通过 `InlineEdit` 和 `DiffView` 审阅选区，`VoiceInput` 仅在点击后请求录音。语音转写由接入方提供。[按钮式语音输入](https://ui.limi.art/components/voice-input/?lang=zh) 可用 `<VoiceInput variant="button" buttonLabel="Tap to speak" onConfirm={setDraft} />`。
+- [智能体工作台](https://ui.limi.art/templates/agent/?lang=zh) 以 `AgentPlan` 校验依赖，再单独授权。用 `MemoryChips` 管理偏好，用 `QuotaBanner` 表达可用额度。演示不写入长期存储。
+- [智能分析](https://ui.limi.art/templates/analytics/?lang=zh) 通过 `InsightCard` 核对数据、用 `SuggestionBanner` 应用或撤销建议。三页合并为 `limiui-workflow-1.0.0.zip`，本地数据演示，无需密钥。
+- [数据可视化](https://ui.limi.art/components/charts/?lang=zh) 提供 11 个可单独使用的图表组件。查看 [模型用量](https://ui.limi.art/templates/usage/?lang=zh)、[增长转化](https://ui.limi.art/templates/growth/?lang=zh) 和 [订阅收入](https://ui.limi.art/templates/revenue/?lang=zh)，或 [下载 React 看板工程](https://ui.limi.art/downloads/limiui-dashboard-1.0.0.zip)。解压直接打开 index.html，可离线筛选、查看单日明细并导出 CSV。项目中的 data.ts 用固定的 60 天示例数据演示计算口径，真实项目需替换日汇总和分时统计。
+- [活动日历](https://ui.limi.art/components/activity-calendar/?lang=zh) 按自然年展示每日用量。传入 `<ActivityCalendar label="Token 活动" year={2024} data={[{ date: '2024-02-29', value: 3600 }]} />`。同日记录相加，缺失日期按零处理。切换到每周查看周一至周日的合计，切换到累计总量查看从年初至当天的总和。悬停、触摸或按方向键可读数，点击或回车通过 `onSelect` 取得日期范围与原始数值。
+- [对话助手](https://ui.limi.art/templates/chat/?lang=zh) 支持多会话、收藏、提示词库、文稿编辑和分版本导出。[资料研究](https://ui.limi.art/templates/research/?lang=zh) 使用 8 份模拟访谈演示单次授权、原文核对、笔记与报告导出。工程运行与服务接入方式见各自压缩包内的 README。
 - 从左栏进入任一组件，右侧可试用、重置示例、复制代码和查阅 API。手机端从左上角展开目录。
 - 按 ⌘ K 或 Ctrl K 搜索中英文名称。方向键切换结果，回车打开，Esc 关闭。每个组件有独立地址，例如 `#button`、`#sidebar-layout` 和 `#sender`。
 - `#components` 可按类别筛选、切换网格与列表。`#tokens` 可复制主题变量。`#blocks` 可预览全部组合模块，查看代码与相关组件。
-- [AI 对话](http://127.0.0.1:3101/components/ai) 收录 37 个组件。[对话助手](http://127.0.0.1:3101/blocks/chat) 支持多轮提问、单次工具授权、停止、重新生成和逐版评价，使用本地模拟数据。
-- [连续圆角](http://127.0.0.1:3101/tokens/radii) 展示各类表面的基础半径。[投影层级](http://127.0.0.1:3101/tokens/shadows) 可切换五档示例，查看当前主题的参数并复制 CSS。
-- [Limi Motion](http://127.0.0.1:3101/motion) 提供缓动曲线对比、时间轴和可实际操作的组件。切换「减少动态效果」可检查整个文档站的静态反馈，刷新后恢复系统偏好。
-- [图标库](http://127.0.0.1:3101/icons) 收录 76 个线性图标和 15 个文档图标。用中英文名称或文件扩展名搜索，切换尺寸或悬停动效，复制 SVG 或 React 用法。
-- [悬浮助手](http://127.0.0.1:3101/components/illustration) 提供无道具的基础形象。[插画库](http://127.0.0.1:3101/illustrations) 按场景浏览 20 个空状态。选择卡片可重播动效、复制代码或下载静态与动效 SVG。右上角可打包下载全部 42 个文件。
+- [AI 对话](https://ui.limi.art/components/ai/?lang=zh) 收录 37 个组件。[对话助手](https://ui.limi.art/blocks/chat/?lang=zh) 支持多轮提问、单次工具授权、停止、重新生成和逐版评价，使用本地模拟数据。
+- [连续圆角](https://ui.limi.art/tokens/radii/?lang=zh) 展示各类表面的基础半径。[投影层级](https://ui.limi.art/tokens/shadows/?lang=zh) 可切换五档示例，查看当前主题的参数并复制 CSS。
+- [Limi Motion](https://ui.limi.art/motion/?lang=zh) 提供缓动曲线对比、时间轴和可实际操作的组件。切换「减少动态效果」可检查整个文档站的静态反馈，刷新后恢复系统偏好。
+- [图标库](https://ui.limi.art/icons/?lang=zh) 收录 76 个线性图标和 15 个文档图标。用中英文名称或文件扩展名搜索，切换尺寸或悬停动效，复制 SVG 或 React 用法。
+- [悬浮助手](https://ui.limi.art/components/illustration/?lang=zh) 提供无道具的基础形象。[插画库](https://ui.limi.art/illustrations/?lang=zh) 按场景浏览 20 个空状态。选择卡片可重播动效、复制代码或下载静态与动效 SVG。右上角可打包下载全部 42 个文件。
 - 「代码」默认独立安装，可切换为项目内引用，浏览器会记住你的选择。选择「独立安装」时请先按上文安装本地压缩包。
 
 ## 科技动效
 
-[预览四款动效](http://127.0.0.1:3101/components/scenes)。场景在进入视口后加载绘制器。使用本地 Canvas 2D，无需提供地图密钥、图片地址或额外依赖。
+[预览四款动效](https://ui.limi.art/components/scenes/?lang=zh)。场景在进入视口后加载绘制器。使用本地 Canvas 2D，无需提供地图密钥、图片地址或额外依赖。
 
 | 组件 | 适用场景 | 参数 |
 | --- | --- | --- |
@@ -312,8 +320,8 @@ export function Workspace() {
 
 ## 复选与单选
 
-- [Checkbox 复选框](http://127.0.0.1:3101/components/checkbox) 支持点击文字或按空格切换。表头的 `checked` 表示全部可选行已勾选。通过 `ref` 设置 `input.indeterminate` 来显示部分选中的短横，更新选择或切页时重新计算。示例中禁用的「视频」不计入总数。
-- [RadioGroup 单选组](http://127.0.0.1:3101/components/radio-group) 使用唯一的选项值。方向键跳过禁用项，切换时前一个圆心收起，新圆心轻弹展开。表单内的不同组应使用不同的 `name`，也可省略以自动生成。
+- [Checkbox 复选框](https://ui.limi.art/components/checkbox/?lang=zh) 支持点击文字或按空格切换。表头的 `checked` 表示全部可选行已勾选。通过 `ref` 设置 `input.indeterminate` 来显示部分选中的短横，更新选择或切页时重新计算。示例中禁用的「视频」不计入总数。
+- [RadioGroup 单选组](https://ui.limi.art/components/radio-group/?lang=zh) 使用唯一的选项值。方向键跳过禁用项，切换时前一个圆心收起，新圆心轻弹展开。表单内的不同组应使用不同的 `name`，也可省略以自动生成。
 - 两种控件都支持受控值与非受控初始值。保留原生输入的表单校验、提交和键盘行为。动效跟随系统偏好，外层设置 `data-motion="reduced"` 可关闭局部动效。
 
 ## 空状态与场景插画
@@ -383,8 +391,8 @@ export function Timeline() {
 - 尺寸以 16px 根字号为基准。工具栏 `sm`、`md`、`lg` 和 `hero` 对应 32、36、40 和 48px。优先在父级设置，同排子项保持同高。首页链接额外用 `size="hero"` 设置最小宽度及内边距。
 - 表格使用独立的 `--limi-radius-table`，基础半径 12px。控件、首页按钮、卡片、弹窗和推广面板的基础半径依次为 8、12、18、20 和 24px。自定义表面使用 `squircle` 配合 `--squircle-radius`。支持连续圆角时使用 1.84 倍半径，其他浏览器用普通圆角。
 - 字号采用 `--limi-text-*`，常用间距采用 `--limi-space-*`。示例页「设计规范」列出了主题色、文字层级、间距和圆角。
-- [交互行间距](http://127.0.0.1:3101/tokens/spacing) 在常态设置。文件卡片、建议追问与会话等图文行两端使用 `--limi-row-inset`（12px）。折叠标题、来源和短操作使用 `--limi-row-inset-sm`（8px）。纯图标按钮使用固定点击区域，图标居中。悬停时不改变内边距、尺寸和文本位置，箭头轻移后仍要留出空间。
-- [选择器](http://127.0.0.1:3101/components/select) 与 `ModelPicker` 共用下拉面板。对勾标识当前值，浅底色跟随悬停与键盘导航。方向键、Home 和 End 移动高亮，回车或空格确认，Esc 取消。面板距触发器 6px，下方空间不足时可向上展开。
+- [交互行间距](https://ui.limi.art/tokens/spacing/?lang=zh) 在常态设置。文件卡片、建议追问与会话等图文行两端使用 `--limi-row-inset`（12px）。折叠标题、来源和短操作使用 `--limi-row-inset-sm`（8px）。纯图标按钮使用固定点击区域，图标居中。悬停时不改变内边距、尺寸和文本位置，箭头轻移后仍要留出空间。
+- [选择器](https://ui.limi.art/components/select/?lang=zh) 与 `ModelPicker` 共用下拉面板。对勾标识当前值，浅底色跟随悬停与键盘导航。方向键、Home 和 End 移动高亮，回车或空格确认，Esc 取消。面板距触发器 6px，下方空间不足时可向上展开。
 - `Select` 的 `className` 和 `style` 作用于外层，`id` 用于关联触发器和标签。内部保留表单字段，支持 `value`、`defaultValue`、`name`、`required` 和表单重置。通过 `ref` 访问 HTMLSelectElement，通过 `onChange` 读取 `event.currentTarget.value`。
 - 可拖动的数值输入统一复用 `Slider`，避免展示系统默认滑条。拖动时读数与滑块同步。浮层上方预留空间，已有固定读数时可用 `showTooltip={false}` 避免遮挡。只读的任务进度使用 `Progress`。
 - 交互使用 `--limi-motion-*` 组合变量。悬停进入 150 ms、移出 200 ms，按下 90 ms、松开 280 ms，选中位移 280 ms，菜单展开 200 ms、收起 160 ms。自定义小按钮可加 `limi-interactive`，用法见[动效规范](MOTION.md#交互过渡)。设计工具可读取 `tokens.json` 的 `motion` 字段。

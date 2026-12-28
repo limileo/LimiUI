@@ -4,6 +4,17 @@
   "version": "1.0.0",
   "private": true,
   "homepage": "https://ui.limi.art",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/limileo/LimiUI.git",
+    "directory": "ui"
+  },
+  "bugs": { "url": "https://github.com/limileo/LimiUI/issues" },
+  "author": "LimiUI contributors",
+  "keywords": [
+    "react", "typescript", "ui", "component-library", "design-system",
+    "ai-chat", "dashboard", "data-visualization", "accessibility", "i18n"
+  ],
   "type": "module",
   "description": "为现代数字产品打造的极简 React 组件库",
   "license": "MIT",

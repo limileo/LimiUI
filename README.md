@@ -110,25 +110,12 @@ LimiUI 提供 **89 个组件**、**10 个可导入模块**、**4 个源码示例
 
 ## 快速开始
 
-使用 Node.js 22 或更高版本和 npm。已有源码时，在项目根目录执行最后两行即可。预览无需账号或模型密钥。
-
-```sh
-git clone https://github.com/limileo/LimiUI.git
-cd LimiUI
-npm ci
-npm run dev
-```
-
-打开 [本地文档](http://127.0.0.1:3101/?lang=zh)，按 ⌘ K 或 Ctrl K 搜索 `DatePicker`。进入「代码 → 独立安装」可复制适用于自己项目的示例。构建后也可以直接打开 `build/ui/index.html` 离线浏览。
-
 ### 在已有 React 应用里使用
 
-可从 [LimiUI 官网](https://ui.limi.art/?lang=zh) [下载组件包](https://ui.limi.art/downloads/limiui-1.0.0.tgz)，保存到应用根目录。当前版本尚未发布到公共 npm。
-
-也可以在仓库根目录运行 `npm run build`（上一步 `npm run dev` 已包含构建），把 `build/ui/limiui-1.0.0.tgz` 复制到应用根目录。然后在**应用目录**执行安装。
+在 React 18.2 至 19 的项目中，从 [npm 安装 LimiUI](https://www.npmjs.com/package/limiui)，然后在应用入口引入一次 `limiui/styles.css`。
 
 ```sh
-npm install ./limiui-1.0.0.tgz
+npm install limiui
 ```
 
 这个例子会在选定发布日期后启用清空按钮。应用需要支持 ESM 和 CSS 导入。
@@ -152,6 +139,27 @@ export default function Schedule() {
   );
 }
 ```
+
+### 从压缩包安装
+
+从 [LimiUI 官网](https://ui.limi.art/?lang=zh)[下载组件包](https://ui.limi.art/downloads/limiui-1.0.0.tgz)，或在 LimiUI 仓库根目录运行 `npm run build` 生成 `build/ui/limiui-1.0.0.tgz`。将压缩包放到应用根目录，在该目录执行以下命令。
+
+```sh
+npm install ./limiui-1.0.0.tgz
+```
+
+### 本地预览文档
+
+使用 Node.js 22 或更高版本和 npm。已有源码时，在项目根目录执行最后两行即可。预览无需账号或模型密钥。
+
+```sh
+git clone https://github.com/limileo/LimiUI.git
+cd LimiUI
+npm ci
+npm run dev
+```
+
+打开 [本地文档](http://127.0.0.1:3101/?lang=zh)，按 ⌘ K 或 Ctrl K 搜索 `DatePicker`。进入「代码 → 独立安装」可复制适用于自己项目的示例。构建后也可以直接打开 `build/ui/index.html` 离线浏览。
 
 ### 从新项目开始
 

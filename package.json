@@ -17,6 +17,8 @@
     "test": "npm run test:ui",
     "typecheck": "tsc --noEmit",
     "release:check": "node scripts/check-release.mjs",
+    "pack:npm": "npm run build && npm run test:guides && npm run release:check && node scripts/pack-npm.mjs",
+    "test:npm": "node scripts/verify-ui.mjs --npm && node scripts/check-ui-hosts.mjs --npm",
     "check": "npm run typecheck && npm run verify:ui && npm run test:guides && npm run test:size",
     "build:ui": "node scripts/build-ui.mjs",
     "preview:ui": "npm run build:ui && npm start",

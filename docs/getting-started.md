@@ -2,7 +2,17 @@
 
 [返回首页](../README.md) · [English](getting-started.en.md)
 
-## 准备组件包
+## 从 npm 安装
+
+在 React 应用根目录执行以下命令。
+
+```sh
+npm install limiui
+```
+
+在应用入口引入一次 `limiui/styles.css`，然后试用[日期选择器示例](../README.md#start)或浏览[组件文档](https://ui.limi.art/components/?lang=zh)。使用版本匹配的 React 和 React DOM（18.2 至 19），构建工具需支持 ESM 和 CSS 导入。
+
+## 从源码构建（可选）
 
 在 LimiUI 源码根目录使用 Node.js 22 和 npm。需要安装依赖的步骤可使用网络或完整的本地缓存。
 
@@ -45,7 +55,7 @@ npm run dev
 
 打开终端显示的地址。选择发布日期，写一条更新并提交。预览显示日期和原文。切换为英文和深色模式，日期值和原文应保留。示例只更新页面状态，刷新会重置。停止开发服务后在生成目录执行 `npm run build` 验证生产构建。
 
-## 接入已有应用
+## 从压缩包安装
 
 将压缩包复制到含有应用 `package.json` 的目录，在该目录执行以下命令。
 
@@ -54,7 +64,9 @@ npm install ./limiui-1.0.0.tgz
 npm ls limiui react react-dom
 ```
 
-使用配套的 React、React DOM 18.2 或 19 和支持 ESM 的构建工具。保留压缩包及锁文件，确保其他机器能解析 `file:` 路径。首次使用可复制 [README 的日期示例](../README.md) 到应用页面。
+保留压缩包及锁文件，确保其他机器能解析 `file:` 路径。
+
+## 按需引入
 
 | 需要 | 引入方式 |
 | --- | --- |

@@ -1,7 +1,7 @@
 // Run against the packed tarball in two separate, otherwise empty projects.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-import { readFile, mkdtemp, rm, readdir } from 'node:fs/promises';
+import { copyFile, readFile, mkdtemp, rm, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import assert from 'node:assert/strict';
 
@@ -14,6 +14,11 @@ for (const host of ['vite', 'next']) {
   try {
     execFileSync(process.execPath, ['scripts/create-example.mjs', host, cwd], { stdio: 'inherit' });
     const { dependencies } = JSON.parse(await read(join(cwd, 'package.json')));
+    if (process.argv.includes('--npm')) {
+      const filename = dependencies.limiui.replace(/^file:\.\//, '');
+      assert.match(filename, /^limiui-[\w.-]+\.tgz$/);
+      await copyFile(join('build/npm', filename), join(cwd, filename));
+    }
     npm(['install','--ignore-scripts','--no-audit','--no-fund','--no-package-lock']);
     npm(['run','build']);
     if(host==='next'){
