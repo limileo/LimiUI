@@ -251,8 +251,14 @@ const homeTitle = displayName + ' — ' + destinations[0][2];
 const offline = head(false, homeTitle, destinations[0][2]) + '<!--\n' + notices + '\n--><style>' + css + '</style></head><body><div id="root"></div>\n<script>' +
   (await buildClient(false)).replace(/<\/script/gi, '<\\/script') + '</script></body></html>';
 await writeFile('build/ui/index.html', offline);
-await writeFile(site + '/assets/site.js', await buildClient(true));
-await writeFile(site + '/assets/site.css', (await transform(css, {loader: 'css', minify: true})).code);
+// The site caches scripts and styles across deployments of the same package version.
+async function writeAsset(name, content) {
+  const path = '/assets/' + name;
+  await writeFile(site + path, content);
+  return publicPath(path) + '?v=' + checksum(content).slice(0, 12);
+}
+const scriptUrl = await writeAsset('site.js', await buildClient(true));
+const styleUrl = await writeAsset('site.css', (await transform(css, {loader: 'css', minify: true})).code);
 const links = routes.map(([id,title]) => '<a href="' + publicPath(pathFor(id, entries)) + '">' + escape(title) + '</a>').join(' · ');
 for (const [id,label,desc] of routes) {
   const folder = site + pathFor(id, entries);
@@ -260,8 +266,8 @@ for (const [id,label,desc] of routes) {
   const doc = demos.find(d => d.id === id);
   const html = head(true, id === 'home' ? homeTitle : title + ' · LimiUI', desc) +
     '<link rel="canonical" href="' + homepage + pathFor(id, entries) + '">' +
-    '<link rel="stylesheet" href="' + publicPath('/assets/site.css') + '">' +
-    '<script defer src="' + publicPath('/assets/site.js') + '"></script></head><body><div id="root"><noscript><main><h1>' + escape(title) +
+    '<link rel="stylesheet" href="' + styleUrl + '">' +
+    '<script defer src="' + scriptUrl + '"></script></head><body><div id="root"><noscript><main><h1>' + escape(title) +
     '</h1><p>' + escape(desc) + '</p>' + (doc ? '<pre>' + escape(doc.example) + '</pre>' : '') +
     '<p>交互演示需要 JavaScript。</p><nav>' + links + '</nav></main></noscript></div></body></html>';
   await mkdir(folder, { recursive: true });

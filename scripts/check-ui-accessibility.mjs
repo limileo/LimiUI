@@ -45,6 +45,18 @@ try {
     return page;
   }
   const page = await context({ viewport: { width: 1440, height: 900 } });
+  async function checkDocsHeader(page, lang, compact = false) {
+    const header = page.locator('.docs .topbar');
+    const link = header.getByRole('link', { name: /GitHub/ });
+    assert.ok(await link.isVisible());
+    assert.equal(await header.locator('a[download]').count(), 0);
+    assert.equal(await link.getAttribute('href'), 'https://github.com/limileo/LimiUI');
+    assert.equal(await link.getAttribute('target'), '_blank');
+    assert.match(await link.getAttribute('rel'), /\bnoopener\b/);
+    assert.match(await link.getAttribute('aria-label'), lang === 'zh' ? /新标签页/ : /new tab/);
+    assert.ok(await link.locator('svg').isVisible());
+    assert.equal(await link.locator('span').isVisible(), !compact);
+  }
   async function checkProjectLinks(group, lang) {
     await group.waitFor({ state: 'visible' });
     const links = group.getByRole('link');
@@ -84,6 +96,9 @@ try {
       await open(page, path, lang);
       assert.equal(await page.locator('html').getAttribute('data-theme'), colorScheme);
       await audit(page, lang + ' ' + (path || 'home'));
+      if (['components', 'blocks', 'guide', 'tokens', 'motion', 'icons', 'illustrations'].includes(path)) {
+        await checkDocsHeader(page, lang);
+      }
       if (!path) {
         const header = page.locator('.store-header');
         const links = header.locator(':scope > .project-links');
@@ -154,6 +169,7 @@ try {
   await checkProjectLinks(touch.locator('.phone-links + .project-links'), 'zh');
   assert.equal(await touch.locator('.phone-links + .project-links .project-stars').innerText(), '100');
   await open(touch, 'components');
+  await checkDocsHeader(touch, 'en', true);
   await audit(touch, 'mobile components');
   const remove = touch.locator('.limi-tile-remove');
   const count = await remove.count();
@@ -165,6 +181,7 @@ try {
   await touch.locator('.topbar .language-toggle').tap();
   await touch.getByRole('option', { name: '简体中文' }).tap();
   await touch.locator('html[lang="zh-CN"] .gallery').waitFor();
+  await checkDocsHeader(touch, 'zh', true);
 
   assert.deepEqual(errors, []);
   assert.equal(violations.length, 0, 'See axe findings above');

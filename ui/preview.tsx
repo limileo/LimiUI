@@ -1,6 +1,6 @@
 import { isEnglish, siteLocale, siteText } from './language';
 import { LanguagePicker } from './language-picker';
-import { ProjectLinks, useGitHubStars } from './project-links';
+import { ProjectLink, ProjectLinks, useGitHubStars } from './project-links';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { LimiProvider, Button, Dialog, Drawer, Empty, SearchField, Select, SidebarLayout, Table } from '@/components/ui';
@@ -13,7 +13,7 @@ import { Layers } from './art';
 import { BrandLogo } from './apps/mark';
 import { groups, entries, type Entry, type Example } from './catalog';
 import { Guide, TokenIndex, Tokens } from './reference';
-import { Download, Icon, Source } from './shared';
+import { Icon, Source } from './shared';
 import { Lab, Changes } from './lab';
 import { blockCatalog, blockSummary, canonicalRoute, destinations, pathFor, positionPage, routeFor, tasks } from './products';
 import { siteHref, routePath } from './site-path';
@@ -151,7 +151,7 @@ function Header({ dark, onToggleTheme, active, store, query, onSearch }: HeaderP
       <button className="theme icon-btn squircle" aria-label={themeLabel} title={themeLabel} onClick={onToggleTheme}>
         <Icon key={themeLabel} name={dark ? 'sun' : 'moon'} size={19} />
       </button>
-      {store ? <ProjectLinks compact stars={stars} /> : <Download />}
+      {store ? <ProjectLinks compact stars={stars} /> : <ProjectLink name="github" variant="primary" />}
       {store && <button className="store-menu icon-btn squircle" aria-label={siteText("打开导航", "Open navigation")} onClick={() => setMenu(true)}><Icon name="list" /></button>}
       {store && <Drawer title={siteText("导航", "Navigation")} open={menu} onClose={() => setMenu(false)}>
         <nav className="phone-links">{items}</nav>

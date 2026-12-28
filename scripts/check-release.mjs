@@ -90,10 +90,12 @@ for (const file of ['README.md', 'README.en.md']) {
     assert.ok(existsSync(target + '/index.html') || (link.startsWith(route('/downloads/')) && existsSync(target)), link);
   }
 }
+const assetUrls = ['site.js', 'site.css'].map(name =>
+  route('/assets/' + name) + '?v=' + checksum(readFileSync(site + 'assets/' + name)).slice(0, 12));
 for (const page of inventory(site).filter(file => file.endsWith('/index.html'))) {
   const html = readFileSync(page, 'utf8');
   assert.ok(html.includes('data-base="' + base + '"'), page);
-  for (const asset of ['site.js', 'site.css']) assert.ok(html.includes('"' + route('/assets/' + asset) + '"'), page);
+  for (const url of assetUrls) assert.ok(html.includes('"' + url + '"'), page);
   assert.ok(html.includes('rel="canonical" href="' + homepage + '/'), page);
 }
 for (const { id, path } of json(site + 'catalog.json').demos) {
