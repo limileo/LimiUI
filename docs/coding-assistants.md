@@ -49,7 +49,7 @@ node .agents/skills/limiui/scripts/lookup.mjs tokens light radius
 
 ## 分享文档链接
 
-可以把[精简索引](https://ui.limi.art/llms.txt)、[单个 Markdown 示例](https://ui.limi.art/blocks/composer.md)或[完整参考](https://ui.limi.art/llms-full.txt)发给能读取网页的助手。建议从精简索引找到条目，再按需读取示例。
+可以把[精简索引](https://ui.limi.art/llms.txt)、[单个 Markdown 示例](https://ui.limi.art/blocks/composer.txt)或[完整参考](https://ui.limi.art/llms-full.txt)发给能读取网页的助手。建议从精简索引找到条目，再按需读取示例。
 
 `limiui@1.0.0` 的 ChatAssistant 示例保留了早期的下载提示。仓库中的示例已改用 npm。安装时请以快速开始指南为准。
 

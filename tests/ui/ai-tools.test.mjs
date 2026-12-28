@@ -17,6 +17,7 @@ const { demos, version } = JSON.parse(read(pkg + '/catalog.json'));
 test('AI references provide the exact catalog sources, import paths and block declarations', async () => {
   const index = read(site + '/llms.txt');
   const full = read(site + '/llms-full.txt');
+  for (const content of [index, full]) assert.ok(content.startsWith('\uFEFF# LimiUI '));
   const components = await import('../../build/ui/package/index.js');
   const blocks = await import('../../build/ui/package/blocks.js');
   for (const d of demos) {
@@ -24,7 +25,8 @@ test('AI references provide the exact catalog sources, import paths and block de
     assert.equal(info.id, d.id);
     assert.equal(catalog.search({ query: d.name, limit: 1 }).results[0].id, d.id);
     const md = read(site + d.path + '.md');
-    assert.ok(index.includes('](' + d.path + '.md)'));
+    assert.ok(index.includes('](' + d.path + '.txt)'));
+    assert.equal(read(site + d.path + '.txt'), '\uFEFF' + md);
     assert.ok(read(site + d.path + '/index.html').includes('type="text/markdown" href="' + d.path + '.md"'));
     assert.ok(full.includes(md) && md.includes(d.example.trimEnd()));
     assert.ok(md.includes(info.usage) && md.includes(info.playground));

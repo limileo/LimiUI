@@ -49,7 +49,7 @@ node .agents/skills/limiui/scripts/lookup.mjs tokens light radius
 
 ## Share a reference link
 
-Give a web-enabled assistant the [short index](https://ui.limi.art/llms.txt), a [single Markdown example](https://ui.limi.art/blocks/composer.md) or the [complete reference](https://ui.limi.art/llms-full.txt). Use the short index for discovery and fetch just the examples you need.
+Give a web-enabled assistant the [short index](https://ui.limi.art/llms.txt), a [single Markdown example](https://ui.limi.art/blocks/composer.txt) or the [complete reference](https://ui.limi.art/llms-full.txt). Use the short index for discovery and fetch just the examples you need.
 
 The ChatAssistant recipe in `limiui@1.0.0` contains an older sample reply about downloads. The repository example now uses npm. Follow the quick start for installation.
 

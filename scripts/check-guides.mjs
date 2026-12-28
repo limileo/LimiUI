@@ -32,7 +32,7 @@ for (const [file, text] of markdown) {
     const url = new URL(link, pathToFileURL(file));
     if (url.origin === origin || url.origin === homepage) {
       const target = join('build/ui/site', decodeURIComponent(url.pathname));
-      const asset = url.pathname.startsWith('/downloads/') || /^\/llms(?:-full)?\.txt$/.test(url.pathname) || url.pathname.endsWith('.md');
+      const asset = url.pathname.startsWith('/downloads/') || /\.(?:txt|md)$/.test(url.pathname);
       assert.ok(existsSync(asset ? target : target + '/index.html'), label);
     } else if (url.origin === 'https://github.com' && url.pathname === '/limileo/LimiUI/issues/new' && url.searchParams.has('template')) {
       const template = url.searchParams.get('template');

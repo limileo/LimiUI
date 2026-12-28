@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { openCatalog } from '../skills/limiui/scripts/catalog.mjs';
 
 const repository = 'https://github.com/limileo/LimiUI';
@@ -10,6 +10,12 @@ const sectionNames = {
 
 export async function buildAiDocs({ site, target, homepage, publicPath, demos, routes, pathFor, englishCatalog }) {
   const catalog = openCatalog(target, homepage + publicPath(''));
+  // Some static hosts serve .md as a download and omit a charset on .txt.
+  // Keep Markdown originals for tools, with UTF-8 plain-text mirrors for browsers.
+  const text = (path, value) => writeFile(site + path, '\uFEFF' + value);
+  for (const file of ['README', 'README.en', 'STYLE', 'MOTION', 'ILLUSTRATIONS', 'THIRD_PARTY_NOTICES']) {
+    await text('/' + file + '.txt', await readFile(site + '/' + file + '.md', 'utf8'));
+  }
   const intro = [
     '# LimiUI ' + catalog.version, '',
     '> LimiUI — ' + routes[0][2] + '。A minimal React component library for modern digital products.', '',
@@ -27,9 +33,9 @@ export async function buildAiDocs({ site, target, homepage, publicPath, demos, r
     '- [npm](https://www.npmjs.com/package/limiui)',
     '- [Create a project](https://www.npmjs.com/package/create-limiui)',
     ...Object.entries({
-      'README.en.md': 'Usage', 'README.md': '使用说明', 'catalog.json': 'Catalog and TSX examples',
-      'tokens.json': 'Design tokens', 'STYLE.md': 'Design guidelines', 'MOTION.md': 'Motion',
-      'ILLUSTRATIONS.md': 'Illustrations', 'LICENSE.txt': 'MIT license', 'THIRD_PARTY_NOTICES.md': 'Third-party notices',
+      'README.en.txt': 'Usage', 'README.txt': '使用说明', 'catalog.json': 'Catalog and TSX examples',
+      'tokens.json': 'Design tokens', 'STYLE.txt': 'Design guidelines', 'MOTION.txt': 'Motion',
+      'ILLUSTRATIONS.txt': 'Illustrations', 'LICENSE.txt': 'MIT license', 'THIRD_PARTY_NOTICES.txt': 'Third-party notices',
     }).map(([file, label]) => '- ' + link(label, '/' + file)),
   ];
   const full = [...intro];
@@ -44,7 +50,7 @@ export async function buildAiDocs({ site, target, homepage, publicPath, demos, r
       index.push('', '## ' + sectionNames[group], '');
     }
     const title = d.name + ' · ' + d.title;
-    index.push('- ' + link(title, d.path + '.md') + ' · ' + link('Preview', d.path));
+    index.push('- ' + link(title, d.path + '.txt') + ' · ' + link('Preview', d.path));
     const content = [
       '# ' + title, '', 'LimiUI ' + catalog.version + ' · ' + d.kind, '',
       englishCatalog[d.id]?.[1], d.description, '',
@@ -58,7 +64,7 @@ export async function buildAiDocs({ site, target, homepage, publicPath, demos, r
     if (info.related.length) {
       content.push('## Related components', '', ...info.related.map(id => {
         const related = byId.get(id);
-        return '- [' + related.name + '](' + homepage + publicPath(related.path) + '.md)';
+        return '- [' + related.name + '](' + homepage + publicPath(related.path) + '.txt)';
       }), '');
     }
     // Four backticks allow source examples to contain Markdown code fences.
@@ -66,13 +72,14 @@ export async function buildAiDocs({ site, target, homepage, publicPath, demos, r
     const markdown = content.join('\n');
     full.push(markdown);
     await writeFile(site + d.path + '.md', markdown);
+    await text(d.path + '.txt', markdown);
   }
   index.push('', '## Optional', '', '- ' + link('All example sources and API notes', '/llms-full.txt'));
   for (const [id, title, description] of routes) {
     if (!byId.has(id)) index.push('- ' + link(title, pathFor(id)) + (description ? ' ' + description : ''));
   }
   await Promise.all([
-    writeFile(site + '/llms.txt', index.join('\n') + '\n'),
-    writeFile(site + '/llms-full.txt', full.join('\n')),
+    text('/llms.txt', index.join('\n') + '\n'),
+    text('/llms-full.txt', full.join('\n')),
   ]);
 }

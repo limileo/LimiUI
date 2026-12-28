@@ -108,7 +108,8 @@ for (const [, link] of aiIndex.matchAll(/\]\((\/[^)?]+)/g)) {
 }
 for (const { id, path, example } of json(site + 'catalog.json').demos) {
   const reference = readFileSync(site + path.slice(base.length + 1) + '.md', 'utf8');
-  assert.ok(aiIndex.includes('](' + path + '.md)'), path);
+  assert.ok(aiIndex.includes('](' + path + '.txt)'), path);
+  assert.equal(readFileSync(site + path.slice(base.length + 1) + '.txt', 'utf8'), '\uFEFF' + reference);
   assert.ok(reference.includes(example.trimEnd()) && aiFull.includes(reference), path);
   assert.ok(reference.includes(homepage + route('/playground/?example=') + encodeURIComponent(id)), id);
   const key = id.replace(/^recipes\//, '');
