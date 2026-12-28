@@ -94,22 +94,28 @@ try {
     });
     assert.equal(lines, 1, 'Tool name split at ' + width + 'px');
     const initial = await button.boundingBox();
-    await button.click();
-    await page.waitForFunction(() => {
-      const loader = document.querySelector('.gallery .limi-button[aria-busy="true"] .limi-button-loader');
-      return loader && getComputedStyle(loader).opacity === '1';
-    });
-    const measured = await button.evaluate(el => {
-      const button = el.getBoundingClientRect();
-      const icon = el.querySelector('.limi-spinner').getBoundingClientRect();
-      const range = document.createRange();
-      range.selectNodeContents(el.lastChild);
-      const text = range.getBoundingClientRect();
-      return {
-        width: button.width, height: button.height, inset: Math.min(icon.left - button.left, button.right - text.right),
-        gap: text.left - icon.right, lines: range.getClientRects().length,
-      };
-    });
+    // The demo resets after 1.1 s. Observe before clicking and measure in the
+    // first fully visible frame, without waiting for another driver round trip.
+    const target = await button.elementHandle();
+    const [snapshot] = await Promise.all([
+      page.waitForFunction(el => {
+        const loader = el.querySelector('.limi-button-loader');
+        if (el.getAttribute('aria-busy') !== 'true' || !loader || getComputedStyle(loader).opacity !== '1') return;
+        const rect = el.getBoundingClientRect();
+        const icon = loader.querySelector('.limi-spinner').getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(el.lastChild);
+        const text = range.getBoundingClientRect();
+        return {
+          width: rect.width, height: rect.height, inset: Math.min(icon.left - rect.left, rect.right - text.right),
+          gap: text.left - icon.right, lines: range.getClientRects().length,
+        };
+      }, target),
+      button.click(),
+    ]).catch(error => { throw new Error(`Loading state at ${width}px`, { cause: error }); });
+    const measured = await snapshot.jsonValue();
+    await snapshot.dispose();
+    await target.dispose();
     assert.equal(measured.lines, 1);
     // Firefox can round the same fractional position differently after scrolling.
     assert.ok(Math.abs(measured.width - initial.width) < .01, 'Loading changed the button width');
@@ -120,7 +126,7 @@ try {
       .map(el => el.closest('.example').querySelector('h2').textContent));
     assert.deepEqual(overflow, [], 'Preview overflow at ' + width + 'px ' + overflow.join(', '));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.locator('.gallery .limi-button[aria-busy="true"]').first().waitFor({ state: 'detached' });
+    await button.and(page.locator('[aria-busy="true"]')).waitFor({ state: 'detached' });
   }
 
   // Rapid selection after wrapping must not be overwritten by an old resize callback.
