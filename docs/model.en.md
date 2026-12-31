@@ -4,7 +4,7 @@
 
 ## Run a local conversation
 
-After [building](getting-started.en.md), run these commands from the repository root with all three `LIMI_CHAT_*` variables unset. For the standalone archive, unpack `limiui-chat-starter-1.0.0.zip` and run the last two commands alongside `server.mjs`.
+After [building](getting-started.en.md), run these commands from the repository root with all three `LIMI_CHAT_*` variables unset. For the standalone archive, unpack `limiui-chat-starter-1.0.1.zip` and run the last two commands alongside `server.mjs`.
 
 ```sh
 cd build/ui/kits/chat

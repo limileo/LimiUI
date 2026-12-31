@@ -1,20 +1,24 @@
-# 升级到 1.0.0
+# 升级到 1.0.1
 
 [返回首页](../README.zh-CN.md) · [English](upgrade.en.md) · [更新记录](../CHANGELOG.md)
 
-## 从 0.20 或 0.21 升级
+## 从 1.0.0 升级
 
-这一版调整文档、示例和验证流程，保留原有组件入口和默认中文。保留旧包、应用清单和锁文件后，在应用根目录从 npm 安装。
+嵌入式 `SidebarLayout` 现在会沿外框圆角裁切侧栏。更新样式后，检查展开和收起时的四个角。[并行工具调用示例](https://ui.limi.art/components/tool-call/?lang=zh)演示了文字结束后如何分别更新两个工具的状态。现有组件的导入方式和属性保持不变。
+
+## 安装与验证
+
+从 0.20、0.21 或 1.0.0 升级时，保留原有依赖清单和锁文件，在应用根目录执行以下命令。
 
 ```sh
-npm install limiui@1.0.0
+npm install limiui@1.0.1
 npm ls limiui react react-dom
 ```
 
-如需继续使用本地压缩包，在新版 LimiUI 源码根目录运行 `npm ci` 和 `npm run build`。将 `build/ui/limiui-1.0.0.tgz` 复制到应用根目录，改用以下命令安装。
+如需继续使用本地压缩包，在新版 LimiUI 源码根目录运行 `npm ci` 和 `npm run build`。将 `build/ui/limiui-1.0.1.tgz` 复制到应用根目录，改用以下命令安装。
 
 ```sh
-npm install ./limiui-1.0.0.tgz
+npm install ./limiui-1.0.1.tgz
 npm ls limiui react react-dom
 ```
 

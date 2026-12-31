@@ -4,7 +4,7 @@
 
 ## 先跑通本地对话
 
-完成[构建](getting-started.md)后，在仓库根目录运行下列命令。保持三个 `LIMI_CHAT_*` 变量未设置。使用压缩包时，解压 `limiui-chat-starter-1.0.0.zip`，进入包含 `server.mjs` 的目录执行后两条命令。
+完成[构建](getting-started.md)后，在仓库根目录运行下列命令。保持三个 `LIMI_CHAT_*` 变量未设置。使用压缩包时，解压 `limiui-chat-starter-1.0.1.zip`，进入包含 `server.mjs` 的目录执行后两条命令。
 
 ```sh
 cd build/ui/kits/chat

@@ -8,7 +8,7 @@
 
 ## 安装时提示找不到压缩包怎么办？
 
-如需改用公开包，在应用目录执行 `npm install limiui@1.0.0`，提交更新后的依赖清单和锁文件。仅在继续使用离线包时，才需要在 LimiUI 根目录运行 `npm run build`。从 `build/ui/` 复制 `limiui-1.0.0.tgz` 到应用根目录，再按[安装步骤](getting-started.md)操作。检查当前目录、文件名与锁文件中的 `file:` 路径。在 CI 中也要提供相同文件。
+如需改用公开包，在应用目录执行 `npm install limiui@1.0.1`，提交更新后的依赖清单和锁文件。仅在继续使用离线包时，才需要在 LimiUI 根目录运行 `npm run build`。从 `build/ui/` 复制 `limiui-1.0.1.tgz` 到应用根目录，再按[安装步骤](getting-started.md)操作。检查当前目录、文件名与锁文件中的 `file:` 路径。在 CI 中也要提供相同文件。
 
 ## 为什么示例目录已存在？
 

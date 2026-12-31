@@ -86,7 +86,7 @@ try {
       await Promise.allSettled(transitions.map(animation => animation.finished));
     });
     await verifyIndicator();
-    const tool = preview('ToolCall').getByText('search_notes', { exact: true });
+    const tool = preview('ToolCall').getByText('B · Interview notes', { exact: true });
     const lines = await tool.evaluate(el => {
       const range = document.createRange();
       range.selectNodeContents(el);
@@ -140,6 +140,37 @@ try {
   await pagination.getByRole('button', { name: '1', exact: true }).click();
   assert.equal(await pagination.locator('[aria-current="page"]').innerText(), '1');
   await verifyIndicator();
+
+  // The model can stop writing before its tools finish. Only the outstanding tool stays animated.
+  const parallel = preview('ToolCall');
+  const log = parallel.getByRole('log');
+  const calls = log.locator('.limi-tool-call');
+  const run = name => parallel.getByRole('button', { name, exact: true }).click();
+  const checkPartial = async () => {
+    await parallel.getByText('Running · 1/2 complete', { exact: true }).waitFor();
+    assert.equal(await log.getAttribute('aria-busy'), 'true');
+    assert.equal(await log.locator('.limi-stream').getAttribute('aria-busy'), 'false');
+    assert.equal(await log.locator('.limi-stream-caret').count(), 0);
+    assert.deepEqual(await calls.evaluateAll(nodes => nodes.map(n => n.dataset.status)), ['success', 'running']);
+    assert.ok(await calls.first().getByText(/8 recordings/).isVisible());
+    assert.equal(await calls.first().locator('.limi-ai-spark').count(), 0);
+    assert.equal(await calls.last().locator('.limi-ai-spark').count(), 1);
+  };
+  await checkPartial();
+  await run('Fail B');
+  assert.equal(await log.getAttribute('aria-busy'), 'false');
+  await run('Retry B · Interview notes');
+  await checkPartial();
+  await run('Finish B');
+  assert.equal(await log.getAttribute('aria-busy'), 'false');
+  assert.ok(await parallel.getByText('2/2 complete', { exact: true }).isVisible());
+  assert.ok(await calls.last().getByText(/7 notes found/).isVisible());
+  await run('Replay');
+  await checkPartial();
+  await run('Stop');
+  assert.equal(await log.getAttribute('aria-busy'), 'false');
+  assert.ok(await calls.first().getByText(/8 recordings/).isVisible());
+  assert.equal(await calls.last().getAttribute('data-status'), 'stopped');
 
   // The changing timer stays outside the accessible name but inside the click target.
   const thinking = preview('Thinking');

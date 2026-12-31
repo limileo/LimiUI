@@ -2,7 +2,7 @@
 
 [返回首页](../README.zh-CN.md) · [English](coding-assistants.en.md)
 
-在已有的 React 项目中，让编程工具先读本地组件目录，再生成界面。以下示例使用 LimiUI 1.0.0，支持 React 18.2 到 19 和能处理 CSS 的 ESM 构建工具。新项目可先按[快速开始](getting-started.md)配置。
+在已有的 React 项目中，让编程工具先读本地组件目录，再生成界面。以下示例使用 LimiUI 1.0.1，支持 React 18.2 到 19 和能处理 CSS 的 ESM 构建工具。新项目可先按[快速开始](getting-started.md)配置。
 
 ## 接入 MCP 服务
 
@@ -51,7 +51,7 @@ node .agents/skills/limiui/scripts/lookup.mjs tokens light radius
 
 可以把[精简索引](https://ui.limi.art/llms.txt)、[单个 Markdown 示例](https://ui.limi.art/blocks/composer.txt)或[完整参考](https://ui.limi.art/llms-full.txt)发给能读取网页的助手。建议从精简索引找到条目，再按需读取示例。
 
-`limiui@1.0.0` 的 ChatAssistant 示例保留了早期的下载提示。仓库中的示例已改用 npm。安装时请以快速开始指南为准。
+`limiui@1.0.0` 的 ChatAssistant 示例保留了早期的下载提示。从 1.0.1 起，包内示例也已改用 npm。安装时请以快速开始指南为准。
 
 ## 让工具读到项目规则
 

@@ -133,6 +133,7 @@
   .limi-layout-side.limi-rail { overflow: clip; }
   .limi-layout:not(:has(> .limi-layout-side)) { grid-template-columns: 0 minmax(0, 1fr); }
   .limi-layout.limi-embedded { min-height: 0; }
+  .limi-embedded.squircle { overflow: clip; }
   .limi-embedded > .limi-rail { --limi-rail-head-height: 42px; }
   .limi-embedded > .limi-rail .limi-rail-title { padding-inline: 4px; }
   .limi-embedded > .limi-layout-side, .limi-embedded > .limi-layout-header {

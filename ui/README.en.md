@@ -26,7 +26,7 @@ npx create-limiui@latest
 Place a previously built archive in the app root. For offline use, install or cache React and other dependencies in advance.
 
 ```sh
-npm install ./limiui-1.0.0.tgz
+npm install ./limiui-1.0.1.tgz
 ```
 
 </details>
@@ -77,6 +77,8 @@ Match `lang` to the closest provider. Use `zh-CN` (default) or `en-US`. The prov
 ## Model integration
 
 Start with [the chat workspace](https://ui.limi.art/templates/chat/?lang=en). The input component calls your submit handler. Your server handles authorization, file transfer, quotas and model requests. Run the standalone chat starter to test streaming and cancellation without credentials. See its README before connecting a provider.
+
+In the [parallel tool example](https://ui.limi.art/components/tool-call/?lang=en), ending the text stream hides the `StreamingText` caret. Update each `ToolCall` by call ID and show its result as soon as it arrives. Keep `MessageList` busy while the other call runs. The demo ends with the last simulated result. If your app also generates a summary, wait for the turn to finish. Keep completed results on failure or cancellation and retry only the failed call.
 
 ## License
 

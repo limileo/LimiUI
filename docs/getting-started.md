@@ -24,6 +24,8 @@ npm install limiui
 npx create-limiui@latest
 ```
 
+如果使用 `create-limiui@1.0.0` 生成项目，进入新目录执行 `npm install limiui@1.0.1` 即可升级模板锁定的组件库。
+
 也可以直接运行下面任意一组命令。目录已存在时会停止。省略 `--install` 时，请在新目录执行 `npm install`。
 
 ### Vite 数据看板
@@ -69,7 +71,7 @@ npm ci
 npm run build
 ```
 
-- `build/ui/limiui-1.0.0.tgz` 是应用安装的包，含样式和类型声明。
+- `build/ui/limiui-1.0.1.tgz` 是应用安装的包，含样式和类型声明。
 - `build/ui/index.html` 是可独立打开的离线文档。按 ⌘ K 或 Ctrl K，搜索 `DatePicker`，打开「代码」并选择「独立安装」。
 - `npm start` 启动已构建的[本地文档](http://127.0.0.1:3101/guide?lang=zh)。`npm run dev` 会先构建一次。修改源码后重新构建并刷新。
 
@@ -80,7 +82,7 @@ npm run build
 将压缩包复制到含有应用 `package.json` 的目录，在该目录执行以下命令。
 
 ```sh
-npm install ./limiui-1.0.0.tgz
+npm install ./limiui-1.0.1.tgz
 npm ls limiui react react-dom
 ```
 

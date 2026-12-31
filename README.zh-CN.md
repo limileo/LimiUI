@@ -108,7 +108,7 @@ LimiUI 提供 **89 个组件**、**10 个可导入模块**、**4 个源码示例
 
 [![Limi Studio 的项目列表、开发对话和全球节点预览](docs/assets/studio-zh.png)](ui/home-studio.tsx)
 
-[工作台源码](ui/home-studio.tsx) · [智能输入](ui/blocks/composer.tsx) · [工具授权](ui/examples/tool-approval.tsx) · [节点预览](ui/playground/network.tsx) · [接入真实模型](docs/model.md)
+[工作台源码](ui/home-studio.tsx) · [智能输入](ui/blocks/composer.tsx) · [工具授权](ui/examples/tool-approval.tsx) · [并行工具调用](https://ui.limi.art/components/tool-call/?lang=zh) · [节点预览](ui/playground/network.tsx) · [接入真实模型](docs/model.md)
 
 <a name="start"></a>
 

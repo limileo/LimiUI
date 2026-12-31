@@ -39,7 +39,7 @@ export const aiProcessDocs = {
   'tool-call': {
     name: 'ToolCall',
     title: '工具调用',
-    description: '展示工具名称、状态和可折叠的输入输出。示例用本地计时模拟一次重试。',
+    description: '同时查找录音和笔记。文字已停，录音结果先展示，笔记仍在检索。可重播整个过程，也可模拟超时后只重试笔记检索。',
     props: [
       ["variant / duration","default | chip / number",siteText("紧凑模式用于多工具排列，耗时按秒传入。输入输出需先脱敏。", "Compact mode suits multiple tools. Use seconds for duration and redact input and output.")],
       ['name', 'string', siteText("必填。工具的显示名称。", "Required display name of the tool.")],

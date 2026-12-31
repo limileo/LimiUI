@@ -1,20 +1,24 @@
-# Upgrade to 1.0.0
+# Upgrade to 1.0.1
 
 [Home](../README.md) · [简体中文](upgrade.md) · [Changelog](../CHANGELOG.md)
 
-## From 0.20 or 0.21
+## From 1.0.0
 
-This version updates documentation, examples and verification. Public component entry points and the Chinese default remain unchanged. Keep the previous archive, application manifest and lockfile. Install from npm in your application root.
+Embedded `SidebarLayout` now clips the sidebar to the rounded frame. Check all four corners with the sidebar expanded and collapsed after updating the styles. The [parallel tool example](https://ui.limi.art/components/tool-call/?lang=en) shows how to update two calls independently after text streaming ends. Existing imports and props are unchanged.
+
+## Install and verify
+
+For upgrades from 0.20, 0.21 or 1.0.0, keep the previous application manifest and lockfile. Run these commands in the application root.
 
 ```sh
-npm install limiui@1.0.0
+npm install limiui@1.0.1
 npm ls limiui react react-dom
 ```
 
-To keep using a local archive, run `npm ci` and `npm run build` in the new LimiUI source root. Copy `build/ui/limiui-1.0.0.tgz` to the application root and run these commands there instead.
+To keep using a local archive, run `npm ci` and `npm run build` in the new LimiUI source root. Copy `build/ui/limiui-1.0.1.tgz` to the application root and run these commands there instead.
 
 ```sh
-npm install ./limiui-1.0.0.tgz
+npm install ./limiui-1.0.1.tgz
 npm ls limiui react react-dom
 ```
 

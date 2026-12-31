@@ -30,7 +30,7 @@ npx create-limiui@latest
 将预先准备的组件压缩包放在应用根目录，确保 React 等其他依赖已安装或已缓存。
 
 ```sh
-npm install ./limiui-1.0.0.tgz
+npm install ./limiui-1.0.1.tgz
 ```
 
 </details>
@@ -164,15 +164,15 @@ export default function Example() {
 ## 浏览目录
 
 - [AI 网关主页](https://ui.limi.art/templates/gateway/?lang=zh) 和 [会议纪要主页](https://ui.limi.art/templates/notes/?lang=zh) 演示模型切换、用量估算、文字回放和纪要导出。
-- [企业私有部署着陆页](https://ui.limi.art/templates/vault/?lang=zh) 和 [开发者日着陆页](https://ui.limi.art/templates/build/?lang=zh) 可生成评估清单、筛选场次与导出日历。四套网页同在 `limiui-sites-1.0.0.zip`，解压后双击 `index.html`，右上角网格按钮切换模板。价格、活动和模型为演示数据。
+- [企业私有部署着陆页](https://ui.limi.art/templates/vault/?lang=zh) 和 [开发者日着陆页](https://ui.limi.art/templates/build/?lang=zh) 可生成评估清单、筛选场次与导出日历。四套网页同在 `limiui-sites-1.0.1.zip`，解压后双击 `index.html`，右上角网格按钮切换模板。价格、活动和模型为演示数据。
 
 在[官网](https://ui.limi.art/?lang=zh)浏览示例，或在仓库根目录运行 `npm run preview:ui` 启动本地预览。双击构建生成的 `build/ui/index.html` 即可离线使用。
 
 - [按任务查找](https://ui.limi.art/tasks/?lang=zh) 包含停止生成、单次授权、失败恢复和版本导出等场景。[应用模板](https://ui.limi.art/templates/?lang=zh) 含 2 个 AI 工作区、3 套 AI 工作流、3 套数据看板和 4 个产品主页与着陆页。
 - [写作工作台](https://ui.limi.art/templates/writing/?lang=zh) 通过 `InlineEdit` 和 `DiffView` 审阅选区，`VoiceInput` 仅在点击后请求录音。语音转写由接入方提供。[按钮式语音输入](https://ui.limi.art/components/voice-input/?lang=zh) 可用 `<VoiceInput variant="button" buttonLabel="Tap to speak" onConfirm={setDraft} />`。
 - [智能体工作台](https://ui.limi.art/templates/agent/?lang=zh) 以 `AgentPlan` 校验依赖，再单独授权。用 `MemoryChips` 管理偏好，用 `QuotaBanner` 表达可用额度。演示不写入长期存储。
-- [智能分析](https://ui.limi.art/templates/analytics/?lang=zh) 通过 `InsightCard` 核对数据、用 `SuggestionBanner` 应用或撤销建议。三页合并为 `limiui-workflow-1.0.0.zip`，本地数据演示，无需密钥。
-- [数据可视化](https://ui.limi.art/components/charts/?lang=zh) 提供 11 个可单独使用的图表组件。查看 [模型用量](https://ui.limi.art/templates/usage/?lang=zh)、[增长转化](https://ui.limi.art/templates/growth/?lang=zh) 和 [订阅收入](https://ui.limi.art/templates/revenue/?lang=zh)，或 [下载 React 看板工程](https://ui.limi.art/downloads/limiui-dashboard-1.0.0.zip)。解压直接打开 index.html，可离线筛选、查看单日明细并导出 CSV。项目中的 data.ts 用固定的 60 天示例数据演示计算口径，真实项目需替换日汇总和分时统计。
+- [智能分析](https://ui.limi.art/templates/analytics/?lang=zh) 通过 `InsightCard` 核对数据、用 `SuggestionBanner` 应用或撤销建议。三页合并为 `limiui-workflow-1.0.1.zip`，本地数据演示，无需密钥。
+- [数据可视化](https://ui.limi.art/components/charts/?lang=zh) 提供 11 个可单独使用的图表组件。查看 [模型用量](https://ui.limi.art/templates/usage/?lang=zh)、[增长转化](https://ui.limi.art/templates/growth/?lang=zh) 和 [订阅收入](https://ui.limi.art/templates/revenue/?lang=zh)，或 [下载 React 看板工程](https://ui.limi.art/downloads/limiui-dashboard-1.0.1.zip)。解压直接打开 index.html，可离线筛选、查看单日明细并导出 CSV。项目中的 data.ts 用固定的 60 天示例数据演示计算口径，真实项目需替换日汇总和分时统计。
 - [活动日历](https://ui.limi.art/components/activity-calendar/?lang=zh) 按自然年展示每日用量。传入 `<ActivityCalendar label="Token 活动" year={2024} data={[{ date: '2024-02-29', value: 3600 }]} />`。同日记录相加，缺失日期按零处理。切换到每周查看周一至周日的合计，切换到累计总量查看从年初至当天的总和。悬停、触摸或按方向键可读数，点击或回车通过 `onSelect` 取得日期范围与原始数值。
 - [对话助手](https://ui.limi.art/templates/chat/?lang=zh) 支持多会话、收藏、提示词库、文稿编辑和分版本导出。[资料研究](https://ui.limi.art/templates/research/?lang=zh) 使用 8 份模拟访谈演示单次授权、原文核对、笔记与报告导出。工程运行与服务接入方式见各自压缩包内的 README。
 - 从左栏进入任一组件，右侧可试用、重置示例、复制代码和查阅 API。手机端从左上角展开目录。
@@ -249,7 +249,7 @@ export function Documents() {
 
 用 `fileIconNames` 枚举文档图标，用 `getFileIconName(fileName, mimeType?)` 获取 `FileIconName`。支持 PDF、Word、Excel、PowerPoint、纯文本、Markdown、CSV、JSON、代码、压缩包、图片、音频、视频、设计稿与通用文件。
 
-独立包的 `limiui/file-icons/` 内含 15 份静态 SVG 和 15 份可内联的动效 SVG，例如 `file-pdf.svg` 和 `file-pdf.motion.svg`。本地构建还会生成 `build/ui/limiui-file-icons-1.0.0.zip`。
+独立包的 `limiui/file-icons/` 内含 15 份静态 SVG 和 15 份可内联的动效 SVG，例如 `file-pdf.svg` 和 `file-pdf.motion.svg`。本地构建还会生成 `build/ui/limiui-file-icons-1.0.1.zip`。
 
 ## 在本项目中使用
 
@@ -344,6 +344,8 @@ export function Workspace() {
 ## 接入 AI 生成进度
 
 用同一个消息标识关联进度、工具回执和回答。每个节点保留自己的 id，按照收到的事件更新 `pending`、`running`、`success`、`error` 或 `stopped`。思考摘要完成后，回答仍可以继续流式输出。
+
+[并行工具调用示例](https://ui.limi.art/components/tool-call/?lang=zh) 中，文字结束只关闭 `StreamingText` 的光标。按调用 ID 更新各自的 `ToolCall`，先返回的结果立即展示。另一项仍在运行时，`MessageList` 保持 `busy`，消息显示「执行中 · 已完成 1/2」。示例用本地回执模拟两项查询，最后一项返回即结束。若业务还会生成总结，保持忙碌直到收到整轮结束事件。失败或停止时保留已有结果，重试只更新失败项。
 
 `Thinking`、`ThoughtChain` 与 `ToolCall` 的运行状态统一使用 `--limi-ai-running`。20px 图标槽内的四个圆点每 2400 ms 沿弧线聚拢、散开一次，文字保持静止。圆点常规直径为 5px，思考链路中为 4px，使展开范围与 12px 完成图标一致。系统或容器减少动态效果时显示静态四芒星。详见[思考动效](MOTION.md#思考中)。
 
@@ -451,7 +453,7 @@ export function Timeline() {
 
 | 命令 | 结果 |
 | --- | --- |
-| `npm run build:ui` | 生成 `build/ui/limiui-1.0.0.tgz`、`build/ui/limiui-illustrations-1.0.0.zip`、`build/ui/limiui-dashboard-1.0.0.zip`、`build/ui/limiui-workflow-1.0.0.zip`、`build/ui/package/` 和可直接双击的 `build/ui/index.html` |
+| `npm run build:ui` | 生成 `build/ui/limiui-1.0.1.tgz`、`build/ui/limiui-illustrations-1.0.1.zip`、`build/ui/limiui-dashboard-1.0.1.zip`、`build/ui/limiui-workflow-1.0.1.zip`、`build/ui/package/` 和可直接双击的 `build/ui/index.html` |
 | `npm run preview:ui` | 构建后在本机 3101 端口启动示例页，可用 PORT 指定端口 |
 | `npm run test:ui` | 从源文件构建，检查导出、表单语义、样式、模板接口、分发和离线预览 |
 | `npm run verify:ui` | 含上述检查，并在临时目录解压五个工程，安装、编译、运行服务测试和 React 18 / 19 消费测试 |

@@ -2,7 +2,7 @@
 
 [官网文档](https://ui.limi.art/guide/?lang=zh) · [npm](https://www.npmjs.com/package/limiui) · [更新记录](CHANGELOG.md) · [CI](https://github.com/limileo/LimiUI/actions/workflows/ci.yml)
 
-## 1.0.0 已发布 · Available now
+## 1.0.1 已发布 · Available now
 
 在[在线编辑器](https://ui.limi.art/playground/?lang=zh)中修改示例并预览，或通过 `npm install limiui` 安装。可以先试[一个组件](docs/getting-started.md)，也可以让 [AI 编程工具](docs/coding-assistants.md)用本地组件目录搭建看板。用 `npx create-limiui@latest` 新建 Vite 或 Next.js 项目。离线包可选。
 

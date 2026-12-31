@@ -39,7 +39,7 @@ export const englishCatalog = {
   'toast': ["Toast","Show a brief status message without interrupting the task."],
   'thinking': ["Thinking","Show elapsed time and a public progress summary."],
   'thought-chain': ["Thought chain","Organize task updates into expandable steps and substeps."],
-  'tool-call': ["Tool call","Show a tool request, its status and the returned result."],
+  'tool-call': ["Tool call","Two tools run in parallel. The text stops and the recordings appear while the note search continues. Replay the request or time out and retry just the search."],
   'tool-approval': ["Tool approval","Ask for permission before a tool runs."],
   'streaming-text': ["Streaming text","Display a reply as new text arrives."],
   'markdown': ["Markdown","Render formatted answers with headings, lists and code."],

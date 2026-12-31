@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [简体中文](coding-assistants.md)
 
-Have your assistant inspect the installed catalog before it generates UI. This example uses LimiUI 1.0.0 with React 18.2 through 19 and an ESM bundler with CSS support. For a new app, follow the [quick start](getting-started.en.md) first.
+Have your assistant inspect the installed catalog before it generates UI. This example uses LimiUI 1.0.1 with React 18.2 through 19 and an ESM bundler with CSS support. For a new app, follow the [quick start](getting-started.en.md) first.
 
 ## Connect the MCP server
 
@@ -51,7 +51,7 @@ node .agents/skills/limiui/scripts/lookup.mjs tokens light radius
 
 Give a web-enabled assistant the [short index](https://ui.limi.art/llms.txt), a [single Markdown example](https://ui.limi.art/blocks/composer.txt) or the [complete reference](https://ui.limi.art/llms-full.txt). Use the short index for discovery and fetch just the examples you need.
 
-The ChatAssistant recipe in `limiui@1.0.0` contains an older sample reply about downloads. The repository example now uses npm. Follow the quick start for installation.
+The ChatAssistant recipe in `limiui@1.0.0` contains an older sample reply about downloads. The packaged example uses npm starting in 1.0.1. Follow the quick start for installation.
 
 ## Share project instructions
 

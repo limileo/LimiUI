@@ -108,7 +108,7 @@ In Limi Studio, open the global network dashboard, pick a city to locate its nod
 
 [![Limi Studio project list, chat and live network preview](docs/assets/studio-en.png)](ui/home-studio.tsx)
 
-[Workspace source](ui/home-studio.tsx) · [Composer](ui/blocks/composer.tsx) · [Tool approval](ui/examples/tool-approval.tsx) · [Network preview](ui/playground/network.tsx) · [Connect a model](docs/model.en.md)
+[Workspace source](ui/home-studio.tsx) · [Composer](ui/blocks/composer.tsx) · [Tool approval](ui/examples/tool-approval.tsx) · [Parallel tools](https://ui.limi.art/components/tool-call/?lang=en) · [Network preview](ui/playground/network.tsx) · [Connect a model](docs/model.en.md)
 
 <a name="start"></a>
 

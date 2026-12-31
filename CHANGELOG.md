@@ -1,5 +1,13 @@
 # 更新记录 · Changelog
 
+## 1.0.1 · 侧栏圆角与并行工具示例 / Sidebar corners and parallel tools
+
+- 修复嵌入式 `SidebarLayout` 的侧栏背景盖住左侧圆角的问题，展开和收起时均生效。
+- [并行工具调用示例](https://ui.limi.art/components/tool-call/?lang=zh)在文字输出结束后继续显示执行进度。先返回的结果会一直保留，另一项可单独超时、重试或停止。
+
+- Embedded `SidebarLayout` now keeps the left corners rounded with the sidebar open or collapsed.
+- The [parallel tool example](https://ui.limi.art/components/tool-call/?lang=en) keeps progress visible after text streaming ends. The first result stays visible when the second call times out, retries or stops.
+
 ## 1.0.0 · 首个正式版 / First stable version
 
 已在 [npm](https://www.npmjs.com/package/limiui/v/1.0.0) 发布。运行 `npm install limiui@1.0.0` 安装此版本，压缩包仍可用于离线安装。
